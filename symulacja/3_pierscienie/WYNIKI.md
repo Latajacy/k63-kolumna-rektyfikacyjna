@@ -4,8 +4,8 @@ Grudzień 2026. Dotyczy kolumny K63 R4.9. **To obliczenia, a nie pomiary.** Pods
 
 Część cieczy spływa w kolumnie po ściance zamiast po sprężynkach i psuje rozdział. Pięć niespawanych pierścieni w złożu ma ją zawracać do środka. Policzono trzy wersje: pasek, drut i obręcz z ząbkami.
 
-- **Pierścień musi dolegać do rury.** Przy szczelinie 0,2 mm prawie nic nie daje.
-- **Obręcz z ząbkami zawraca najwięcej cieczy,** a parze zostawia tyle samo miejsca co pasek.
+- **Pierścień musi dolegać do rury.** Przy szczelinie 0,2 mm zawraca już tylko 11–25% cieczy.
+- **Najlepiej wypada obręcz z ząbkami.** Zawraca najwięcej cieczy, a parze zostawia tyle samo miejsca co pasek.
 - **Każdy pierścień przybliża zalanie.** Na 2,5 kW szansa zalania rośnie z 5% do 17–24%, na 2 kW zostaje poniżej 1%.
 - **Trzy stożki zostają.** Pierścienie są dodatkiem do nich, a nie zamiast nich.
 - **Pierwszy przebieg zrób bez pierścieni,** drugi z nimi, na tej samej mocy i z tym samym tempem odbioru.
@@ -21,9 +21,9 @@ Część cieczy spływa w kolumnie po ściance zamiast po sprężynkach i psuje 
 | Zwinięty na zewnątrz | Ø 61,5 mm | Ø 61–61,5 mm | Ø 61,5 mm |
 | Zostaje dla pary | 90% | 87% | 90% |
 
-Miejsca: Z1 i Z2 na 210 i 410 mm od dołu modułu, Z4 na 150 mm. Pasek i drut opisuje strona 33 [zeszytu](../../dokumentacja/K63_R49_zeszyt_warsztatowy.pdf), razem ze sposobem sprawdzenia. Model 3D ma tylko te dwie wersje.
+Miejsca: Z1 i Z2 na 210 i 410 mm od dołu modułu, Z4 na 150 mm. Wszystkie trzy wersje, szablon obręczy 1:1 i sposób sprawdzenia są na stronie 33 [zeszytu](../../dokumentacja/K63_R49_zeszyt_warsztatowy.pdf). W modelu 3D wybiera je ustawienie `PIER_TYP`: `"ZABKI"`, `"PASEK"` albo `"DRUT"`.
 
-**Obręcz z ząbkami** nie jest jeszcze w zeszycie ani w modelu:
+**Jak zrobić obręcz z ząbkami:**
 
 - 30 ząbków co 6,2 mm. Wcięcia mają 3 mm i kończą się 0,5 mm przed linią gięcia.
 - Najpierw zwiń pasek, potem odegnij ząbki do środka, 60° od poziomu. Końce spadają 3 mm poniżej obręczy, 2,2 mm od ścianki.

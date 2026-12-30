@@ -25,7 +25,7 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 
 OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta (80 mm) i pełna (108 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
 
-**Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma i pierwszy przebieg zrób bez nich. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale z nimi łatwiej zalać kolumnę. Pasek i drut opisuje strona 33 zeszytu, a obręcz z ząbkami [osobny opis](symulacja/3_pierscienie/WYNIKI.md).
+**Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma i pierwszy przebieg zrób bez nich. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale z nimi łatwiej zalać kolumnę. Są trzy wersje: obręcz z ząbkami (zawraca najwięcej cieczy), pasek i drut. Wymiary, szablon obręczy i sposób sprawdzenia są na stronie 33 zeszytu, a obliczenia w [osobnym opisie](symulacja/3_pierscienie/WYNIKI.md).
 
 ## Co jest w repozytorium
 
@@ -34,7 +34,7 @@ OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wyp
 | Folder lub plik | Zawartość |
 |---|---|
 | **dokumentacja** | |
-| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami |
+| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami i szablon obręczy |
 | [Rysunki techniczne](dokumentacja/K63_R49_rysunki_techniczne.pdf) | 5 arkuszy A3 |
 | [Rzuty i przekroje](dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | **model** | |
@@ -42,7 +42,7 @@ OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wyp
 | **symulacja** | [spis i uruchomienie](symulacja/README.md) |
 | [1_pierwsza](symulacja/1_pierwsza) | prosty model, strony 26–29 zeszytu |
 | [2_gotowanie](symulacja/2_gotowanie/RAPORT.md) | raport i kod dokładniejszego modelu: litry, czas, koniec serca, zalewanie, spływ po ściance |
-| [3_pierscienie](symulacja/3_pierscienie/WYNIKI.md) | opis i kod: pasek, drut i obręcz z ząbkami |
+| [3_pierscienie](symulacja/3_pierscienie/WYNIKI.md) | opis i kod: obręcz z ząbkami, pasek i drut |
 
 Szablony z zeszytu drukuj w skali 100% i sprawdź linijkę kontrolną.
 
@@ -77,7 +77,7 @@ Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW (ok. 2150 W pary po stratach), odbi
 
 **Zalewanie:** na 2,5 kW kolumna zalewa się w ok. 5% wariantów. **Ta liczba nie obejmuje sit:** płaskie sita pod sprężynkami mają ok. 65% otworów i gdy sprężynki zatkają oczka, zalanie na 2,5 kW może w najgorszym razie dojść do 86%. To najgorsza granica, a nie wynik oczekiwany. Gdy kolumna zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Serca będzie tyle samo, ale ryzyko, że trafi do niego ponad 5 mg fuzli na litr alkoholu, rośnie z 16% do 29%.
 
-**Pierścienie:** zmniejszają to ryzyko na 2,5 kW z 16% do 11% (pasek) albo 8% (obręcz z ząbkami), ale zalanie zdarza się wtedy w 17–24% wariantów zamiast w 5%. Dlatego są tylko opcją, dodatkiem do trzech stożków. Działają, gdy dolegają do rury: przy szczelinie 0,10 mm pasek zawraca ok. 48% cieczy ze ścianki, a obręcz 68%. Przy 0,2 mm zostaje z tego 17% i 25%. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
+**Pierścienie:** zmniejszają to ryzyko na 2,5 kW z 16% do 8% (obręcz z ząbkami) albo 11% (pasek), ale zalanie zdarza się wtedy w 17–24% wariantów zamiast w 5%. Dlatego są tylko opcją, dodatkiem do trzech stożków. Działają, gdy dolegają do rury: przy szczelinie 0,10 mm obręcz zawraca ok. 68% cieczy ze ścianki, a pasek 48%. Przy 0,2 mm zostaje z tego 25% i 17%. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
 
 Pierwsza symulacja liczyła 2200 W pary, czyli trochę ponad 2,5 kW z gniazdka, i dawała 7,1, 7,0 i 6,8 l serca przy 15, 20 i 24 ml/min. Druga przy tych samych założeniach daje prawie to samo.
 
@@ -92,7 +92,7 @@ Pełna lista jest na stronie 31 zeszytu.
 
 ## Jak uruchomić
 
-**Model 3D.** Otwórz `model/K63_R49_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Model nie ma pierścieni. Żeby je dodać, zmień w pliku `PIER_TYP = "BRAK"` na `"PASEK"` albo `"DRUT"`.
+**Model 3D.** Otwórz `model/K63_R49_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Model nie ma pierścieni. Żeby je dodać, zmień w pliku `PIER_TYP = "BRAK"` na `"ZABKI"` (obręcz z ząbkami), `"PASEK"` albo `"DRUT"`.
 
 **Symulacje.** Są w Pythonie. Pakiety instaluje się raz, z folderu `symulacja`, a polecenia do każdego programu są w [spisie symulacji](symulacja/README.md).
 

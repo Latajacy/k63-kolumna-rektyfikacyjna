@@ -20,7 +20,7 @@
 #       na 6 mm; mufa i grzalka G 5/4; na odbiorze przedgonu zwykly zawor kulowy G 1/4.
 #       Skraplacz skrocony do 4,5 m zwojow (praca do 2700 W), glowica nizsza o 18 mm.
 #       Kieszen T0 to prosta rurka 270 mm, wystajaca ok. 10 mm nad stozek.
-#       Opcja do sprawdzenia: 5 pierscieni rozpreznych w zlozu (PIER_TYP: PASEK lub DRUT), domyslnie BRAK; praca na sekcji 2,5 kW.
+#       Opcja do sprawdzenia: 5 pierscieni rozpreznych w zlozu (PIER_TYP: ZABKI, PASEK lub DRUT), domyslnie BRAK; praca na sekcji 2,5 kW.
 #
 # Moduly od dolu: KOCIOL, BUFOR, Z1, Z2, OLM, Z4, GLOWICA.
 # Tylko dwa rozmiary clampow: 2,5 cala (rura 63,5) i 8 cali (rura 204).
@@ -119,8 +119,8 @@ SITO_R, SITO_G = 29.8, 1.0   # krazek D59,6; grubosc splotu = 2 druty
 SITO_W, SITO_M = 3.0, 0.5   # kupna siatka tkana 304: oczko 3,0, drut 0,5 mm
 PIER_RO, PIER_RI, PIER_G = 30.1, 28.5, 3.0   # wkladka D60,2/57, luzno w rurze
 # pierscienie rozprezne bez siatki, niespawane: zawracaja ciecz ze sciany do zloza (wysokosc od dolu modulu)
-PIER_TYP = "BRAK"            # opcja do sprawdzenia: "PASEK" 3x1,5 (304) albo "DRUT" fi 2 (1.4310), rozprezne; "BRAK" = podstawa
-PIER_DRUT, PIER_PRZER = 2.0, {"PASEK": 2.35, "DRUT": 1.8}   # srednica drutu, przeciecie po wlozeniu
+PIER_TYP = "BRAK"            # opcja do sprawdzenia: "ZABKI" obrecz z blachy 0,5, "PASEK" 3x1,5 albo "DRUT" fi 2; "BRAK" = podstawa
+PIER_DRUT, PIER_PRZER = 2.0, {"ZABKI": 2.5, "PASEK": 2.35, "DRUT": 1.8}   # srednica drutu, przeciecie po wlozeniu
 PIER_ZL = {"Z1": (210.0, 410.0), "Z2": (210.0, 410.0), "Z4": (150.0,)}
 ZACZ_L, ZACZ_B = 2.0, 6.0   # zaczep: ile wystaje do srodka, szerokosc
 BELKA = 1.5                 # szerokosc belki podpierajacej siatke
@@ -897,6 +897,19 @@ R_KOM = B_KOM_RO - B_KOM_G                   # promien wewnetrzny komina bufora
 SITO_KOM = siatka(R_KOM - 0.3, R_KOM - 1.5)[0]
 
 
+def obrecz_z_zabkami(zr, n=30):
+    """Obrecz 3 mm przy scianie, pod nia zabki 3,5 mm odgiete do srodka. Zwraca (obrecz, ten sam ksztalt bez wciec)."""
+    pelny = obrot([(RI, zr), (RI, zr + 3.0), (RI, zr + 6.03), (RI - 0.5, zr + 6.03), (RI - 0.5, zr + 3.165),
+                   (RI - 2.183, zr + 0.25), (RI - 1.75, zr)][1:])
+    naciecia = []
+    for i in range(n):
+        w = Part.Face(Part.makePolygon([V(24, 0, zr + 2.6), V(24, 3.3, zr - 0.3), V(24, -3.3, zr - 0.3),
+                                        V(24, 0, zr + 2.6)])).extrude(V(6.2, 0, 0))
+        w.rotate(V(0, 0, 0), V(0, 0, 1), 360.0 / n * (i + 0.5))
+        naciecia.append(w)
+    return bryla(pelny.cut(naciecia)), pelny
+
+
 def pierscien_z_krzyzakiem(z1, z2, r=PIER_RO, rp=PIER_RI):
     """Pierscien wkladki z dwiema skrzyzowanymi belkami, jedna bryla."""
     p = obrot([(rp, z1), (r, z1), (r, z2), (rp, z2)])
@@ -963,17 +976,22 @@ def buduj_zloze(m):
         port_termometru(m, "T10", RO, Z1_SONDA, 0, 50.0, "10 polka")
     luzne = []
     for n, zr in enumerate(PIER_ZL[m] if PIER_TYP != "BRAK" else ()):         # przeciecia na przemian po obu stronach
-        if PIER_TYP == "DRUT":
+        if PIER_TYP == "ZABKI":
+            q, pelny = obrecz_z_zabkami(zr)
+            gr, wys, op = 2.3, 6.03, "blacha 0,5, pasek 186x6,5, 30 zabkow odgietych do srodka 60 st. od poziomu"
+        elif PIER_TYP == "DRUT":
             q = Part.makeTorus(RI - PIER_DRUT / 2, PIER_DRUT / 2, V(0, 0, zr + PIER_DRUT / 2))
             gr, wys, op = PIER_DRUT, PIER_DRUT, "drut sprezynowy 1.4310 fi 2, dlugosc 182"
         else:
             q = rura(RI, RI - 1.5, zr, zr + PIER_G)
             gr, wys, op = 1.5, PIER_G, "pasek 3x1,5, dlugosc 183"
+        if PIER_TYP != "ZABKI":
+            pelny = None
         x = (RI - gr - 1, RI + 1) if n % 2 else (-RI - 1, -RI + gr + 1)
         pp = PIER_PRZER[PIER_TYP] / 2
         q = bryla(q.cut(pudlo(x[0], x[1], -pp, pp, zr - 1, zr + wys + 1)))
         # styk drutu z rura jest linia: ze zloza wycinamy prosty pierscien wokol drutu
-        luzne.append(q if PIER_TYP != "DRUT" else rura(RI, RI - gr, zr, zr + wys))
+        luzne.append({"PASEK": q, "ZABKI": pelny, "DRUT": rura(RI, RI - gr, zr, zr + wys)}[PIER_TYP])
         dodaj(m, "PIERSCIEN_SCIENNY_%d" % (n + 1), q, MIEDZ,
               opis="Pierscien rozprezny bez siatki: %s, zwiniety na D61,5; ma dolegac do rury, Z=%g" % (op, zr))
     if POKAZ_ZLOZE:
