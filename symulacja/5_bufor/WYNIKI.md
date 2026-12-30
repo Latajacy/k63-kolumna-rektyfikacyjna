@@ -53,7 +53,7 @@ Zalanie jest częstsze niż w starszych wynikach (6–8% przy 2500 W), bo dobrze
 
 - **Różnice ryzyka o 1–2 punkty** to szum losowania.
 - **R4.9 ma więcej serca niż R5.1**, bo odbiera mniej przedgonu, 0,3 l zamiast 0,5 l. Dlatego ma też znacznie więcej octanu etylu, zwykle ok. 29 mg/l.
-- **Przy ruszaniu pompy** przez kilkanaście minut może być więcej pary. Zalanie wychodzi wtedy w 21% wariantów, więc do tego momentu lepiej grzać 2,2–2,3 kW.
+- **Przy ruszaniu pompy** przez kilkanaście minut może być więcej pary. Zalanie wychodzi wtedy w 21% wariantów przy 2500 W i w ok. 1% przy 2000 W.
 
 ## Czego nie wiadomo
 

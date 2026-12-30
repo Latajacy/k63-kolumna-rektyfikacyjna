@@ -4,7 +4,7 @@
 
 Para w kominie grzeje ciecz w wąskiej szczelinie dookoła niego. Pęcherzyki pchają ciecz do góry i rurkami na środek sprężynek. Poziom w buforze powoli opada, więc na koniec zostaje w nim mniej alkoholu.
 
-**Wynik.** Serca jest 6,7 l (6,0–7,4) zamiast 6,3 l w zwykłym buforze R5.1, przy tej samej czystości. Prawie tyle samo, 6,6 l, daje prostszy bufor 1,5 l bez pompy, z osłoną dna.
+**Wynik.** Serca jest 6,7 l (6,0–7,4) zamiast 6,3 l w zwykłym buforze R5.1, przy tej samej czystości: ryzyko ponad 5 mg/l fuzli to 6% i 5%, czyli różnica w granicach szumu. Prawie tyle samo, 6,6 l, daje prostszy bufor 1,5 l bez pompy, z osłoną dna.
 
 ![Bufor z pompą, model 3D](K63_R51P_bufor.png)
 
@@ -65,7 +65,8 @@ Na tulei od strony okna zarysuj trzy kreski: 216, 200 i 185 mm od spodu bufora. 
 - **Czystość jest ta sama.** Różnice ryzyka o 1 punkt to szum losowania.
 - **Szybszy odbiór nie pomaga.** Przy 25 ml/min pompa daje ok. 6,3 l i 12% ryzyka, przy 30 ml/min ok. 6,0 l i 15% (tylko 60 wariantów, więc z grubsza).
 - **Ocieplenie** zmienia wynik z pompą tylko o ok. 0,02 l. Skraca grzanie i oszczędza prąd, ale do kolumny idzie więcej pary, więc zapas do zalania jest mniejszy.
-- **Zalanie:** gdy pompa rusza, przez kilkanaście minut może być więcej pary. Do tego momentu lepiej grzać 2,2–2,3 kW.
+- **Zalanie:** gdy pompa rusza, przez kilkanaście minut może być więcej pary. Na sekcji 2,5 kW zalanie wychodzi wtedy w ok. 20% wariantów. Gdy kolumna pluje, wyłączyć grzanie.
+- **Praca na 2,0 kW** zmniejsza ryzyko zalania do ok. 1%, ale serca jest ok. 0,25 l mniej, a ryzyko fuzli rośnie z 5% do 9% (80 wariantów). Przełącznik 2 / 2,5 kW jest opisany na stronie 23 zeszytu. Przełączaj po wyłączeniu grzania.
 - Dwa razy krótszy krok obliczeń zmienia pojedynczy wynik najwyżej o 0,11 l, a medianę o 0,05 l.
 
 ## Czy modelowi można ufać
@@ -106,8 +107,8 @@ Sprężynki wsypuje się od spodu, przy odwróconym buforze. Sitko trzyma się t
 ## Pierwsza próba
 
 1. **Zimna woda, przed przyspawaniem pokrywy.** Lać do bufora ok. 150 ml/min. Woda ma wychodzić równo z 4 rurek i kapać z ich końców, a nie wracać spodem na ściankę. Potem sprawdzić, czy 3 otwory puszczają wodę.
-2. **Bez odbioru, 2,2–2,3 kW.** Patrzeć przez wizjer. Najpierw poziom dochodzi do rurek i ciecz się przez nie przelewa. Pompa powinna ruszyć przy ok. 92–94°C w kotle i wtedy poziom zacznie spadać, a rurki dalej będą lały. Sama woda w kotle i buforze do tej próby się nie nadaje, bo nie ma różnicy temperatur.
-3. **Jeśli poziom nie spada do ok. 94–95°C w kotle,** otworzyć na chwilę spust do kotła i upuścić ok. 250 ml. W próbie A to uruchomiło pompę.
+2. **Zwykły przebieg na 2,5 kW, z odbiorem.** Patrzeć przez wizjer. Najpierw poziom dochodzi do rurek i ciecz się przez nie przelewa. W ok. połowie wariantów pompa rusza zaraz po zagotowaniu. W pozostałych dopiero w czasie odbioru, gdy w kotle jest 92–95°C. Wtedy poziom spada, a rurki dalej leją. Samo gotowanie bez odbioru może pompy nie uruchomić. Sama woda w kotle i buforze też się do tej próby nie nadaje, bo nie ma różnicy temperatur.
+3. **Jeśli pompa nie ruszy do 95°C w kotle,** niczego nie upuszczać. Spustu nie wolno otwierać, dopóki T0 i TB nie spadną poniżej 40°C. Rurki działają wtedy jak zwykły przelew, a serce kończy się na sygnałach T10 i TB. Dopiero po wyłączeniu grzania i ostygnięciu opróżnić bufor i sprawdzić, czy 3 otwory Ø 2 są drożne.
 4. **W czasie serca** poziom powinien powoli opadać do ok. 45%, czyli poniżej okna. Jeśli wróci w okno, rurki przestaną lać albo skoczy TB, pompa stanęła i serce trzeba kończyć na sygnałach T10 i TB.
 
 ## Patent

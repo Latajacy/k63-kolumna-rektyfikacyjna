@@ -132,6 +132,7 @@ PIER_ZL = {"Z1": (230.0, 460.0), "Z2": (230.0, 460.0), "Z4": (150.0,)}
 # sito stozkowe: kat od poziomu, promien brzegu (lezy na pierscieniu D57,5 w srodku), grubosc w pionie
 SS_KAT, SS_R, SS_G = 50.0, 29.8, 1.0 / math.cos(math.radians(50.0))
 SS_TG = math.tan(math.radians(SS_KAT))
+SS_CZUB = 1.5               # promien otworu po ucieciu czubka (D3, tyle co oczko): luz nad daszkiem prostego OLM ok. 5,6 mm
 WOLNE = 4.0                 # wolne miejsce pod plaskim sitem gornym, zeby sprezynki nie zatykaly oczek
 ZACZ_L, ZACZ_B = 2.0, 6.0   # zaczep: ile wystaje do srodka, szerokosc
 BELKA = 1.5                 # szerokosc belki podpierajacej siatke
@@ -914,7 +915,8 @@ def sito_stozkowe():
     """Siatka zwinieta w stozek czubkiem w dol. Z=0 to gora pierscienia, na ktorego wewnetrznej krawedzi lezy."""
     r0 = RI - 1.5
     z = lambda r: (r - r0) * SS_TG
-    st = obrot([(0, z(0)), (SS_R, z(SS_R)), (SS_R, z(SS_R) + SS_G), (0, z(0) + SS_G)])
+    c = SS_CZUB                        # czubek uciety: sito siega 23,5 mm pod czolo modulu
+    st = obrot([(c, z(c)), (SS_R, z(SS_R)), (SS_R, z(SS_R) + SS_G), (c, z(c) + SS_G)])
     t = SITO_W + SITO_M
     n, h = int(SS_R / t) + 1, SITO_W / 2
     d = [okrag(SS_R + 1, OS_O, OS_Z)]

@@ -41,6 +41,7 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | Wypełnienie | sprężynki pryzmatyczne, ok. 5,9 l |
 | Sita | 4 stożkowe pod kątem 50°, z siatki o oczku 3 mm. Szablon jest na stronie 34 zeszytu |
 | Skraplacz | rura karbowana DN12, jeden kawałek 6 m |
+| Ocieplenie | kauczuk EPDM 25 mm: straty ok. 180 W zamiast ok. 730 W. Szczegóły są na stronie 36 zeszytu |
 | Materiał | stal nierdzewna 304 lub 316L |
 
 OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta na rurze 63,5 (80 mm wysokości) i pełna na rurze 104 (114,5 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
@@ -72,7 +73,7 @@ R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
 | Folder lub plik | Zawartość |
 |---|---|
 | **[R5.1](R5.1)** | **aktualna wersja** |
-| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 35 stron A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami. Strona 34: szablon sita stożkowego. Strona 35: opcja z pompą gazową |
+| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 36 stron A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami. Strona 34: szablon sita stożkowego. Strona 35: opcja z pompą gazową. Strona 36: ocieplenie, materiały, grubości i straty ciepła |
 | [Rysunki techniczne](R5.1/dokumentacja/K63_R51_rysunki_techniczne.pdf) | 6 arkuszy A3 |
 | [Rzuty i przekroje](R5.1/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | [Model 3D](R5.1/model/K63_R51.FCStd) | gotowy plik FreeCAD z kolorami i przekrojem. Obok jest [makro](R5.1/model/K63_R51_kompletna.py), które buduje całą kolumnę |
@@ -97,8 +98,8 @@ Zasady dotyczą obu wersji, a numery stron zeszytu R5.1.
 3. **Grzałka zawsze pod cieczą.** W kotle ma zostać co najmniej 25 l.
 4. **Bez ognia i iskier.** Działająca wentylacja, gaśnica proszkowa lub CO₂ pod ręką. Pracującej kolumny nie zostawia się samej.
 5. **Elektrykę podłącza osoba z uprawnieniami.** Dwa osobne obwody 16 A, po jednym na sekcję grzałki, różnicówki 30 mA, uziemiony kocioł i każdy moduł kolumny.
-6. **Nie otwieraj spustu kotła ani bufora na gorąco.**
-7. **Przy wrzeniu może grzać tylko jedna sekcja.** Termostat w kotle odcina sekcję 2 kW przy 80°C. Sprawdź za każdym razem, czy naprawdę zgasła. Na obu sekcjach, czyli 4,5 kW, kolumna się zaleje, a skraplacz nie skropli całej pary.
+6. **Nie otwieraj spustu kotła ani bufora na gorąco.** Poczekaj, aż T0 i TB spadną poniżej 40°C.
+7. **Przy wrzeniu może grzać tylko jedna sekcja.** Termostat w kotle odcina przy 80°C tę sekcję, która nie pracuje, zwykle 2 kW. Sprawdź za każdym razem, czy naprawdę zgasła. Na obu sekcjach, czyli 4,5 kW, kolumna się zaleje, a skraplacz nie skropli całej pary.
 8. **Pierwszy rozruch tylko na wodzie.** Alkohol dopiero wtedy, gdy wszystkie próby ze strony 24 wyjdą dobrze.
 
 Pełna lista zasad jest na stronie 2 zeszytu. Części do odcięcia grzania są na liście zakupów na stronie 6.
@@ -120,7 +121,7 @@ Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW, przedgon 0,5 l przez 100 minut, od
 
 W nawiasach jest zakres dla 9 na 10 wariantów. Średnia moc serca to 96,7% (96,3–97,0%).
 
-**Zalewanie:** na 2,5 kW kolumna zalewa się w 10–13% wariantów, już z sitami stożkowymi. To więcej niż w poprzednich wynikach, bo dobrze ocieplona kolumna dostaje więcej pary. Na 2 kW jest to poniżej 1%. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 94%. Gdy kolumna zacznie pluć albo ciśnienie na manometrze szybko rośnie, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Ryzyko fuzli rośnie wtedy z 5% do 11%.
+**Zalewanie:** na 2,5 kW kolumna zalewa się w 10–13% wariantów, już z sitami stożkowymi. To więcej niż w poprzednich wynikach, bo dobrze ocieplona kolumna dostaje więcej pary. Na 2 kW jest to poniżej 1%. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 94%. Gdy kolumna zacznie pluć albo ciśnienie na manometrze szybko rośnie, wyłącz grzanie, odczekaj 5 minut i przełącznikiem ustaw pracę na 2 kW (strona 23 zeszytu). Przewodów grzałki nie przepinaj. Ryzyko fuzli rośnie wtedy z 5% do 11%.
 
 **Przedgony:** aldehyd octowy wychodzi zwykle 3,8 mg/l przy granicy 5 mg/l, a octan etylu 12,6 mg/l przy granicy 13 mg/l. Granice są przekroczone w 34% i 47% wariantów. Skład nastawu jest założony, więc to niepewne liczby.
 
