@@ -1,4 +1,4 @@
-"""Wyniki dla pracy na 2000 i 2500 W: serce, czas, ryzyko fuzli przy roznych sygnalach konca. Stad liczby ze str. 32 zeszytu."""
+"""Wyniki dla pracy na 2000 i 2500 W: serce, czas, ryzyko fuzli przy roznych sygnalach konca. Stad liczby ze str. 33 zeszytu."""
 import os, sys
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')          # bez tego procesy przeszkadzaja sobie nawzajem
 _T = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_T, os.path.join(_T, '..', '2_gotowanie')]      # wspolny model gotowania

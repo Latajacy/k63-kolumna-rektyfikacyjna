@@ -39,16 +39,16 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | Moduły | Z1 i Z2 po 690 mm, Z4 320 mm |
 | Bufor | ok. 2,8 l, na kotle, z wypełnieniem w kominie, bez palców parowych |
 | Wypełnienie | sprężynki pryzmatyczne, ok. 5,9 l |
-| Sita | 4 stożkowe pod kątem 50°, z siatki o oczku 3 mm. Szablon jest na stronie 34 zeszytu |
+| Sita | 4 stożkowe pod kątem 50°, z siatki o oczku 3 mm. Szablon jest na stronie 26 zeszytu |
 | Skraplacz | rura karbowana DN12, jeden kawałek 6 m |
-| Ocieplenie | kauczuk EPDM 25 mm: straty ok. 180 W zamiast ok. 730 W. Szczegóły są na stronie 36 zeszytu |
+| Ocieplenie | kauczuk EPDM 25 mm: straty ok. 180 W zamiast ok. 730 W. Szczegóły są na stronie 27 zeszytu |
 | Materiał | stal nierdzewna 304 lub 316L |
 
 OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta na rurze 63,5 (80 mm wysokości) i pełna na rurze 104 (114,5 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
 
 **Sita stożkowe** leżą na dole każdego modułu, czubkiem w dół. Ciecz, która spływa po ściance, schodzi po nich na środek. Mają więcej otworów niż płaskie, więc trudniej je zatkać. Pierścień sita musi dolegać do rury, szczelina do 0,10 mm.
 
-**Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma i pierwszy przebieg zrób bez nich. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale z nimi łatwiej zalać kolumnę. Są trzy wersje: obręcz z ząbkami (zawraca najwięcej cieczy), pasek i drut. Wymiary, szablon obręczy i sposób sprawdzenia są na stronie 33 zeszytu, a obliczenia, zrobione dla R4.9, w [osobnym opisie](symulacja/3_pierscienie/WYNIKI.md).
+**Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma i pierwszy przebieg zrób bez nich. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale z nimi łatwiej zalać kolumnę. Są trzy wersje: obręcz z ząbkami (zawraca najwięcej cieczy), pasek i drut. Wymiary, szablon obręczy i sposób sprawdzenia są na stronie 35 zeszytu, a obliczenia, zrobione dla R4.9, w [osobnym opisie](symulacja/3_pierscienie/WYNIKI.md).
 
 **Opcja do rozważenia: [bufor z pompą gazową](opcje/bufor_z_pompa).** Para sama podnosi ciecz z dna bufora na środek sprężynek, więc w buforze zostaje mniej alkoholu. W obliczeniach daje 6,7 l serca zamiast 6,3 l, przy tej samej czystości. Jest policzona i narysowana, ale niezbudowana. Prawie tyle samo, 6,6 l, daje zwykły bufor 1,5 l z osłoną dna. Pierwszą kolumnę zrób ze zwykłym buforem.
 
@@ -73,7 +73,7 @@ R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
 | Folder lub plik | Zawartość |
 |---|---|
 | **[R5.1](R5.1)** | **aktualna wersja** |
-| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 36 stron A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami. Strona 34: szablon sita stożkowego. Strona 35: opcja z pompą gazową. Strona 36: ocieplenie, materiały, grubości i straty ciepła |
+| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 37 stron A4. Strony 2–27: wymiary, lista cięcia, zakupy, montaż, próby, szablon sita i ocieplenie. Strony 28–34: założenia i wyniki obliczeń. Strona 35: opcja z pierścieniami. Strona 36: opcja z pompą gazową. Strona 37: źródła |
 | [Rysunki techniczne](R5.1/dokumentacja/K63_R51_rysunki_techniczne.pdf) | 6 arkuszy A3 |
 | [Rzuty i przekroje](R5.1/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | [Model 3D](R5.1/model/K63_R51.FCStd) | gotowy plik FreeCAD z kolorami i przekrojem. Obok jest [makro](R5.1/model/K63_R51_kompletna.py), które buduje całą kolumnę |
@@ -136,7 +136,7 @@ Czego nie wiadomo:
 - **Czy sprężynki zatkają sita.**
 - **Równość zraszania** w OLM i pod głowicą oraz pienienie w buforze.
 
-Pełna lista jest na stronie 31 zeszytu.
+Pełna lista jest na stronie 34 zeszytu.
 
 ## Jak uruchomić
 
