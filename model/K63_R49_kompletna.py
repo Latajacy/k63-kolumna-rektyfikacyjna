@@ -19,6 +19,7 @@
 # R4.9: blacha 1,5 mm (bufor: dno i pokrywa 3 mm); zamiast zaslepek 8 cali krazek w krocu ucietym
 #       na 6 mm; mufa i grzalka G 5/4; na odbiorze przedgonu zwykly zawor kulowy G 1/4.
 #       Kieszen T0 to prosta rurka 270 mm, wystajaca ok. 10 mm nad stozek.
+#       W zlozu 5 luznych pierscieni przy sciance; praca na sekcji 2 kW.
 #
 # Moduly od dolu: KOCIOL, BUFOR, Z1, Z2, OLM, Z4, GLOWICA.
 # Tylko dwa rozmiary clampow: 2,5 cala (rura 63,5) i 8 cali (rura 204).
@@ -116,6 +117,8 @@ T_NAK_R, T_SONDA_R = 10.0, 3.0      # nakretka D20, sonda D6
 SITO_R, SITO_G = 29.8, 1.0   # krazek D59,6; grubosc splotu = 2 druty
 SITO_W, SITO_M = 3.0, 0.5   # kupna siatka tkana 304: oczko 3,0, drut 0,5 mm
 PIER_RO, PIER_RI, PIER_G = 30.1, 28.5, 3.0   # wkladka D60,2/57, luzno w rurze
+# luzne pierscienie bez siatki: zawracaja ciecz ze sciany do zloza (wysokosc od dolu modulu)
+PIER_ZL = {"Z1": (210.0, 410.0), "Z2": (210.0, 410.0), "Z4": (150.0,)}
 ZACZ_L, ZACZ_B = 2.0, 6.0   # zaczep: ile wystaje do srodka, szerokosc
 BELKA = 1.5                 # szerokosc belki podpierajacej siatke
 CENTR_R1, CENTR_R2, CENTR_N = 17.0, 25.0, 6   # stozek: czubki i wciecia zabkow, liczba
@@ -129,7 +132,7 @@ O_SPLYW_R = 41.0
 O_ODB_R, O_ODB_RI, O_ODB_Z = 13.16 / 2, 3.0, O_POLKA + 2.5
 O_T_Z = 67.0                # sonda miedzy kominem a daszkiem
 O_MISA_R, O_MISA_Z, O_MISA_H = 23.0, 29.0, 7.0
-PKT3_R, DYSZA_D = 17.5, 3.2     # 3 punkty zraszania pod OLM
+PKT3_R, DYSZA_D = 17.5, 2.8     # 3 punkty zraszania pod OLM (dysze na prace 2 kW)
 # OLM uproszczony: dno modulu jest polka, przelew przez otwory w kominie
 OP_H, OP_DNO, OP_KOM_Z, OP_DASZEK_Z = 80.0, SZYJKA + 2, 34.0, 46.5
 OP_PRZELEW, OP_OTW_R = OP_DNO + 5.5, 3.0     # dolna krawedz i promien otworow
@@ -955,8 +958,16 @@ def buduj_zloze(m):
               opis="Stozek 1 mm z 6 zabkami: zbiera ciecz ze sciany, 6 punktow na r=17")
     if m == "Z1":
         port_termometru(m, "T10", RO, Z1_SONDA, 0, 50.0, "10 polka")
+    luzne = []
+    for n, zr in enumerate(PIER_ZL[m]):         # przeciecia na przemian po obu stronach
+        x = (PIER_RI - 1, PIER_RO + 1) if n % 2 else (-PIER_RO - 1, -PIER_RI + 1)
+        q = bryla(rura(PIER_RO, PIER_RI, zr, zr + PIER_G).cut(
+            pudlo(x[0], x[1], -2, 2, zr - 1, zr + PIER_G + 1)))
+        luzne.append(q)
+        dodaj(m, "PIERSCIEN_SCIENNY_%d" % (n + 1), q, MIEDZ,
+              opis="Luzny pierscien 3x1,5 bez siatki, wciskany przy zasypywaniu, Z=%g" % zr)
     if POKAZ_ZLOZE:
-        z = walec(RI, STREFA, L - STREFA)
+        z = walec(RI, STREFA, L - STREFA).cut(luzne)
         if m == "Z1":
             z = z.cut(walec_x(T_SONDA_R, -5, 40, Z1_SONDA))
         dodaj(m, "HENITOM_UMOWNY", z, ZLOZE, 75,
@@ -1005,7 +1016,7 @@ def buduj_olm():
     mis = bryla(mis.common(walec(ri, z - 5, z + 15)).cut(wn)).cut(
         [walec(DYSZA_D / 2, z - 1, z + 3, x, y) for x, y in pkt])
     dodaj(m, "MISA_POWROTU_3", mis, WODA,
-          opis="Powrot flegmy w 3 punktach na r17,5, dysze D3,2")
+          opis="Powrot flegmy w 3 punktach na r17,5, dysze D2,8")
     w = bryla(pudlo(r - 2, ri + 1, -1, 1, z, z + 5).cut(walec(r, z - 5, z + 15))
               .common(walec(ri, z - 5, z + 15)))
     dodaj(m, "WSPORNIK_MISY", az(w, 180), opis="Drugi punkt podparcia misy")

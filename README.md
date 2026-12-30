@@ -15,25 +15,29 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | | |
 |---|---|
 | Kocioł | 70 l, wsad 35–55 l, w kotle zawsze co najmniej 25 l |
-| Grzałka | 3500 W do rozgrzewania, praca do 2700 W |
+| Grzałka | dwie sekcje, 1,5 + 2 kW: obie do rozgrzewania, praca tylko na 2 kW |
 | Rura kolumny | 63,5 × 1,5 mm, złącza clamp 2,5 cala |
 | Wysokość | 2671 mm z prostym OLM, 2699 mm z pełnym |
 | Bufor | ok. 2,6 l, na kotle, z wypełnieniem w kominie |
-| Wypełnienie | sprężynki pryzmatyczne, ok. 5,5 l |
+| Wypełnienie | sprężynki pryzmatyczne, ok. 5,5 l, a w nich 5 luźnych pierścieni przy ściance |
 | Skraplacz | rura karbowana DN12, jeden kawałek 7 m |
 | Materiał | stal nierdzewna 304 lub 316L |
 
-OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta (80 mm) i pełna (108 mm). Do pierwszej kolumny polecana jest prosta.
+OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta (80 mm) i pełna (108 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
+
+Pierścienie zawracają do sprężynek ciecz, która spływa po ściance. Nie spawa się ich, a do mycia wychodzą razem ze sprężynkami. Wymiary są na stronie 12 zeszytu.
 
 ## Co jest w repozytorium
 
 | Plik | Zawartość |
 |---|---|
-| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 31 stron A4. **Zacznij tutaj.** Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–31: założenia, wyniki obliczeń, źródła |
+| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 32 strony A4. **Zacznij tutaj.** Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła |
 | [Rysunki techniczne](dokumentacja/K63_R49_rysunki_techniczne.pdf) | 5 arkuszy A3 |
 | [Rzuty i przekroje](dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | [Model 3D](model/K63_R49_kompletna.py) | makro FreeCAD, które buduje całą kolumnę |
-| [Symulacja](symulacja/K63_symulacja_R49.py) | przebieg procesu w Pythonie |
+| [Raport z drugiej symulacji](symulacja/symulacja_2/RAPORT.md) | praca na 2 kW, koniec serca, zalewanie, spływ po ściance i pierścienie |
+| [Druga symulacja](symulacja/symulacja_2) | kod w Pythonie, z niego pochodzą wyniki poniżej |
+| [Pierwsza symulacja](symulacja/K63_symulacja_R49.py) | prostszy model w Pythonie, strony 26–29 zeszytu |
 
 Szablony z zeszytu drukuj w skali 100% i sprawdź linijkę kontrolną.
 
@@ -45,7 +49,8 @@ Szablony z zeszytu drukuj w skali 100% i sprawdź linijkę kontrolną.
 4. **Bez ognia i iskier.** Działająca wentylacja, gaśnica proszkowa lub CO₂ pod ręką. Pracującej kolumny nie zostawia się samej.
 5. **Elektrykę podłącza osoba z uprawnieniami.** Osobny obwód, różnicówka 30 mA, uziemiony kocioł i każdy moduł kolumny.
 6. **Nie otwieraj spustu kotła ani bufora na gorąco.**
-7. **Pierwszy rozruch tylko na wodzie.** Alkohol dopiero wtedy, gdy wszystkie próby ze strony 24 wyjdą dobrze.
+7. **Po rozgrzaniu wyłącz sekcję 1,5 kW.** Z obliczeń wynika, że na 3,5 kW kolumna najpewniej się zaleje.
+8. **Pierwszy rozruch tylko na wodzie.** Alkohol dopiero wtedy, gdy wszystkie próby ze strony 24 wyjdą dobrze.
 
 Pełna lista zasad jest na stronie 2 zeszytu. Części do odcięcia grzania są na liście zakupów na stronie 6.
 
@@ -55,18 +60,25 @@ W Polsce wyrób alkoholu etylowego wymaga wpisu do rejestru prowadzonego przez K
 
 ## Wyniki z symulacji
 
-Wsad 55 l o mocy 16%, 2200 W do pary, wysokość półki 55 mm. Serce ma moc 96,5% i jest zbierane do chwili, gdy bufor osiągnie 84°C.
+Wsad 55 l o mocy 16%, praca na sekcji 2 kW (ok. 1700 W pary po stratach), odbiór 20 ml/min, koniec serca przy 84°C w buforze. Policzono 1500 wariantów założeń, bez spływu po ściance. **To obliczenia, a nie pomiary.**
 
-| Tempo odbioru | Serce | Czas od zagotowania |
+| | Najczęściej | 9 na 10 wariantów |
 |---|---|---|
-| 15 ml/min | 7,1 l | 9,8 h |
-| 20 ml/min | 7,0 l | 7,8 h |
-| 24 ml/min | 6,8 l | 6,7 h |
+| Serce | 6,7 l | 5,9–7,5 l |
+| Czas od zagotowania | 7,6 h | 6,7–8,6 h |
+| Średnia moc serca | 96,7% | 96,3–97,0% |
+
+**Kiedy kończyć serce:** gdy termometr T10 w dolnym module wzrośnie o 1°C albo bufor dojdzie do 84°C. Liczy się pierwszy sygnał.
+
+**Pierścienie:** gdy doliczyć spływ po ściance, ryzyko, że w sercu będzie ponad 5 mg fuzli na litr alkoholu, spada z 28% do 17–20%. Przyjęto, że pierścienie zbierają 50–80% cieczy ze ścianki. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
+
+Pierwsza symulacja liczyła 2200 W pary, czyli ok. 2,7 kW z gniazdka, i dawała 7,1, 7,0 i 6,8 l serca przy 15, 20 i 24 ml/min. Druga przy tych samych założeniach daje prawie to samo.
 
 Czego nie wiadomo:
 
 - **Wysokość półki** dla tych sprężynek w rurze 63,5 mm. To najważniejsza niewiadoma dla tempa odbioru.
-- **Ilość fuzli.** Zmiana ich lotności o 20% zmienia wynik kilkanaście razy i więcej, więc symulacja nie dowodzi czystości. Pokaże ją dopiero chromatograf.
+- **Ilość fuzli.** Zależnie od założeń wychodzi od prawie zera do 11 mg/l, więc symulacja nie dowodzi czystości. Pokaże ją dopiero chromatograf.
+- **Spływ po ściance** i to, ile naprawdę dają pierścienie.
 - **Równość zraszania** w OLM i pod głowicą oraz pienienie w buforze.
 
 Pełna lista jest na stronie 31 zeszytu.
@@ -75,7 +87,16 @@ Pełna lista jest na stronie 31 zeszytu.
 
 **Model 3D.** Otwórz `model/K63_R49_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`.
 
-**Symulacja.**
+**Druga symulacja.** Pojedyncze gotowania liczą się kilkanaście sekund, tabele z raportu ok. 10 minut na 4 rdzeniach.
+
+```
+cd symulacja/symulacja_2
+pip install -r requirements.txt
+python uruchom.py
+python tabele.py 300
+```
+
+**Pierwsza symulacja.** Wypisuje siedem wariantów dla 83 i 84°C w buforze.
 
 ```
 cd symulacja
@@ -83,10 +104,10 @@ pip install -r requirements.txt
 python K63_symulacja_R49.py
 ```
 
-Program wypisuje siedem wariantów dla 83 i 84°C w buforze. Sprawdzono z numpy 2.6.0, scipy 1.18.1 i thermo 0.6.1.
+Sprawdzono z numpy 2.5 (druga) i 2.6 (pierwsza), scipy 1.18.1, thermo 0.6.1 i numba 0.68.1.
 
 ## Uwagi i wyniki
 
-Uwagi do projektu zgłaszaj w zakładce Issues, najlepiej zanim ktoś zacznie ciąć blachę. Jeśli zbudujesz kolumnę, przydadzą się: moc z licznika, przepływ i temperatury wody, temperatury OLM i bufora co 15 minut, tempo odbioru, ilość serca przy 83 i 84°C oraz wynik z chromatografu.
+Uwagi do projektu zgłaszaj w zakładce Issues, najlepiej zanim ktoś zacznie ciąć blachę. Jeśli zbudujesz kolumnę, przydadzą się: moc z licznika, przepływ i temperatury wody, temperatury T10, OLM i bufora co 15 minut, tempo odbioru, ilość serca przy 83 i 84°C oraz wynik z chromatografu.
 
 Bufor nad kotłem nie jest nowym pomysłem, na forach opisywano go co najmniej od 2014 r. Podziękowania dla osób, które podzieliły się tam pomiarami.
