@@ -40,7 +40,7 @@ Grzałka 2,5 + 2 kW, trzy stożki, bez pierścieni, spływ po ściance włączon
 
 Gdy na 2,5 kW kolumna pluje, można pracować na sekcji 2 kW. Serca jest wtedy tyle samo (6,7 l w 7,6 h), ale ryzyko fuzli przy końcu na TB 84°C rośnie z 16% do 29%.
 
-Te liczby daje `python moc.py` z folderu [3_pierscienie](../3_pierscienie).
+Serce, czas i ryzyko fuzli liczy `python moc.py` z folderu [3_pierscienie](../3_pierscienie), a szansę zalania `python licz.py` z tego samego folderu, dla 2000 i 2700 W.
 
 > [!NOTE]
 > **Dalsza część raportu powstała wcześniej, dla pracy na 2 kW** i grzałki 1,5 + 2 kW. Porównania między układami i wnioski nadal obowiązują, ale same liczby dotyczą 2 kW. Dla obecnego projektu bierz liczby z tabel powyżej.
