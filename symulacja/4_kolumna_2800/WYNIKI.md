@@ -1,4 +1,6 @@
-# K63 R5.1: cały układ przy 2500 W
+# K63: cały układ przy 2500 W, starsze wyniki
+
+> **Aktualne liczby dla R5.1 są w [5_bufor](../5_bufor/WYNIKI.md): 6,3 l serca, 7,9 h, ryzyko 5%.** Ta strona dotyczy wersji z palcami parowymi, których w R5.1 już nie ma, i zakłada stałe 50 W na stopień. Dokładniejszy model daje dla niej 5,5 l, więc 6,2 l poniżej było zawyżone. Strona zostaje, bo pokazuje, jak wybrano złoże i sita. Do tego służą porównania układów, a nie pojedyncze liczby.
 
 Grudzień 2026. **To obliczenia, a nie pomiary, nikt jeszcze tej kolumny nie zbudował.** Wsad 55 l 16%, odbiór 20 ml/min, przedgon 0,5 l przez 100 min, 300 wariantów z losowanymi założeniami. Spływ po ściance włączony.
 

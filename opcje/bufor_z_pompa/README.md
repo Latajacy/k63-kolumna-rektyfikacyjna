@@ -1,0 +1,102 @@
+# Opcja do rozważenia: bufor K63 z pompą gazową
+
+> **Policzona i narysowana, ale niezbudowana.** Pierwszą kolumnę zrób ze zwykłym buforem z [R5.1](../../R5.1).
+
+Para w kominie grzeje ciecz w wąskiej szczelinie dookoła niego. Pęcherzyki pchają ciecz do góry i rurkami na środek sprężynek. Poziom w buforze powoli opada, więc na koniec zostaje w nim mniej alkoholu.
+
+**Wynik.** Serca jest 6,7 l (6,0–7,4) zamiast 6,3 l w zwykłym buforze R5.1, przy tej samej czystości. Prawie tyle samo, 6,6 l, daje prostszy bufor 1,5 l bez pompy, z osłoną dna.
+
+![Bufor z pompą, model 3D](K63_R51P_bufor.png)
+
+![Rysunek z wymiarami](bufor_pompa_rysunek.png)
+
+## Co zmieniono względem R5.1
+
+| Część | R5.1 | Z pompą |
+| --- | --- | --- |
+| Wąsy | 2 sztuki | brak |
+| Tuleja pompy | brak | rura 85 × 2, długość 227 mm |
+| Szczelina | brak | 2,45 mm, trzymają ją 3 dystanse |
+| Wlot do szczeliny | brak | 3 otwory Ø 2, co 120°, tuż nad dnem |
+| Wylot | końce wąsów | 4 rurki Ø 10 × 1 przez komin, koniec 16 mm od osi |
+| Dno | grzane parą z kotła | osłona z blachy 1 mm i 7 mm powietrza |
+| Komin | długość 237 mm | długość 242 mm, 8 mm wystaje pod dno |
+| Pojemność do przelewu | 2,8 l | 2,7 l |
+| Płynowskaz bufora | brak | rurka 14 × 2, pokazuje, czy pompa pracuje |
+
+Płaszcz, pokrywa, daszek, spust, kieszeń TB, sprężynki i wysokość bufora 304 mm są bez zmian. Cała kolumna ma nadal 2793 mm. Model 3D ma 172 części, 0 błędów i 0 kolizji (wersja z prostym OLM).
+
+## Dlaczego takie wymiary
+
+- **Szczelina 2,45 mm.** Między 2 a 4 mm serce zmienia się najwyżej o 0,04 l, a 1,5 mm wypada gorzej. Rura 85 × 2 jest z typowego szeregu rur spożywczych, tak jak 104 i 154. Dostępności i ceny nie sprawdzono.
+- **Trzy małe otwory.** Przy 8 otworach Ø 6 pompa pracuje skokami co kilka minut, od ok. 10 do 300 ml/min. Otwory Ø 2 tłumią skoki. Dlatego dół tulei musi być przyspawany szczelnie: szpara 0,1 mm miałaby większe pole niż te otwory.
+- **Rurki do środka.** Gdyby ciecz spływała po ściance komina, serca byłoby 5,7 l zamiast 6,7 l.
+- **Osłona dna.** Bez niej para z kotła gotuje bufor także poza szczeliną i zabiera ok. 0,2–0,3 l serca. Blacha zatrzymuje pod dnem powietrze. Otworek Ø 2 wyrównuje ciśnienie i odprowadza skropliny. Nie zaślepiać go.
+- **Gdy pompa nie ruszy,** te same rurki działają jak zwykły przelew z dna bufora. Serca jest wtedy ok. 6,4 l. Gdyby otwory się zatkały, ciecz przeleje się przez krawędź komina.
+
+## Obliczenia
+
+55 l nastawu 16%, 2500 W, odbiór 20 ml/min, 300 wariantów na układ. Koniec serca na pierwszym z sygnałów: TB 84°C albo T10 +1°C. Ocieplenie ok. 25–30 mm na całości, straty razem ok. 190 W.
+
+| Układ | Serce | Ryzyko ponad 5 mg/l fuzli | Alkohol zostający w buforze | Czas, gdy komin wysycha |
+| --- | --- | --- | --- | --- |
+| R5.1, zwykły bufor | 6,3 l (5,5–7,1) | 5% | 1,0 l | 17% |
+| R5.1 z osłoną dna | 6,4 l (5,6–7,1) | 5% | 1,0 l | 9% |
+| **pompa 2,7 l** | **6,7 l (6,0–7,4)** | **6%** | **0,43 l** | **3%** |
+| pompa, bufor 1,5 l | 6,7 l (6,0–7,4) | 6% | 0,24 l | 1% |
+| bufor 1,5 l bez pompy, z osłoną dna | 6,6 l (5,9–7,3) | 6% | 0,54 l | 4% |
+| pompa, ale ciecz po ściance komina | 5,7 l (4,5–6,7) | 8% | 0,5 l | 0% |
+
+- **Czystość jest ta sama.** Różnice ryzyka o 1 punkt to szum losowania.
+- **Szybszy odbiór nie pomaga.** Przy 25 ml/min pompa daje ok. 6,3 l i 12% ryzyka, przy 30 ml/min ok. 6,0 l i 15% (tylko 60 wariantów, więc z grubsza).
+- **Ocieplenie** zmienia wynik z pompą tylko o ok. 0,02 l. Skraca grzanie i oszczędza prąd, ale do kolumny idzie więcej pary, więc zapas do zalania jest mniejszy.
+- **Zalanie:** gdy pompa rusza, przez kilkanaście minut może być więcej pary. Do tego momentu lepiej grzać 2,2–2,3 kW.
+- Dwa razy krótszy krok obliczeń zmienia pojedynczy wynik najwyżej o 0,11 l, a medianę o 0,05 l.
+
+## Czy modelowi można ufać
+
+Model porównano z trzema próbami opisanymi na forum homedistiller. Wymiary kominów z tych prób trzeba było założyć.
+
+| Próba | Zmierzone | Model |
+| --- | --- | --- |
+| próba A, kocioł 99,2°C | poziom 1,4 l, bufor 82,0°C | najczęściej 0,8–1,3 l, 81–83°C |
+| próba A, kocioł 94,5°C | poziom 2,7 l, bufor 79,5°C | ok. 1,5 l, 79,3°C |
+| próba B, kocioł 90–97,5°C | bufor 79,0–80,8°C | 78,6–81,9°C |
+| próba B, koniec | zostało 0,66 l | ok. 2,2 l |
+| próba C, koniec | zostało 0,8 l | ok. 2,4 l |
+
+Temperatury bufora w czasie serca zgadzają się dobrze, poziom z grubsza. Przy skrajnych założeniach o ruchu pęcherzy poziom wychodzi od 0,4 do 2 l. Na samym końcu gotowania model za wcześnie zatrzymuje pompę, a w próbie A pompa ruszyła później, niż liczy model. Tej części nie traktuj jako pewnej.
+
+## Lista cięcia, tylko nowe części (304)
+
+| Część | Materiał | Sztuk |
+| --- | --- | --- |
+| Tuleja | rura 85 × 2, 227 mm, równo ucięta | 1 |
+| Pierścień górny | blacha 2 mm, Ø 81 / 76,2 | 1 |
+| Komin | rura 76,1 × 1,5, 242 mm, 4 otwory Ø 10 z osią 220 mm od spodu bufora | 1 |
+| Rurki pompy | rura 10 × 1, ok. 22 mm | 4 |
+| Dystanse | pręt lub blacha 2,4 mm, 4 × 6 mm | 3 |
+| Osłona dna | blacha 1 mm, krążek Ø 196 z otworem Ø 76,2 | 1 |
+| Obrzeże osłony | pasek 1 × 7 mm, ok. 615 mm, zwinięty w obręcz Ø 196 | 1 |
+| Wsporniki daszka | blacha 3 mm, ok. 7 × 48 mm | 3 |
+| Płynowskaz | 2 króćce 10 × 1 i rurka 14 × 2 z FEP lub PFA, 200 mm | 1 |
+
+**Kolejność spawania:** rurki do komina i zeszlifować na zewnątrz na równo, komin do dna, dystanse, tuleja szczelnie do dna, pierścień górny, wsporniki i daszek, płaszcz z króćcami, pokrywa, na końcu osłona pod dnem. Przed zamknięciem pokrywą zrobić próbę wodną, bo potem do tulei nie ma dostępu.
+
+## Pierwsza próba
+
+1. **Zimna woda, przed przyspawaniem pokrywy.** Lać do bufora ok. 150 ml/min. Woda ma wychodzić równo z 4 rurek i kapać z ich końców, a nie wracać spodem na ściankę. Potem sprawdzić, czy 3 otwory puszczają wodę.
+2. **Bez odbioru, 2,2–2,3 kW.** Patrzeć na płynowskaz. Najpierw poziom dochodzi do przelewu. Pompa powinna ruszyć przy ok. 92–94°C w kotle i wtedy poziom zacznie spadać. Sama woda w kotle i buforze do tej próby się nie nadaje, bo nie ma różnicy temperatur.
+3. **Jeśli poziom nie spada do ok. 94–95°C w kotle,** otworzyć na chwilę spust do kotła i upuścić ok. 250 ml. W próbie A to uruchomiło pompę.
+4. **W czasie serca** poziom powinien powoli opadać do ok. 45%. Jeśli nagle rośnie albo skacze TB, pompa stanęła i serce trzeba kończyć na sygnałach T10 i TB.
+
+## Patent
+
+Zasada pochodzi z Bufora 2020 Igora Szulmana, RU 2729618 C1. To patent rosyjski, [innych zgłoszeń Google Patents nie pokazuje](https://patents.google.com/patent/RU2729618C1/ru). To nie jest opinia prawna.
+
+## Pliki
+
+- `K63_R51P.FCStd`: cała kolumna z tym buforem, gotowy plik FreeCAD z kolorami. Ukryta grupa „Przekrój” pokazuje wnętrze: zaznacz ją i naciśnij spację.
+- `K63_R51P_kompletna.py`: makro FreeCAD, które buduje ten model.
+- `K63_R51P_bufor.step`: sam bufor do otwarcia w dowolnym programie 3D.
+- [Obliczenia](../../symulacja/5_bufor/WYNIKI.md).

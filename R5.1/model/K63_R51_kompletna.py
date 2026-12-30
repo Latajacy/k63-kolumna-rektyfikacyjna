@@ -32,6 +32,7 @@
 #       w kotle; plynowskaz ma wlasny dolny krociec w plaszczu, niezalezny od spustu.
 #       Pelny OLM zostaje na rurze 104, tez z jeziorkiem 12 mm: +34,5 mm wysokosci.
 #       Szeroki prosty OLM na rurze 104 zostal w R5.0.
+#       Bufor bez palcow parowych: 2,8 l do wylotu wasow, wymiary bez zmian.
 #
 # Moduly od dolu: KOCIOL, BUFOR, Z1, Z2, OLM, Z4, GLOWICA.
 # Tylko dwa rozmiary clampow: 2,5 cala (rura 63,5) i 8 cali (rura 204).
@@ -98,19 +99,11 @@ B_H, B_R, B_RO = 304.0, 75.0, 77.0           # plaszcz: rura 154x2
 B_DNO, B_POKR = 3.0, B_H - 21.0              # pokrywa 3 mm; dno 3 mm grzane para z szyjki D200
 B_ZL_H, B_ZL_Z = 200.0, B_DNO + 5.0          # zloze w kominie: wysokosc, poczatek
 B_KOM_RO, B_KOM_G = 76.1 / 2, 1.5
-B_V = 2.599e6               # wymagana objetosc cieczy do krawedzi komina [mm3]
-# podgrzewacze bierne: palce parowe otwarte do kotla. 0 = bez palcow.
-# Obliczenia: 4 sztuki pokrywaja straty nawet nieizolowanego bufora (ok. 100 W)
-# przy ostroznym U=250; 8 sztuk skraca proces o mniej niz 1 min.
-P_N = int(globals().get("PALCE", 4))
-if P_N not in (0, 4, 8):
-    raise ValueError("PALCE musi miec wartosc 0, 4 albo 8")
-P_RO, P_RI, P_R = 9.0, 8.0, 57.0
-P_AZ = [(i + 0.5) * 360.0 / P_N for i in range(P_N)]
+B_V = 2.8186e6              # wymagana objetosc cieczy do krawedzi komina [mm3]
 # wasy przelewowe: przelew pobiera ciecz z dna, doplyw jest od gory
 S_AZ, S_RO, S_RI, S_R, S_GIECIE = (0, 180), 5.0, 4.0, 52.0, 10.0
 S_ZAPAS = 18.0              # krawedz komina ponad wylotem wasow (przelew awaryjny)
-B_A_CIECZ = math.pi * (B_R ** 2 - B_KOM_RO ** 2 - P_N * P_RO ** 2
+B_A_CIECZ = math.pi * (B_R ** 2 - B_KOM_RO ** 2
                        - len(S_AZ) * (S_RO ** 2 - S_RI ** 2))
 B_LUSTRO = B_DNO + B_V / B_A_CIECZ   # poziom roboczy = dolna krawedz wylotu wasow
 B_KOM_Z = B_LUSTRO + S_ZAPAS
@@ -767,24 +760,12 @@ def buduj_kociol():
 
 
 # ---------------------------------------------------------------------
-# 5. BUFOR: pierscien cieczy 2,599 l do wylotu wasow, dno i palce grzane para z kotla
+# 5. BUFOR: pierscien cieczy 2,82 l do wylotu wasow, dno grzane para z kotla
 # ---------------------------------------------------------------------
-def palec_parowy():
-    """Rurka od dolu otwarta do kotla, u gory zamknieta stozkiem.
-    Otwor D2 nad lustrem cieczy wypuszcza powietrze, inaczej palec nie grzeje."""
-    d, t = B_DNO - 2, B_KOM_Z + 14.0
-    p = obrot([(0, t + 3), (P_RO, t), (P_RO, d), (P_RI, d), (P_RI, t - 1),
-               (0, t + 2)])
-    p = bryla(p.cut(walec_x(1.0, -P_RO - 1, 0, B_KOM_Z + 8.0))).copy()
-    p.translate(V(P_R, 0, 0))
-    return p
-
-
 def buduj_bufor():
     m = "BUFOR"
     bro, gora = B_RO, B_H - 18.0
     zlacze(m, RO2, RI2, RF2, "8 cali")
-    palce = [az(walec(P_RO, B_DNO - 5, B_DNO + 5, P_R, 0), a) for a in P_AZ]
     tx, ty = (B_TB_R * math.cos(math.radians(B_TB_AZ)),
               B_TB_R * math.sin(math.radians(B_TB_AZ)))
     dodaj(m, "POKRYWA", rura(B_R, RI, B_POKR, gora).cut(
@@ -800,7 +781,7 @@ def buduj_bufor():
           opis="Krociec clamp 8 cali uciety na 6 mm, w nim krazek dna")
     pl = obrot([(B_KOM_RO, 0), (RI2, 0), (RI2, B_DNO), (bro, B_DNO), (bro, gora), (B_R, gora),
                 (B_R, B_DNO), (B_KOM_RO, B_DNO)])
-    pl = pl.cut(palce + [przebicie(G14_RI, B_R, bro, B_SPUST_Z, 0)])
+    pl = pl.cut(przebicie(G14_RI, B_R, bro, B_SPUST_Z, 0))
     dodaj(m, "KORPUS", pl, przezr=60,
           opis="Rura 154x2 na krazku D200x3; cale dno grzane para z kotla")
     zo = B_LUSTRO + S_RI            # os wylotu wasa
@@ -841,11 +822,6 @@ def buduj_bufor():
     for i, a in enumerate(S_AZ):
         dodaj(m, "WAS_PRZELEWOWY_%d" % (i + 1), az(was, a), ZIEL,
               opis="Przelew z dna bufora na zloze w kominie: wymusza ruch cieczy")
-    pal = palec_parowy() if P_N else None
-    for i, a in enumerate(P_AZ):
-        dodaj(m, "PODGRZEWACZ_%d" % (i + 1), az(pal, a), CZERW,
-              opis="Bierny palec parowy OD18x1, odgazowanie D2 nad ciecza")
-
     z0, zw = B_DEF_Z, B_DEF_Z + B_DEF_W
     defl = obrot([(0, zw), (B_DEF_R, z0), (B_DEF_R, z0 + B_DEF_G),
                   (0, zw + B_DEF_G)])
@@ -1378,8 +1354,7 @@ for _i, _z in enumerate(U_POZIOMY):
 _v_kot = K_V / 1e6
 _h_c = B_LUSTRO - B_DNO
 _v_buf = B_A_CIECZ * _h_c / 1e6
-_a_buf = (B_A_CIECZ + 2 * math.pi * B_KOM_RO * _h_c
-          + P_N * 2 * math.pi * P_RO * _h_c) / 1e6
+_a_buf = (B_A_CIECZ + 2 * math.pi * B_KOM_RO * _h_c) / 1e6
 _z_pal = POZ["BUFOR"] + B_DNO - 2                       # spod grzanego dna
 _z_max = (K_STOPA + K_SPOD + K_NAPELN * 1e6 / (math.pi * KR ** 2)
           - K_SPAD / 3)

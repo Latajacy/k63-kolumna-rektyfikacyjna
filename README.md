@@ -10,10 +10,13 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | Wysokość z pełnym OLM | 2827 mm | 2681 mm |
 | Złoże pod OLM | 134 cm, dwa moduły po 690 mm | 120 cm, dwa moduły po 620 mm |
 | Sita między modułami | stożkowe 50°, kierują ciecz do środka | płaskie, a ciecz kierują trzy stożki z blachy |
-| Ryzyko za dużej ilości fuzli* | **7%** | 12% |
-| Serce* | 6,2 l | 6,4 l |
+| Palce parowe w buforze | nie ma | są, lepiej je pominąć** |
+| Ryzyko za dużej ilości fuzli* | **5%** | 8% |
+| Serce* | **6,3 l** | 5,8 l z palcami, 6,6 l bez nich |
 
-*Z obliczeń dla 2,5 kW i 20 ml/min, gdy kończysz serce na pierwszym z dwóch sygnałów: T10 wyżej o 1°C albo 84°C w buforze. R5.1 odbiera 0,5 l przedgonu, a R4.9 0,3 l.*
+*Z obliczeń dla 2,5 kW i 20 ml/min, gdy kończysz serce na pierwszym z dwóch sygnałów: T10 wyżej o 1°C albo 84°C w buforze. R5.1 odbiera 0,5 l przedgonu, a R4.9 0,3 l. Kolumna jest dobrze ocieplona.*
+
+*\*\*Palce parowe przegrzewają bufor. Z R5.1 są już usunięte, a rysunki i zeszyt R4.9 jeszcze je mają i podają starsze, zawyżone liczby.*
 
 **Jeśli masz miejsce, wybierz R5.1.** R4.9 zostaje dla niższych pomieszczeń. Wymiary obu wersji są w osobnych zeszytach, więc ich nie mieszaj. Reszta tej strony opisuje R5.1.
 
@@ -34,7 +37,7 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | Rura kolumny | 63,5 × 1,5 mm, złącza clamp 2,5 cala |
 | Wysokość | 2793 mm z prostym OLM, 2827 mm z pełnym |
 | Moduły | Z1 i Z2 po 690 mm, Z4 320 mm |
-| Bufor | ok. 2,6 l, na kotle, z wypełnieniem w kominie |
+| Bufor | ok. 2,8 l, na kotle, z wypełnieniem w kominie, bez palców parowych |
 | Wypełnienie | sprężynki pryzmatyczne, ok. 5,9 l |
 | Sita | 4 stożkowe pod kątem 50°, z siatki o oczku 3 mm. Szablon jest na stronie 34 zeszytu |
 | Skraplacz | rura karbowana DN12, jeden kawałek 6 m |
@@ -46,6 +49,8 @@ OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wyp
 
 **Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma i pierwszy przebieg zrób bez nich. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale z nimi łatwiej zalać kolumnę. Są trzy wersje: obręcz z ząbkami (zawraca najwięcej cieczy), pasek i drut. Wymiary, szablon obręczy i sposób sprawdzenia są na stronie 33 zeszytu, a obliczenia, zrobione dla R4.9, w [osobnym opisie](symulacja/3_pierscienie/WYNIKI.md).
 
+**Opcja do rozważenia: [bufor z pompą gazową](opcje/bufor_z_pompa).** Para sama podnosi ciecz z dna bufora na środek sprężynek, więc w buforze zostaje mniej alkoholu. W obliczeniach daje 6,7 l serca zamiast 6,3 l, przy tej samej czystości. Jest policzona i narysowana, ale niezbudowana. Prawie tyle samo, 6,6 l, daje zwykły bufor 1,5 l z osłoną dna. Pierwszą kolumnę zrób ze zwykłym buforem.
+
 ## Co się zmieniło w R5.1
 
 R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
@@ -56,9 +61,9 @@ R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
 - **Puszka w środku zwojów skraplacza**, żeby para szła między zwojami, a nie prosto do odpowietrzenia.
 - **Króciec na manometr wodny w kotle.** Skok ciśnienia ostrzega, że kolumna się zalewa.
 - **Płynowskaz na własnym króćcu**, niezależny od spustu.
-- **Mniej serca w obliczeniach**, 6,2 l zamiast 6,4 l. Wcześniej model nie liczył ciepła, które palce parowe oddają cieczy w buforze.
+- **Bez palców parowych w buforze** (zmiana z 30 grudnia). Dokładniejsze obliczenia pokazały, że palce przegrzewają bufor: ciecz przestaje się przelewać, a sprężynki w kominie wysychają. Z palcami serca wychodzi 5,5 l, a bez nich 6,3 l. Pozostałe wymiary bufora się nie zmieniły.
 
-Części z R5.0 nie mieszaj z rysunkami R5.1. Poprzednia wersja jest w historii repozytorium.
+**Jeśli masz pliki R5.1 pobrane przed tą zmianą, pobierz je jeszcze raz.** Wcześniej były w nich cztery palce i 6,2 l serca. Części z R5.0 nie mieszaj z rysunkami R5.1. Poprzednia wersja jest w historii repozytorium.
 
 ## Co jest w repozytorium
 
@@ -67,14 +72,16 @@ Części z R5.0 nie mieszaj z rysunkami R5.1. Poprzednia wersja jest w historii 
 | Folder lub plik | Zawartość |
 |---|---|
 | **[R5.1](R5.1)** | **aktualna wersja** |
-| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 34 strony A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami. Strona 34: szablon sita stożkowego |
+| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 35 stron A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami. Strona 34: szablon sita stożkowego. Strona 35: opcja z pompą gazową |
 | [Rysunki techniczne](R5.1/dokumentacja/K63_R51_rysunki_techniczne.pdf) | 6 arkuszy A3 |
 | [Rzuty i przekroje](R5.1/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
-| [Model 3D](R5.1/model/K63_R51_kompletna.py) | makro FreeCAD, które buduje całą kolumnę |
+| [Model 3D](R5.1/model/K63_R51.FCStd) | gotowy plik FreeCAD z kolorami i przekrojem. Obok jest [makro](R5.1/model/K63_R51_kompletna.py), które buduje całą kolumnę |
+| **[opcje/bufor_z_pompa](opcje/bufor_z_pompa)** | **opcja do rozważenia:** opis, rysunek i model 3D bufora z pompą gazową |
 | **[R4.9_nizsza](R4.9_nizsza)** | **niższy wariant** |
 | [Zeszyt warsztatowy R4.9](R4.9_nizsza/dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. Obok są [rysunki techniczne](R4.9_nizsza/dokumentacja/K63_R49_rysunki_techniczne.pdf), [rzuty](R4.9_nizsza/dokumentacja/rzuty) i [model 3D](R4.9_nizsza/model/K63_R49_kompletna.py) |
 | **[symulacja](symulacja/README.md)** | **obliczenia dla obu wersji, spis i uruchomienie** |
-| [4_kolumna_2800](symulacja/4_kolumna_2800/WYNIKI.md) | wyniki dla R5.1, wysokość złoża, sito stożkowe i OLM |
+| [5_bufor](symulacja/5_bufor/WYNIKI.md) | aktualne wyniki dla R5.1 bez palców, porównanie buforów i pompa gazowa |
+| [4_kolumna_2800](symulacja/4_kolumna_2800/WYNIKI.md) | starsze wyniki, wysokość złoża, sito stożkowe i OLM |
 | [2_gotowanie](symulacja/2_gotowanie/RAPORT.md) | raport i kod modelu gotowania, liczby dla R4.9 |
 | [3_pierscienie](symulacja/3_pierscienie/WYNIKI.md) | pierścienie na ściance, liczby dla R4.9 |
 | [1_pierwsza](symulacja/1_pierwsza) | prosty model, liczby dla R4.9 |
@@ -102,28 +109,28 @@ W Polsce wyrób alkoholu etylowego wymaga wpisu do rejestru prowadzonego przez K
 
 ## Wyniki z symulacji dla R5.1
 
-Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW, przedgon 0,5 l przez 100 minut, odbiór serca 20 ml/min, bez pierścieni. Policzono 300 wariantów założeń, ze spływem po ściance. **To obliczenia, a nie pomiary.**
+Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW, przedgon 0,5 l przez 100 minut, odbiór serca 20 ml/min, bez pierścieni i bez palców parowych, kolumna dobrze ocieplona. Policzono 300 wariantów założeń, ze spływem po ściance. **To obliczenia, a nie pomiary.**
 
 **Kiedy kończyć serce:** gdy termometr T10 w dolnym module wzrośnie o 1°C albo bufor dojdzie do 84°C. Liczy się pierwszy sygnał.
 
 | Koniec serca | Serce | Czas od zagotowania | Ryzyko ponad 5 mg fuzli na litr alkoholu |
 |---|---|---|---|
-| **pierwszy z dwóch sygnałów** | **6,2 l (5,4–6,9)** | **7,8 h (6,9–8,8)** | **7%** |
-| 84°C w buforze | 6,2 l (5,4–6,9) | 7,8 h (7,0–8,8) | 8% |
+| **pierwszy z dwóch sygnałów** | **6,3 l (5,5–7,1)** | **7,9 h (7,0–9,0)** | **5%** |
+| T10 wyżej o 1°C | 7,0 l (6,2–7,8) | 8,5 h (7,5–9,6) | 9% |
 
 W nawiasach jest zakres dla 9 na 10 wariantów. Średnia moc serca to 96,7% (96,3–97,0%).
 
-**Zalewanie:** na 2,5 kW kolumna zalewa się w 6–8% wariantów, już z sitami stożkowymi. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 86%. Gdy kolumna zacznie pluć albo ciśnienie na manometrze szybko rośnie, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Ryzyko fuzli rośnie wtedy z 7% do 16%.
+**Zalewanie:** na 2,5 kW kolumna zalewa się w 10–13% wariantów, już z sitami stożkowymi. To więcej niż w poprzednich wynikach, bo dobrze ocieplona kolumna dostaje więcej pary. Na 2 kW jest to poniżej 1%. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 94%. Gdy kolumna zacznie pluć albo ciśnienie na manometrze szybko rośnie, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Ryzyko fuzli rośnie wtedy z 5% do 11%.
 
-**Przedgony:** aldehyd octowy wychodzi zwykle 3,9 mg/l przy granicy 5 mg/l, a octan etylu 12,6 mg/l przy granicy 13 mg/l. Granice są przekroczone w 36% i 47% wariantów. Skład nastawu jest założony, więc to niepewne liczby.
+**Przedgony:** aldehyd octowy wychodzi zwykle 3,8 mg/l przy granicy 5 mg/l, a octan etylu 12,6 mg/l przy granicy 13 mg/l. Granice są przekroczone w 34% i 47% wariantów. Skład nastawu jest założony, więc to niepewne liczby.
 
-Szczegóły i porównanie z R4.9 są w [wynikach dla R5.1](symulacja/4_kolumna_2800/WYNIKI.md).
+Szczegóły i porównanie buforów są w [wynikach dla R5.1](symulacja/5_bufor/WYNIKI.md).
 
 Czego nie wiadomo:
 
 - **Wysokość półki** dla tych sprężynek w rurze 63,5 mm. To najważniejsza niewiadoma dla tempa odbioru.
 - **Ilość fuzli i przedgonów.** Bardzo zależy od założeń, więc symulacja nie dowodzi czystości. Pokaże ją dopiero chromatograf.
-- **Ile ciepła palce parowe oddają cieczy w buforze.** Przyjęte 50 W na stopień. Przy 80 W serca jest 5,8 l zamiast 6,2 l.
+- **Ile ciepła bufor bierze z dna i ze ścianki komina.** Jest policzone ze wzoru na wrzenie, a nie zmierzone. Osłona dna przed parą dałaby jeszcze ok. 0,1 l serca.
 - **Spływ po ściance** i to, ile cieczy sito stożkowe naprawdę kieruje na środek. Z obliczeń ok. 70%. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
 - **Czy sprężynki zatkają sita.**
 - **Równość zraszania** w OLM i pod głowicą oraz pienienie w buforze.
@@ -132,15 +139,19 @@ Pełna lista jest na stronie 31 zeszytu.
 
 ## Jak uruchomić
 
-**Model 3D.** Otwórz `R5.1/model/K63_R51_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Model nie ma pierścieni. Żeby je dodać, zmień w pliku `PIER_TYP = "BRAK"` na `"ZABKI"` (obręcz z ząbkami), `"PASEK"` albo `"DRUT"`.
+**Model 3D.** Najprościej otworzyć w FreeCAD plik `R5.1/model/K63_R51.FCStd`. Jest w nim cała kolumna oraz ukryta grupa „Przekrój”: zaznacz ją i naciśnij spację, a potem tak samo ukryj grupę „Kolumna K63”.
+
+![Przekrój bufora R5.1](R5.1/model/K63_R51_bufor.png)
+
+Żeby zmieniać wymiary, użyj makra: otwórz `R5.1/model/K63_R51_kompletna.py` i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Model nie ma pierścieni. Żeby je dodać, zmień w pliku `PIER_TYP = "BRAK"` na `"ZABKI"` (obręcz z ząbkami), `"PASEK"` albo `"DRUT"`.
 
 **Symulacje.** Są w Pythonie. Pakiety instaluje się raz, z folderu `symulacja`, a polecenia do każdego programu są w [spisie symulacji](symulacja/README.md).
 
 ```
 cd symulacja
 pip install -r requirements.txt
-cd 2_gotowanie
-python uruchom.py
+cd 5_bufor
+python bufor.py 300 0
 ```
 
 ## Uwagi i wyniki
