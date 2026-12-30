@@ -19,19 +19,19 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | Rura kolumny | 63,5 × 1,5 mm, złącza clamp 2,5 cala |
 | Wysokość | 2671 mm z prostym OLM, 2699 mm z pełnym |
 | Bufor | ok. 2,6 l, na kotle, z wypełnieniem w kominie |
-| Wypełnienie | sprężynki pryzmatyczne, ok. 5,5 l, a w nich 5 luźnych pierścieni przy ściance |
+| Wypełnienie | sprężynki pryzmatyczne, ok. 5,5 l, a w nich 5 pierścieni rozprężnych, dolegających do rury |
 | Skraplacz | rura karbowana DN12, jeden kawałek 7 m |
 | Materiał | stal nierdzewna 304 lub 316L |
 
 OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta (80 mm) i pełna (108 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
 
-Pierścienie zawracają do sprężynek ciecz, która spływa po ściance. Nie spawa się ich, a do mycia wychodzą razem ze sprężynkami. Wymiary są na stronie 12 zeszytu.
+Pierścienie zawracają do sprężynek ciecz, która spływa po ściance. Nie spawa się ich, a do mycia wychodzą razem ze sprężynkami. Są dwie wersje: pasek 3 × 1,5 mm (polecany na początek) i drut sprężynowy Ø 2 mm. **Pierścień musi dolegać do rury na całym obwodzie:** szczelina może mieć najwyżej 0,10 mm przy pasku i 0,05 mm przy drucie. Wymiary i sposób sprawdzenia są na stronie 33 zeszytu.
 
 ## Co jest w repozytorium
 
 | Plik | Zawartość |
 |---|---|
-| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 32 strony A4. **Zacznij tutaj.** Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła |
+| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. **Zacznij tutaj.** Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: pierścienie na ściance |
 | [Rysunki techniczne](dokumentacja/K63_R49_rysunki_techniczne.pdf) | 5 arkuszy A3 |
 | [Rzuty i przekroje](dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | [Model 3D](model/K63_R49_kompletna.py) | makro FreeCAD, które buduje całą kolumnę |
@@ -70,7 +70,7 @@ Wsad 55 l o mocy 16%, praca na sekcji 2 kW (ok. 1700 W pary po stratach), odbió
 
 **Kiedy kończyć serce:** gdy termometr T10 w dolnym module wzrośnie o 1°C albo bufor dojdzie do 84°C. Liczy się pierwszy sygnał.
 
-**Pierścienie:** gdy doliczyć spływ po ściance, ryzyko, że w sercu będzie ponad 5 mg fuzli na litr alkoholu, spada z 28% do 17–20%. Przyjęto, że pierścienie zbierają 50–80% cieczy ze ścianki. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
+**Pierścienie:** gdy doliczyć spływ po ściance, ryzyko, że w sercu będzie ponad 5 mg fuzli na litr alkoholu, spada z 28% do 17–18%. To wynik dla paska, który dolega do rury ze szczeliną do 0,10 mm. Przy szczelinie 0,2 mm pierścień prawie nic nie daje. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
 
 Pierwsza symulacja liczyła 2200 W pary, czyli ok. 2,7 kW z gniazdka, i dawała 7,1, 7,0 i 6,8 l serca przy 15, 20 i 24 ml/min. Druga przy tych samych założeniach daje prawie to samo.
 
@@ -85,7 +85,7 @@ Pełna lista jest na stronie 31 zeszytu.
 
 ## Jak uruchomić
 
-**Model 3D.** Otwórz `model/K63_R49_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`.
+**Model 3D.** Otwórz `model/K63_R49_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Pierścienie z drutu zamiast z paska ustawia się w pliku: `PIER_TYP = "DRUT"`.
 
 **Druga symulacja.** Pojedyncze gotowania liczą się kilkanaście sekund, tabele z raportu ok. 10 minut na 4 rdzeniach.
 

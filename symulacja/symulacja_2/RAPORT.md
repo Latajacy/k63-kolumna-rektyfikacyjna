@@ -121,6 +121,8 @@ Tak, w środku złoża lepszy od stożka jest wąski pierścień na ściance. Na
 
 To te same 300 wariantów co wyżej, koniec przy TB 84°C. Niższa liczba przy pierścieniach zakłada, że zbierają 80% cieczy ze ścianki, wyższa że 50%. Tej skuteczności nie zmierzyłem.
 
+**Uwaga o szczelinie, dopisana później.** Dokładniejsze obliczenie pokazało, że pierścień działa tylko wtedy, gdy dolega do rury. Pasek ze szczeliną do 0,10 mm zbiera ok. 60–70% cieczy, a przy 0,2 mm już tylko ok. 22%. „Luźny” znaczy w tym raporcie „niespawany”. Szczegóły są na stronie 33 zeszytu.
+
 **Jaki pierścień.** Taki sam jak pierścień rozprężny nad złożem z zeszytu, czyli pasek 3 × 1,5 mm, tylko bez siatki. Ma wystawać ze ścianki mniej, niż ma sprężynka, i zostawia parze ok. 89% przekroju. Przy 2 kW obciążenie rośnie z ok. 60% do 68% granicy zalania.
 
 **Jak go włożyć.** Wsyp 200 mm sprężynek, wciśnij pierścień, wsyp następne 200 mm. Dwa w Z1, dwa w Z2 i jeden w Z4. W Z1 omiń sondę T10. Przecięcia ustawiaj w kolejnych pierścieniach po przeciwnych stronach. Nic nie spawasz, a do mycia pierścienie wychodzą razem ze sprężynkami.

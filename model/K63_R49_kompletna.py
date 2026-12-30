@@ -19,7 +19,7 @@
 # R4.9: blacha 1,5 mm (bufor: dno i pokrywa 3 mm); zamiast zaslepek 8 cali krazek w krocu ucietym
 #       na 6 mm; mufa i grzalka G 5/4; na odbiorze przedgonu zwykly zawor kulowy G 1/4.
 #       Kieszen T0 to prosta rurka 270 mm, wystajaca ok. 10 mm nad stozek.
-#       W zlozu 5 luznych pierscieni przy sciance; praca na sekcji 2 kW.
+#       W zlozu 5 pierscieni rozpreznych dolegajacych do sciany (PIER_TYP: pasek lub drut); praca na sekcji 2 kW.
 #
 # Moduly od dolu: KOCIOL, BUFOR, Z1, Z2, OLM, Z4, GLOWICA.
 # Tylko dwa rozmiary clampow: 2,5 cala (rura 63,5) i 8 cali (rura 204).
@@ -117,7 +117,9 @@ T_NAK_R, T_SONDA_R = 10.0, 3.0      # nakretka D20, sonda D6
 SITO_R, SITO_G = 29.8, 1.0   # krazek D59,6; grubosc splotu = 2 druty
 SITO_W, SITO_M = 3.0, 0.5   # kupna siatka tkana 304: oczko 3,0, drut 0,5 mm
 PIER_RO, PIER_RI, PIER_G = 30.1, 28.5, 3.0   # wkladka D60,2/57, luzno w rurze
-# luzne pierscienie bez siatki: zawracaja ciecz ze sciany do zloza (wysokosc od dolu modulu)
+# pierscienie rozprezne bez siatki, niespawane: zawracaja ciecz ze sciany do zloza (wysokosc od dolu modulu)
+PIER_TYP = "PASEK"           # "PASEK" 3x1,5 (304) albo "DRUT" fi 2 (1.4310); oba rozprezaja sie do sciany
+PIER_DRUT, PIER_PRZER = 2.0, {"PASEK": 2.35, "DRUT": 1.8}   # srednica drutu, przeciecie po wlozeniu
 PIER_ZL = {"Z1": (210.0, 410.0), "Z2": (210.0, 410.0), "Z4": (150.0,)}
 ZACZ_L, ZACZ_B = 2.0, 6.0   # zaczep: ile wystaje do srodka, szerokosc
 BELKA = 1.5                 # szerokosc belki podpierajacej siatke
@@ -939,7 +941,7 @@ def buduj_zloze(m):
     g, p = SITO_G, PIER_G
     dodaj(m, "WKLADKA_DOLNA", pierscien_z_krzyzakiem(STREFA - g - p, STREFA - g), MIEDZ,
           opis="Wkladka D60,2/57 z krzyzakiem; siatka zgrzana na wierzchu, wkladana od gory")
-    dodaj(m, "PIERSCIEN_GORNY", rura(PIER_RO, PIER_RI, L - STREFA + g, L - STREFA + g + p),
+    dodaj(m, "PIERSCIEN_GORNY", rura(RI, RI - 1.5, L - STREFA + g, L - STREFA + g + p),
           MIEDZ, opis="Pierscien rozprezny, przeciety w jednym miejscu; siatka zgrzana od spodu")
     for n, z, op in (("PODPORA", STREFA - g, "Siatka nosna zloza"),
                      ("SITO_GORNE", L - STREFA, "Sito przeciw porywaniu zloza")):
@@ -960,12 +962,19 @@ def buduj_zloze(m):
         port_termometru(m, "T10", RO, Z1_SONDA, 0, 50.0, "10 polka")
     luzne = []
     for n, zr in enumerate(PIER_ZL[m]):         # przeciecia na przemian po obu stronach
-        x = (PIER_RI - 1, PIER_RO + 1) if n % 2 else (-PIER_RO - 1, -PIER_RI + 1)
-        q = bryla(rura(PIER_RO, PIER_RI, zr, zr + PIER_G).cut(
-            pudlo(x[0], x[1], -2, 2, zr - 1, zr + PIER_G + 1)))
-        luzne.append(q)
+        if PIER_TYP == "DRUT":
+            q = Part.makeTorus(RI - PIER_DRUT / 2, PIER_DRUT / 2, V(0, 0, zr + PIER_DRUT / 2))
+            gr, wys, op = PIER_DRUT, PIER_DRUT, "drut sprezynowy 1.4310 fi 2, dlugosc 182"
+        else:
+            q = rura(RI, RI - 1.5, zr, zr + PIER_G)
+            gr, wys, op = 1.5, PIER_G, "pasek 3x1,5, dlugosc 183"
+        x = (RI - gr - 1, RI + 1) if n % 2 else (-RI - 1, -RI + gr + 1)
+        pp = PIER_PRZER[PIER_TYP] / 2
+        q = bryla(q.cut(pudlo(x[0], x[1], -pp, pp, zr - 1, zr + wys + 1)))
+        # styk drutu z rura jest linia: ze zloza wycinamy prosty pierscien wokol drutu
+        luzne.append(q if PIER_TYP != "DRUT" else rura(RI, RI - gr, zr, zr + wys))
         dodaj(m, "PIERSCIEN_SCIENNY_%d" % (n + 1), q, MIEDZ,
-              opis="Luzny pierscien 3x1,5 bez siatki, wciskany przy zasypywaniu, Z=%g" % zr)
+              opis="Pierscien rozprezny bez siatki: %s, zwiniety na D61,5; ma dolegac do rury, Z=%g" % (op, zr))
     if POKAZ_ZLOZE:
         z = walec(RI, STREFA, L - STREFA).cut(luzne)
         if m == "Z1":
