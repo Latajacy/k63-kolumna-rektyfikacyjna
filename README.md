@@ -25,20 +25,24 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 
 OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta (80 mm) i pełna (108 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
 
-**Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale zwęża kolumnę i łatwiej ją wtedy zalać. Pierwszy przebieg zrób bez nich. Są dwie wersje: pasek 3 × 1,5 mm (polecany na początek) i drut sprężynowy Ø 2 mm. **Pierścień musi dolegać do rury na całym obwodzie:** szczelina może mieć najwyżej 0,10 mm przy pasku i 0,05 mm przy drucie. Wymiary i sposób sprawdzenia są na stronie 33 zeszytu.
+**Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma i pierwszy przebieg zrób bez nich. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale z nimi łatwiej zalać kolumnę. Pasek i drut opisuje strona 33 zeszytu, a obręcz z ząbkami [osobny opis](symulacja/3_pierscienie/WYNIKI.md).
 
 ## Co jest w repozytorium
 
-| Plik | Zawartość |
+**Zacznij od [zeszytu warsztatowego](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf).** Ma wszystko, co potrzebne do budowy.
+
+| Folder lub plik | Zawartość |
 |---|---|
-| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. **Zacznij tutaj.** Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami na ściance |
+| **dokumentacja** | |
+| [Zeszyt warsztatowy](dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami |
 | [Rysunki techniczne](dokumentacja/K63_R49_rysunki_techniczne.pdf) | 5 arkuszy A3 |
 | [Rzuty i przekroje](dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
+| **model** | |
 | [Model 3D](model/K63_R49_kompletna.py) | makro FreeCAD, które buduje całą kolumnę |
-| [Raport z drugiej symulacji](symulacja/symulacja_2/RAPORT.md) | liczony dla pracy na 2 kW: koniec serca, zalewanie, spływ po ściance i pierścienie |
-| [Druga symulacja](symulacja/symulacja_2) | kod w Pythonie do tego raportu |
-| [Szczelina przy pierścieniach](symulacja/pierscienie_szczelina/SKUTECZNOSC.md) | obliczenie i kod do tabeli ze strony 33 zeszytu |
-| [Pierwsza symulacja](symulacja/K63_symulacja_R49.py) | prostszy model w Pythonie, strony 26–29 zeszytu |
+| **symulacja** | [spis i uruchomienie](symulacja/README.md) |
+| [1_pierwsza](symulacja/1_pierwsza) | prosty model, strony 26–29 zeszytu |
+| [2_gotowanie](symulacja/2_gotowanie/RAPORT.md) | raport i kod dokładniejszego modelu: litry, czas, koniec serca, zalewanie, spływ po ściance |
+| [3_pierscienie](symulacja/3_pierscienie/WYNIKI.md) | opis i kod: pasek, drut i obręcz z ząbkami |
 
 Szablony z zeszytu drukuj w skali 100% i sprawdź linijkę kontrolną.
 
@@ -73,7 +77,7 @@ Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW (ok. 2150 W pary po stratach), odbi
 
 **Zalewanie:** na 2,5 kW kolumna zalewa się w ok. 5% wariantów. Gdy zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Serca będzie tyle samo, ale ryzyko, że trafi do niego ponad 5 mg fuzli na litr alkoholu, rośnie z 16% do 29%.
 
-**Pierścienie:** zmniejszają to ryzyko na 2,5 kW z 16% do 11%, ale zalanie zdarza się wtedy w 17–24% wariantów zamiast w 5%. Dlatego są tylko opcją. To wynik dla paska, który dolega do rury ze szczeliną do 0,10 mm i zawraca ok. 48% cieczy ze ścianki. Przy szczelinie 0,2 mm zawraca już tylko ok. 17%. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
+**Pierścienie:** zmniejszają to ryzyko na 2,5 kW z 16% do 11% (pasek) albo 8% (obręcz z ząbkami), ale zalanie zdarza się wtedy w 17–24% wariantów zamiast w 5%. Dlatego są tylko opcją. Działają, gdy dolegają do rury: przy szczelinie 0,10 mm pasek zawraca ok. 48% cieczy ze ścianki, a przy 0,2 mm już tylko ok. 17%. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
 
 Pierwsza symulacja liczyła 2200 W pary, czyli trochę ponad 2,5 kW z gniazdka, i dawała 7,1, 7,0 i 6,8 l serca przy 15, 20 i 24 ml/min. Druga przy tych samych założeniach daje prawie to samo.
 
@@ -90,24 +94,14 @@ Pełna lista jest na stronie 31 zeszytu.
 
 **Model 3D.** Otwórz `model/K63_R49_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Model nie ma pierścieni. Żeby je dodać, zmień w pliku `PIER_TYP = "BRAK"` na `"PASEK"` albo `"DRUT"`.
 
-**Druga symulacja.** Pojedyncze gotowania liczą się kilkanaście sekund, tabele z raportu ok. 10 minut na 4 rdzeniach.
-
-```
-cd symulacja/symulacja_2
-pip install -r requirements.txt
-python uruchom.py
-python tabele.py 300
-```
-
-**Pierwsza symulacja.** Wypisuje siedem wariantów dla 83 i 84°C w buforze.
+**Symulacje.** Są w Pythonie. Pakiety instaluje się raz, z folderu `symulacja`, a polecenia do każdego programu są w [spisie symulacji](symulacja/README.md).
 
 ```
 cd symulacja
 pip install -r requirements.txt
-python K63_symulacja_R49.py
+cd 2_gotowanie
+python uruchom.py
 ```
-
-Sprawdzono z numpy 2.5 (druga) i 2.6 (pierwsza), scipy 1.18.1, thermo 0.6.1 i numba 0.68.1.
 
 ## Uwagi i wyniki
 

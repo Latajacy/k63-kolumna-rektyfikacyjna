@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Ile cieczy ze scianki naprawde zbiera waski pierscien (pasek 3 x 1,5 mm).
 1. szczelina: przeplyw laminarny grawitacyjny w wypelnionej szczelinie, q = g*e^3/(12*nu)*(1 + h/3mm); nie wiecej niz caly film
@@ -6,7 +5,8 @@
 3. czesc zebranej cieczy zawija pod spod i wraca na scianke (u)
 4. reszta trafia na sprezynki 1,5-5,3 mm od scianki, skad czesc szybko wraca; przeliczone modelem przekroju rury (promien.py)"""
 import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')          # bez tego procesy przeszkadzaja sobie nawzajem
+_T = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_T, os.path.join(_T, '..', '2_gotowanie')]      # wspolny model gotowania
 import numpy as np, math, promien as pr
 from scipy.optimize import brentq
 NU=.435e-3/749.; Q=155./6e7; D=.0605
