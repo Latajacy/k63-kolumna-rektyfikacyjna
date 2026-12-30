@@ -2,6 +2,8 @@
 
 Grudzień 2026. Dotyczy kolumny K63 R4.9. **To obliczenia, a nie pomiary, nikt jeszcze tej kolumny nie zbudował.**
 
+> **Uwaga o zmianach w projekcie, dopisana później.** Raport powstał dla grzałki 1,5 + 2 kW i pracy na 2 kW. Teraz grzałka ma sekcje 2,5 + 2 kW, a kolumna pracuje na 2,5 kW i w podstawowej wersji nie ma pierścieni na ściance, są tylko opcją do sprawdzenia. Wyniki dla 2,5 kW są na stronie 32 zeszytu, a skuteczność pierścieni na stronie 33.
+
 Na 2 kW i 20 ml/min z 55 l nastawu 16% wychodzi ok. **6,7 l serca o mocy 96,6% w 7,6 h** od zagotowania. Pierwsza symulacja dawała ok. 7 l, bo liczyła 2200 W pary, a sekcja 2 kW po stratach daje ok. 1700 W.
 
 - **Ze spływem po ściance warto walczyć tanio:** trzy stożki z projektu plus luźne pierścienie na ściance w środku złoża, co 200 mm. Kolejnych stożków w złożu nie dawaj, bo zalałyby kolumnę.
@@ -121,7 +123,7 @@ Tak, w środku złoża lepszy od stożka jest wąski pierścień na ściance. Na
 
 To te same 300 wariantów co wyżej, koniec przy TB 84°C. Niższa liczba przy pierścieniach zakłada, że zbierają 80% cieczy ze ścianki, wyższa że 50%. Tej skuteczności nie zmierzyłem.
 
-**Uwaga o szczelinie, dopisana później.** Dokładniejsze obliczenie pokazało, że pierścień działa tylko wtedy, gdy dolega do rury. Pasek ze szczeliną do 0,10 mm zbiera ok. 60–70% cieczy, a przy 0,2 mm już tylko ok. 22%. „Luźny” znaczy w tym raporcie „niespawany”. Szczegóły są na stronie 33 zeszytu.
+**Uwaga o szczelinie, dopisana później.** Dokładniejsze obliczenie pokazało, że pierścień działa tylko wtedy, gdy dolega do rury. Pasek ze szczeliną do 0,10 mm zawraca ok. połowy cieczy ze ścianki, a przy 0,2 mm już tylko ok. 17%. „Luźny” znaczy w tym raporcie „niespawany”. Szczegóły są na stronie 33 zeszytu.
 
 **Jaki pierścień.** Taki sam jak pierścień rozprężny nad złożem z zeszytu, czyli pasek 3 × 1,5 mm, tylko bez siatki. Ma wystawać ze ścianki mniej, niż ma sprężynka, i zostawia parze ok. 89% przekroju. Przy 2 kW obciążenie rośnie z ok. 60% do 68% granicy zalania.
 

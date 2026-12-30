@@ -1,6 +1,18 @@
 # Pierścienie przyścienne K63: skuteczność zależnie od szczeliny
 
-**Wniosek.** Pierścień zbiera skutecznie tylko wtedy, gdy dobrze przylega do rury. Przy największej szczelinie do 0,1 mm skuteczność wychodzi ok. 60–70%. Pierścień luźny, jak w pierwszej wersji modelu CAD (0,15 mm luzu na stronę), daje ok. 14%, czyli prawie nic. Obecny model ma pierścienie dolegające do rury. To obliczenia, nie pomiar.
+> **Tabele poniżej są zbyt optymistyczne, uwaga dopisana później.** Przyjęto w nich, że 0–30% zebranej cieczy zawija się pod pierścień i wraca na ściankę. Dokładniejsze obliczenie daje dla paska 16–59%, najczęściej 34%. Aktualne wartości, dla pracy na 2,5 kW, są na stronie 33 zeszytu:
+>
+> | Największa szczelina | Pasek zawraca | Drut zawraca |
+> | --- | --- | --- |
+> | 0,05 mm | 57% | 50% |
+> | 0,10 mm | 48% | 34% |
+> | 0,15 mm | 31% | 17% |
+> | 0,20 mm | 17% | 11% |
+> | 0,30 mm | 11% | 8% |
+>
+> Kod w tym folderze liczy jeszcze starsze wartości. Wniosek się nie zmienia: pierścień musi dolegać do rury. W obecnym projekcie pierścienie są tylko opcją do sprawdzenia.
+
+**Wniosek.** Pierścień zbiera skutecznie tylko wtedy, gdy dobrze przylega do rury. Przy największej szczelinie do 0,1 mm skuteczność wychodzi ok. 60–70%. Pierścień luźny, jak w pierwszej wersji modelu CAD (0,15 mm luzu na stronę), daje ok. 14%, czyli prawie nic. W obecnym modelu, po włączeniu tej opcji, pierścienie dolegają do rury. To obliczenia, nie pomiar.
 
 ## Skuteczność zależnie od szczeliny
 

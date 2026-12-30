@@ -14,12 +14,13 @@
 # R4.7: siatki na wyjmowanych wkladkach (pierscien z krzyzakiem) opartych na 3 zaczepach;
 #       w kominie bufora wkladka od dolu, blokowana na bagnet.
 # R4.8: po audycie: wymiary do ciecia korpusow liczone z modelu
-#       (dna i pokrywy D104 / D204 dospawane czolowo do rury), kupic 7 m rury skraplacza,
+#       (dna i pokrywy D104 / D204 dospawane czolowo do rury), kupic 6 m rury skraplacza,
 #       zapas po zaniku wody opisany jako szacunek, wsad min. 35 l (w kotle zostaje 25 l).
 # R4.9: blacha 1,5 mm (bufor: dno i pokrywa 3 mm); zamiast zaslepek 8 cali krazek w krocu ucietym
 #       na 6 mm; mufa i grzalka G 5/4; na odbiorze przedgonu zwykly zawor kulowy G 1/4.
+#       Skraplacz skrocony do 4,5 m zwojow (praca do 2700 W), glowica nizsza o 18 mm.
 #       Kieszen T0 to prosta rurka 270 mm, wystajaca ok. 10 mm nad stozek.
-#       W zlozu 5 pierscieni rozpreznych dolegajacych do sciany (PIER_TYP: pasek lub drut); praca na sekcji 2 kW.
+#       Opcja do sprawdzenia: 5 pierscieni rozpreznych w zlozu (PIER_TYP: PASEK lub DRUT), domyslnie BRAK; praca na sekcji 2,5 kW.
 #
 # Moduly od dolu: KOCIOL, BUFOR, Z1, Z2, OLM, Z4, GLOWICA.
 # Tylko dwa rozmiary clampow: 2,5 cala (rura 63,5) i 8 cali (rura 204).
@@ -118,7 +119,7 @@ SITO_R, SITO_G = 29.8, 1.0   # krazek D59,6; grubosc splotu = 2 druty
 SITO_W, SITO_M = 3.0, 0.5   # kupna siatka tkana 304: oczko 3,0, drut 0,5 mm
 PIER_RO, PIER_RI, PIER_G = 30.1, 28.5, 3.0   # wkladka D60,2/57, luzno w rurze
 # pierscienie rozprezne bez siatki, niespawane: zawracaja ciecz ze sciany do zloza (wysokosc od dolu modulu)
-PIER_TYP = "PASEK"           # "PASEK" 3x1,5 (304) albo "DRUT" fi 2 (1.4310); oba rozprezaja sie do sciany
+PIER_TYP = "BRAK"            # opcja do sprawdzenia: "PASEK" 3x1,5 (304) albo "DRUT" fi 2 (1.4310), rozprezne; "BRAK" = podstawa
 PIER_DRUT, PIER_PRZER = 2.0, {"PASEK": 2.35, "DRUT": 1.8}   # srednica drutu, przeciecie po wlozeniu
 PIER_ZL = {"Z1": (210.0, 410.0), "Z2": (210.0, 410.0), "Z4": (150.0,)}
 ZACZ_L, ZACZ_B = 2.0, 6.0   # zaczep: ile wystaje do srodka, szerokosc
@@ -134,18 +135,18 @@ O_SPLYW_R = 41.0
 O_ODB_R, O_ODB_RI, O_ODB_Z = 13.16 / 2, 3.0, O_POLKA + 2.5
 O_T_Z = 67.0                # sonda miedzy kominem a daszkiem
 O_MISA_R, O_MISA_Z, O_MISA_H = 23.0, 29.0, 7.0
-PKT3_R, DYSZA_D = 17.5, 2.8     # 3 punkty zraszania pod OLM (dysze na prace 2 kW)
+PKT3_R, DYSZA_D = 17.5, 2.8     # 3 punkty zraszania pod OLM (dysze na prace 2,5 kW)
 # OLM uproszczony: dno modulu jest polka, przelew przez otwory w kominie
 OP_H, OP_DNO, OP_KOM_Z, OP_DASZEK_Z = 80.0, SZYJKA + 2, 34.0, 46.5
 OP_PRZELEW, OP_OTW_R = OP_DNO + 5.5, 3.0     # dolna krawedz i promien otworow
 OP_ODB_Z, OP_T_Z = OP_DNO + 2.5, 40.25
 # glowica i skraplacz
-G_R, G_POKR = RI2, 235.0         # promien wewnetrzny, spod pokrywy
+G_R, G_POKR = RI2, 217.0         # promien wewnetrzny, spod pokrywy
 G_H = G_POKR + KR8_H
 G_DNO, G_KOM_Z, G_PRZELEW = SZYJKA + 2, 38.0, 25.0
 G_DASZEK_Z, G_DASZEK_R, G_DASZEK_W = 53.0, 42.0, 4.0
 # skraplacz: rura karbowana DN12 (304/316L) z jednego kawalka, D16/12
-W_RO, W_RI, W_SKOK, W_N, W_Z0 = 8.0, 6.0, 18.0, 6.25, 70.0
+W_RO, W_RI, W_SKOK, W_N, W_Z0 = 8.0, 6.0, 18.0, 5.25, 70.0
 W_G, W_KARB = 0.15, 4.0      # scianka i skok karbu; karb umowny, zmierzyc kupiona rure
 W_M2 = 0.060                # powierzchnia karbowanej scianki z tego modelu [m2/m]
 # praca: moc, woda wodociagowa i obieg zamkniety, wylot [st. C]
@@ -154,7 +155,7 @@ W_R = (82.0, 55.0)          # osie zwojow: zewnetrzne w dol, wewnetrzne w gore
 W_PRZEJSCIE = 140.0         # kat przejscia miedzy wezownicami u dolu [st]
 W_GIECIE = 49.0             # promien luku wyprowadzen; rura z oferty: min. 47 mm
 W_SKRET = (0.6, 0.3)        # udzial skretu do srodka w luku wyprowadzenia [rad]
-W_WYLOT = 265.0             # koniec rurek nad pokrywa (z lokalne)
+W_WYLOT = 247.0             # koniec rurek nad pokrywa (z lokalne)
 
 # czujnik pary uciekajacej ze skraplacza: pionowo w pokrywie, tuz obok odpowietrzenia
 TV_R, TV_AZ, TV_L = 28.0, 90.0, 50.0    # odleglosc od osi, azymut, dlugosc sondy
@@ -632,7 +633,7 @@ def buduj_kociol():
     dodaj(m, "PLASZCZ", plaszcz.cut(otw), przezr=60,
           opis="Plaszcz ID540x1,5, prosty walec")
     dodaj(m, "MUFA_GRZALKI_G5_4", krociec(kr, 25.0, 19.5, z_g, kr + 30.0, 90), MIEDZ,
-          opis="Mufa z gwintem wewnetrznym G 5/4 cala na grzalke 3500 W")
+          opis="Mufa z gwintem wewnetrznym G 5/4 cala na grzalke 2,5 + 2 kW")
 
     # poziom cieczy: naczynie polaczone ze spustem u dolu i z para u gory
     os_sp = Part.makeCylinder(K_SP_RO, 80, V(K_POZ_X - 40, 0, zs_poz - 40 * ds[2] / ds[0]),
@@ -714,7 +715,7 @@ def buduj_kociol():
     dodaj(m, "ZAWOR_SPUSTU", przesun(zw, *kon), CZERW,
           opis="Zawor kulowy 3/4 cala lub 1 cal na spuscie, uszczelnienie PTFE; w pracy zamkniety")
 
-    # grzalka 3500 W, umownie: 3 petle z pretow D8,5
+    # grzalka 2,5 + 2 kW (dwie sekcje na osobnych przewodach), umownie: 3 petle z pretow D8,5
     y0, y1 = kr + 30.0, -120.0
     gz = Part.makeCylinder(19.5, 20, V(0, y0 - 20, z_g), V(0, 1, 0)).fuse(
         [Part.makeCylinder(33, 14, V(0, y0, z_g), V(0, 1, 0)),
@@ -726,8 +727,8 @@ def buduj_kociol():
         gz = gz.fuse([Part.makeSphere(4.25, V(x, y1, z)) for x, z in ((xa, za), (xb, zb))]
                      + [Part.makeCylinder(4.25, math.hypot(xb - xa, zb - za), V(xa, y1, za),
                                           V(xb - xa, 0, zb - za))])
-    dodaj(m, "GRZALKA_3500W", gz, MIEDZ,
-          opis="Grzalka G 5/4 cala, umownie. Zawsze zakryta: w kotle min. 25 l")
+    dodaj(m, "GRZALKA_2500_2000W", gz, MIEDZ,
+          opis="Grzalka G 5/4 cala, sekcje 2,5 i 2 kW, umownie. Praca na 2,5 kW. Zawsze zakryta: w kotle min. 25 l")
 
 
 # ---------------------------------------------------------------------
@@ -961,7 +962,7 @@ def buduj_zloze(m):
     if m == "Z1":
         port_termometru(m, "T10", RO, Z1_SONDA, 0, 50.0, "10 polka")
     luzne = []
-    for n, zr in enumerate(PIER_ZL[m]):         # przeciecia na przemian po obu stronach
+    for n, zr in enumerate(PIER_ZL[m] if PIER_TYP != "BRAK" else ()):         # przeciecia na przemian po obu stronach
         if PIER_TYP == "DRUT":
             q = Part.makeTorus(RI - PIER_DRUT / 2, PIER_DRUT / 2, V(0, 0, zr + PIER_DRUT / 2))
             gr, wys, op = PIER_DRUT, PIER_DRUT, "drut sprezynowy 1.4310 fi 2, dlugosc 182"
@@ -976,7 +977,8 @@ def buduj_zloze(m):
         dodaj(m, "PIERSCIEN_SCIENNY_%d" % (n + 1), q, MIEDZ,
               opis="Pierscien rozprezny bez siatki: %s, zwiniety na D61,5; ma dolegac do rury, Z=%g" % (op, zr))
     if POKAZ_ZLOZE:
-        z = walec(RI, STREFA, L - STREFA).cut(luzne)
+        z = walec(RI, STREFA, L - STREFA)
+        z = z.cut(luzne) if luzne else z
         if m == "Z1":
             z = z.cut(walec_x(T_SONDA_R, -5, 40, Z1_SONDA))
         dodaj(m, "HENITOM_UMOWNY", z, ZLOZE, 75,
