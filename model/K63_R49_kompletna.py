@@ -18,6 +18,7 @@
 #       zapas po zaniku wody opisany jako szacunek, wsad min. 35 l (w kotle zostaje 25 l).
 # R4.9: blacha 1,5 mm (bufor: dno i pokrywa 3 mm); zamiast zaslepek 8 cali krazek w krocu ucietym
 #       na 6 mm; mufa i grzalka G 5/4; na odbiorze przedgonu zwykly zawor kulowy G 1/4.
+#       Kieszen T0 to prosta rurka 270 mm, wystajaca ok. 10 mm nad stozek.
 #
 # Moduly od dolu: KOCIOL, BUFOR, Z1, Z2, OLM, Z4, GLOWICA.
 # Tylko dwa rozmiary clampow: 2,5 cala (rura 63,5) i 8 cali (rura 204).
@@ -73,6 +74,7 @@ _v_dol = math.pi * KR ** 2 * K_SPAD / 3
 K_CIECZ = (K_V - _v_gora - _v_dol) / (math.pi * KR ** 2)   # czesc walcowa
 # pionowa kieszen sondy T0: promien, azymut, wysokosc czubka nad krawedzia dna
 K_T0_R, K_T0_AZ, K_T0_Z, K_T0_RO, K_T0_RI = 200.0, 30.0, 40.0, 5.0, 4.0
+K_T0_L = 270.0              # prosta rurka, gora wystaje ok. 10 mm nad stozek
 K_H = K_STOPA + K_SPOD + K_CIECZ + (KR - RO2) * K_ST_TG + 19.13   # szyjka clamp 8 cali
 K_NAPELN = 55.0             # zalozone maks. napelnienie robocze [l]
 K_WSAD_MIN, K_MIN = 35.0, 25.0   # najmniejszy wsad; tyle ma zostac w kotle na koncu [l]
@@ -653,12 +655,10 @@ def buduj_kociol():
     # pionowa rurka na sonde: od gory otwarta, na dole zaslepiona
     xt, yt = (K_T0_R * math.cos(math.radians(K_T0_AZ)),
               K_T0_R * math.sin(math.radians(K_T0_AZ)))
-    z1, z2 = zd + K_T0_Z, zg(K_T0_R) + 20.0
-    nad_st = obrot([(0, zg(0) + K_ST_G), (kr, zg(kr) + K_ST_G), (kr, zp + 200),
-                    (0, zp + 200)])             # wszystko ponad blacha stozka
+    z1, z2 = zd + K_T0_Z, zd + K_T0_Z + K_T0_L
     dodaj(m, "KIESZEN_T0", walec(K_T0_RO, z1, z2, xt, yt).cut(
-        [walec(K_T0_RI, z1 + 1.5, z2 + 1, xt, yt), nad_st]), CZERW,
-        opis="Kieszen D10x1 na sonde D6, wylot rowno ze stozkiem")
+        [walec(K_T0_RI, z1 + 1.5, z2 + 1, xt, yt)]), CZERW,
+        opis="Kieszen D10x1, L270, na sonde D6; wystaje ok. 10 mm nad stozek")
 
     # stozek gorny: jeden arkusz 1,5 mm zwiniety w stozek 20 st
     otw_wl = walec(RI, -40, 40)                 # otwor wlewu prostopadle do blachy
