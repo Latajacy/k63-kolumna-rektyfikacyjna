@@ -37,6 +37,7 @@ Pierścienie zawracają do sprężynek ciecz, która spływa po ściance. Nie sp
 | [Model 3D](model/K63_R49_kompletna.py) | makro FreeCAD, które buduje całą kolumnę |
 | [Raport z drugiej symulacji](symulacja/symulacja_2/RAPORT.md) | praca na 2 kW, koniec serca, zalewanie, spływ po ściance i pierścienie |
 | [Druga symulacja](symulacja/symulacja_2) | kod w Pythonie, z niego pochodzą wyniki poniżej |
+| [Szczelina przy pierścieniach](symulacja/pierscienie_szczelina/SKUTECZNOSC.md) | obliczenie i kod do tabeli ze strony 33 zeszytu |
 | [Pierwsza symulacja](symulacja/K63_symulacja_R49.py) | prostszy model w Pythonie, strony 26–29 zeszytu |
 
 Szablony z zeszytu drukuj w skali 100% i sprawdź linijkę kontrolną.
