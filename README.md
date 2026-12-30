@@ -75,7 +75,7 @@ Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW (ok. 2150 W pary po stratach), odbi
 
 **Kiedy kończyć serce:** gdy termometr T10 w dolnym module wzrośnie o 1°C albo bufor dojdzie do 84°C. Liczy się pierwszy sygnał.
 
-**Zalewanie:** na 2,5 kW kolumna zalewa się w ok. 5% wariantów. Gdy zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Serca będzie tyle samo, ale ryzyko, że trafi do niego ponad 5 mg fuzli na litr alkoholu, rośnie z 16% do 29%.
+**Zalewanie:** na 2,5 kW kolumna zalewa się w ok. 5% wariantów. **Ta liczba nie obejmuje sit:** płaskie sita pod sprężynkami mają ok. 65% otworów i gdy sprężynki zatkają oczka, zalanie na 2,5 kW może w najgorszym razie dojść do 86%. To najgorsza granica, a nie wynik oczekiwany. Gdy kolumna zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Serca będzie tyle samo, ale ryzyko, że trafi do niego ponad 5 mg fuzli na litr alkoholu, rośnie z 16% do 29%.
 
 **Pierścienie:** zmniejszają to ryzyko na 2,5 kW z 16% do 11% (pasek) albo 8% (obręcz z ząbkami), ale zalanie zdarza się wtedy w 17–24% wariantów zamiast w 5%. Dlatego są tylko opcją. Działają, gdy dolegają do rury: przy szczelinie 0,10 mm pasek zawraca ok. 48% cieczy ze ścianki, a przy 0,2 mm już tylko ok. 17%. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
 

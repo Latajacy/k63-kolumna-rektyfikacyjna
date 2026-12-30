@@ -60,7 +60,9 @@ Na 2 kW i przy szczelinie 0,10 mm wychodzi trochę mniej: pasek 44%, drut 30%, z
 
 Obciążenie to procent mocy, przy której kolumna się zalewa. Pasek i ząbki wypadają tak samo. Niższa liczba obejmuje samo zwężenie, wyższa także ciecz skupioną pod krawędzią pierścienia.
 
-To raczej ostrożny szacunek, bo zwężenie ma 3–6 mm wysokości, mniej więcej tyle co jedna sprężynka. Nie policzono siatek i wkładek z krzyżakiem. Siatka 3/0,5 mm w otworze Ø 57 zostawia najwyżej ok. 65% przekroju, więc to ona może zacząć trzymać ciecz pierwsza.
+To raczej ostrożny szacunek, bo zwężenie ma 3–6 mm wysokości, mniej więcej tyle co jedna sprężynka.
+
+**Tabela nie obejmuje sit:** płaskie sita pod sprężynkami mają ok. 65% otworów i gdy sprężynki zatkają oczka, zalanie na 2,5 kW może w najgorszym razie dojść do 86%. To najgorsza granica, a nie wynik oczekiwany.
 
 ## Ile to daje w sercu
 
