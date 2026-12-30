@@ -297,7 +297,10 @@ def symuluj(P=2000., strata=1., HETP=55., phi=.15, zaw=1., bufor=2.58, nbuf=1, w
         elif k == 0: ST[i] = 0. if stozki == "brak" else 1.
         elif stozki == "R49": ST[i] = 1. if abs(z - 600) < 1e-6 else -1.
         elif not isinstance(stozki, str) and abs(z % stozki) < 1e-6: ST[i] = 1.
-    if pierscienie:                                              # (co ile mm, skutecznosc zbierania): waskie pierscienie na sciance w srodku zloza
+    if isinstance(pierscienie, dict):                            # {'Z12': {polozenie od gory zloza pod OLM [mm]: skutecznosc}, 'Z4': {...}}
+        for z_, e_ in pierscienie.get('Z12', {}).items(): ST[iO + 1 + int(round(z_ / dz))] = e_
+        for z_, e_ in pierscienie.get('Z4', {}).items(): ST[1 + int(round(z_ / dz))] = e_
+    elif pierscienie:                                              # (co ile mm, skutecznosc zbierania): waskie pierscienie na sciance w srodku zloza
         k = 0
         for i in range(1, komin):
             if TY[i] != 1: continue

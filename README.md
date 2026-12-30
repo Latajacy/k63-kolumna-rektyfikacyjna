@@ -77,7 +77,7 @@ Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW (ok. 2150 W pary po stratach), odbi
 
 **Zalewanie:** na 2,5 kW kolumna zalewa się w ok. 5% wariantów. **Ta liczba nie obejmuje sit:** płaskie sita pod sprężynkami mają ok. 65% otworów i gdy sprężynki zatkają oczka, zalanie na 2,5 kW może w najgorszym razie dojść do 86%. To najgorsza granica, a nie wynik oczekiwany. Gdy kolumna zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Serca będzie tyle samo, ale ryzyko, że trafi do niego ponad 5 mg fuzli na litr alkoholu, rośnie z 16% do 29%.
 
-**Pierścienie:** zmniejszają to ryzyko na 2,5 kW z 16% do 11% (pasek) albo 8% (obręcz z ząbkami), ale zalanie zdarza się wtedy w 17–24% wariantów zamiast w 5%. Dlatego są tylko opcją. Działają, gdy dolegają do rury: przy szczelinie 0,10 mm pasek zawraca ok. 48% cieczy ze ścianki, a przy 0,2 mm już tylko ok. 17%. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
+**Pierścienie:** zmniejszają to ryzyko na 2,5 kW z 16% do 11% (pasek) albo 8% (obręcz z ząbkami), ale zalanie zdarza się wtedy w 17–24% wariantów zamiast w 5%. Dlatego są tylko opcją, dodatkiem do trzech stożków. Działają, gdy dolegają do rury: przy szczelinie 0,10 mm pasek zawraca ok. 48% cieczy ze ścianki, a obręcz 68%. Przy 0,2 mm zostaje z tego 17% i 25%. Nikt tego nie zmierzył. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
 
 Pierwsza symulacja liczyła 2200 W pary, czyli trochę ponad 2,5 kW z gniazdka, i dawała 7,1, 7,0 i 6,8 l serca przy 15, 20 i 24 ml/min. Druga przy tych samych założeniach daje prawie to samo.
 

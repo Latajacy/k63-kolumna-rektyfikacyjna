@@ -7,6 +7,7 @@ Część cieczy spływa w kolumnie po ściance zamiast po sprężynkach i psuje 
 - **Pierścień musi dolegać do rury.** Przy szczelinie 0,2 mm prawie nic nie daje.
 - **Obręcz z ząbkami zawraca najwięcej cieczy,** a parze zostawia tyle samo miejsca co pasek.
 - **Każdy pierścień przybliża zalanie.** Na 2,5 kW szansa zalania rośnie z 5% do 17–24%, na 2 kW zostaje poniżej 1%.
+- **Trzy stożki zostają.** Pierścienie są dodatkiem do nich, a nie zamiast nich.
 - **Pierwszy przebieg zrób bez pierścieni,** drugi z nimi, na tej samej mocy i z tym samym tempem odbioru.
 
 ![Przekroje paska i obręczy z ząbkami, rozwinięcie paska z ząbkami i szansa zalania zależnie od mocy](pierscien_z_zabkami.png)
@@ -75,7 +76,28 @@ Wsad 55 l o mocy 16%, trzy stożki, szczelina 0,10 mm, odbiór 20 ml/min. Ryzyko
 | pierwszy z tych dwóch sygnałów | 13% | 9% | 7% | 20% | 16% |
 | TB = 85°C | 21% | 15% | 11% | 45% | 36% |
 
-Litrów i czasu pierścienie nie zmieniają: 6,8 l w 7,7 h na 2,5 kW i 6,7 l w 7,6 h na 2 kW. Przy szybszym odbiorze, 25 ml/min z paskami na 2,5 kW, serce trwa 6,5 h od zagotowania, a ryzyko rośnie do 19%. Te zyski liczą się tylko wtedy, gdy kolumna się nie zaleje.
+Litrów i czasu pierścienie nie zmieniają: 6,8 l w 7,7 h na 2,5 kW i 6,7 l w 7,6 h na 2 kW. Przy szybszym odbiorze, 25 ml/min z paskami na 2,5 kW, serce trwa 6,5 h od zagotowania, a ryzyko rośnie do 19%. Bez pierścieni byłoby to 24%. Te zyski liczą się tylko wtedy, gdy kolumna się nie zaleje.
+
+## Ile pierścieni i gdzie
+
+Porównanie układów na 2,5 kW i 20 ml/min, koniec serca przy 84°C w buforze. Pierścienie to obręcze z ząbkami przy szczelinie do 0,10 mm.
+
+| Układ | Ryzyko ponad 5 mg/l fuzli | Szansa zalania |
+| --- | --- | --- |
+| **trzy stożki, bez pierścieni (podstawa)** | **16%** | **5%** |
+| trzy stożki i 5 pierścieni w złożu | 8% | 17–24% |
+| dwa stożki, na złączu Z1/Z2 nic | 22% | 5% |
+| dwa stożki i pierścień na złączu Z1/Z2 | 18% | 5% |
+| to samo i jeden pierścień w środku Z1 | 14% | 17–24% |
+| dwa stożki, 5 pierścieni w złożu i jeden na złączu | 8% | 17–24% |
+
+Dwa stożki to te w głowicy i pod OLM.
+
+- **Środkowego stożka nie warto usuwać.** Leży w pustym miejscu między modułami, więc nie dławi kolumny, o ile sprężynki go nie dotykają. Bez niego ryzyko rośnie z 16% do 22%, a z pierścieniem w jego miejscu do 18%.
+- **Jeden pierścień w złożu zalewa kolumnę tak samo jak pięć,** bo decyduje najwęższe miejsce.
+- **Cieńszy pierścień pomaga tylko częściowo.** Obręcz z blachy 0,3 mm z krótszymi ząbkami daje 13–18% szans zalania.
+
+Różnice rzędu 2 punktów to szum losowania.
 
 ## Czego nie wiadomo
 
@@ -91,6 +113,7 @@ Skąd pomysł: takich pierścieni użyto w [kolumnie etanol–woda o średnicy 2
 | --- | --- |
 | `python tabela_szczeliny.py` | ile cieczy zawraca pasek, drut i obręcz z ząbkami |
 | `python moc.py` | serce, czas i ryzyko fuzli na 2 i 2,5 kW, z pierścieniami i bez |
+| `python uklady.py` | porównanie układów stożków i pierścieni na 2,5 kW |
 | `python licz.py` | geometria ząbków, przyleganie, zalewanie i ryzyko fuzli przy różnych szczelinach |
 | `python kontakt.py` | przyleganie idealnie okrągłego paska |
 
