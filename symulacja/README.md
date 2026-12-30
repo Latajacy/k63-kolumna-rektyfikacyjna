@@ -30,4 +30,6 @@ cd ../4_kolumna_2800
 python r50.py 300                # wyniki dla R5.0, ok. 5 minut
 ```
 
+Zeszyt R5.0 wymienia plik `k63n.py`. Tutaj to wspólny model `2_gotowanie/k63_model.py`, który daje te same wyniki.
+
 Czasy podano dla 4 rdzeni. Sprawdzono z numpy 2.5, scipy 1.18.1, thermo 0.6.1 i numba 0.68.1.
