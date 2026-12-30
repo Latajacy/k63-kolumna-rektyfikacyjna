@@ -3,7 +3,7 @@
 # K63 / R5.1P - wariant badawczy R5.1 z pompa gazowa w buforze, model 3D (FreeCAD)
 # Poza buforem wszystko jest jak w R5.1. Zasada pompy: I. Szulman, patent RU 2729618 C1 (Bufor 2020).
 # R5.1P: bez palcow i bez wasow; tuleja 85x2 wokol komina, 3 otwory D2, 4 rurki D10x1 do srodka komina,
-#        oslona dna z poduszka powietrza 7 mm, plynowskaz bufora.
+#        oslona dna z poduszka powietrza 7 mm, wizjer DN50 pochylony o 20 st. (bez plynowskazu).
 # Jednostki: mm. Os kolumny: Z. Podloga: Z=0. Limit wysokosci: 2800 (z pelnym OLM 2830).
 #
 # Uruchomienie: Makro -> Wykonaj.
@@ -101,6 +101,7 @@ B_H, B_R, B_RO = 304.0, 75.0, 77.0           # plaszcz: rura 154x2
 B_DNO, B_POKR = 3.0, B_H - 21.0              # pokrywa 3 mm; dno 3 mm grzane para z szyjki D200
 B_ZL_H, B_ZL_Z = 200.0, B_DNO + 5.0          # zloze w kominie: wysokosc, poczatek
 B_KOM_RO, B_KOM_G = 76.1 / 2, 1.5
+B_ROWEK = 1.5               # glebokosc rowkow wkladki komina: blokuja obrot, sprezynki trzymaja ja na zaczepach
 B_V = 2.684e6               # wymagana objetosc cieczy do krawedzi komina [mm3]
 # podgrzewacze bierne: palce parowe otwarte do kotla. 0 = bez palcow.
 # Obliczenia: 4 sztuki pokrywaja straty nawet nieizolowanego bufora (ok. 100 W)
@@ -124,7 +125,10 @@ B_LUSTRO = B_DNO + B_V / B_A_CIECZ   # poziom pelnego bufora = dolna krawedz rur
 B_KOM_Z = B_LUSTRO + S_ZAPAS
 B_DEF_R, B_DEF_G, B_DEF_Z, B_DEF_W = 50.0, 1.5, B_KOM_Z + 22.5, 11.0
 B_SPUST_Z = 16.5                             # nad obejma clamp 8 cali
-PB_X, PB_DOL, PB_GORA = 128.0, 24.0, 252.0    # plynowskaz bufora, azymut 180
+# wizjer jak srubunek DIN 11851 DN50: rura 53x1,5, nakretka D92; os opada do srodka o WZ_KAT i mierzy
+# nad krawedzia komina, pod daszkiem, w wylot rurki po drugiej stronie. Wyzej wszystko nad lustrem.
+WZ_KAT, WZ_AZ, WZ_Z, WZ_L = 20.0, 180.0, 251.0, 35.0    # Z osi na plaszczu; dlugosc szyjki do gwintu
+WZ_RO, WZ_RI, WZ_GW, WZ_NAK, WZ_SZ = 26.5, 25.0, 39.0, 46.0, 34.0
 B_TB_R, B_TB_AZ, B_TB_Z = 57.0, 90.0, B_DNO + 25.0   # pionowa kieszen sondy TB
 if B_DEF_Z + B_DEF_W + B_DEF_G + 10 > B_POKR:
     raise ValueError("Bufor za niski: deflektor za blisko pokrywy")
@@ -778,6 +782,13 @@ def buduj_kociol():
 # ---------------------------------------------------------------------
 # 5. BUFOR z pompa gazowa: 2,68 l do wylotu rurek
 # ---------------------------------------------------------------------
+def wizjer(s):
+    """Czesc wizjera zbudowana wzdluz X: pochylenie wokol punktu na plaszczu i obrot na azymut."""
+    s = s.copy()
+    s.rotate(V(B_RO, 0, WZ_Z), V(0, 1, 0), -WZ_KAT)
+    return az(s, WZ_AZ)
+
+
 def buduj_bufor():
     m = "BUFOR"
     bro, gora = B_RO, B_H - 18.0
@@ -798,7 +809,7 @@ def buduj_bufor():
     pl = obrot([(B_KOM_RO, 0), (RI2, 0), (RI2, B_DNO), (bro, B_DNO), (bro, gora), (B_R, gora),
                 (B_R, B_DNO), (B_KOM_RO, B_DNO)])
     pl = pl.cut([przebicie(G14_RI, B_R, bro, B_SPUST_Z, 0)]
-                + [przebicie(4.0, B_R, bro, z, 180) for z in (PB_DOL, PB_GORA)])
+                + [wizjer(walec_x(WZ_RI, 60.0, bro + 10, WZ_Z))])
     dodaj(m, "KORPUS", pl, przezr=60,
           opis="Rura 154x2 na krazku D200x3; dno od spodu osloniete przed para")
     zo = B_LUSTRO + RU_RI           # os rurek pompy
@@ -808,13 +819,14 @@ def buduj_bufor():
           opis="Komin 76,1x1,5 z wypelnieniem; krawedz jest przelewem awaryjnym")
     # zloze w kominie: przelew spada na jego wierzch
     zg_ = B_ZL_Z + B_ZL_H
-    z_w = B_ZL_Z - 4                            # spod wkladki
+    z_w = B_ZL_Z - 5                            # spod wkladki, wysokosc 4 mm
+    z_z = z_w + B_ROWEK                         # gora zaczepow = dno rowkow wkladki
     dodaj(m, "WKLADKA_KOMINA",
-          pierscien_z_krzyzakiem(z_w, z_w + 3, R_KOM - 0.3, R_KOM - 1.7).cut(
-              wyciecia(R_KOM, z_w - 1, z_w + 4)), MIEDZ,
-          opis="Wkladka na bagnet: wchodzi od dolu miedzy zaczepami, obrot o 60 st. blokuje")
+          pierscien_z_krzyzakiem(z_w, z_w + 4, R_KOM - 0.3, R_KOM - 1.7).cut(
+              wyciecia(R_KOM, z_w - 1, z_w + 5) + rowki(R_KOM, z_w - 1, z_z)), MIEDZ,
+          opis="Wkladka na bagnet z blokada: po obrocie o 60 st. trzy rowki siadaja na zaczepach")
     for n, a in enumerate((60, 180, 300)):
-        dodaj(m, "ZACZEP_KOMINA_%d" % (n + 1), zaczep(R_KOM, 1.0, z_w, a), ZOLTY,
+        dodaj(m, "ZACZEP_KOMINA_%d" % (n + 1), zaczep(R_KOM, z_z - 3, z_z, a), ZOLTY,
               opis="Zaczep bagnetu przyspawany w kominie")
     dodaj(m, "PIERSCIEN_KOMINA_GORNY", rura(R_KOM, R_KOM - 1.5, zg_ + 1, zg_ + 4),
           opis="Pierscien wspawany na stale; pod nim siatka gorna")
@@ -852,17 +864,27 @@ def buduj_bufor():
     osl = osl.cut(az(walec(1.0, OS_Z1 - 1, OS_Z1 + 3, 93.0, 0), OS_AZ))
     dodaj(m, "OSLONA_DNA", bryla(osl), FIOLET,
           opis="Blacha 1 mm pod dnem, 7 mm powietrza; otworek D2 wyrownuje cisnienie i odprowadza skropliny")
-    # plynowskaz: pokazuje, czy pompa obniza poziom
-    pdol = rurka_gieta((PB_X - 13.0, 0.0, PB_DOL), [(1.0, 0.0, 0.0), (0.0, 0.0, 1.0)],
-                       13.0, 12.0, "PB_DOL", 5.0, 4.0)[0]
-    pdol = bryla(pdol.fuse(krociec(bro, 5, 4, PB_DOL, PB_X - 13.0, 0)))
-    pgor = rurka_gieta((PB_X - 13.0, 0.0, PB_GORA), [(1.0, 0.0, 0.0), (0.0, 0.0, -1.0)],
-                       13.0, 10.0, "PB_GORA", 5.0, 4.0)[0]
-    pgor = bryla(pgor.fuse(krociec(bro, 5, 4, PB_GORA, PB_X - 13.0, 0)))
-    dodaj(m, "PLYNOWSKAZ_DOL", az(pdol, 180), opis="Krociec D10x1 w plaszczu bufora")
-    dodaj(m, "PLYNOWSKAZ_GORA", az(pgor, 180), opis="Krociec D10x1 w parze")
-    dodaj(m, "PLYNOWSKAZ_RURKA", az(rura(7, 5, PB_DOL + 14, PB_GORA - 14, PB_X, 0), 180), WODA, 60,
-          "Rurka D14x2 z FEP lub PFA, z opaskami; pokazuje poziom w buforze")
+    # wizjer: widac lustro przy tulei i wylot rurek, czyli czy poziom opada, a rurki dalej leja
+    g0 = B_RO + WZ_L                            # poczatek gwintu, liczony wzdluz osi od plaszcza
+    szy = walec_x(WZ_RO, 50.0, g0 + 1, WZ_Z).fuse(walec_x(WZ_GW, g0, g0 + 14, WZ_Z)).cut(
+        walec_x(WZ_RI, 40.0, g0 + 15, WZ_Z))
+    szy = wizjer(szy).cut(walec(bro, -10, B_H + 50))
+    dodaj(m, "WIZJER_KROCIEC", bryla(szy),
+          opis="Rura 53x1,5 z gwintem DIN 11851 DN50, przycieta do plaszcza; pochylona o %g st." % WZ_KAT)
+    dodaj(m, "WIZJER_USZCZELKA", wizjer(rura_x(WZ_SZ, WZ_RI, g0 + 14, g0 + 16.5, WZ_Z)), CZERW,
+          opis="Uszczelka silikonowa lub PTFE")
+    dodaj(m, "WIZJER_SZKLO", wizjer(walec_x(WZ_SZ, g0 + 16.5, g0 + 26.5, WZ_Z)), WODA, 60,
+          "Szklo borokrzemowe do wizjera DN50; grubosc umowna, wedlug dostawcy")
+    dodaj(m, "WIZJER_USZCZELKA_ZEWN", wizjer(rura_x(WZ_SZ, 28.0, g0 + 26.5, g0 + 28, WZ_Z)), CZERW,
+          opis="Podkladka pod nakretke")
+    nak = walec_x(WZ_NAK, g0 + 5, g0 + 32, WZ_Z).cut(
+        [walec_x(WZ_GW, g0, g0 + 28, WZ_Z), walec_x(28.0, g0, g0 + 40, WZ_Z)])
+    for i in range(8):
+        t = pudlo(g0, g0 + 40, -5, 5, WZ_Z + 42.0, WZ_Z + 60)
+        t.rotate(V(0, 0, WZ_Z), V(1, 0, 0), 22.5 + 45 * i)
+        nak = nak.cut(t)
+    dodaj(m, "WIZJER_NAKRETKA", wizjer(bryla(nak)),
+          opis="Nakretka rowkowa DIN 11851 DN50, D92, dokrecana kluczem hakowym")
 
     z0, zw = B_DEF_Z, B_DEF_Z + B_DEF_W
     defl = obrot([(0, zw), (B_DEF_R, z0), (B_DEF_R, z0 + B_DEF_G),
@@ -872,7 +894,7 @@ def buduj_bufor():
     nad = obrot([(0, zw), (B_DEF_R, z0), (B_DEF_R, z0 + 34), (0, z0 + 34)])
     wsp = bryla(pudlo(40, 49, -1.5, 1.5, T_GORA - 20, z0 + 20).cut(
         [walec(T_TRO, T_GORA - 40, z0 + 30), nad]))
-    for i, a in enumerate((30, 150, 270)):
+    for i, a in enumerate((0, 120, 240)):   # poza polem widzenia wizjera
         dodaj(m, "WSPORNIK_%d" % (i + 1), az(wsp, a), MIEDZ,
               opis="Wspornik deflektora na tulei")
 
@@ -1011,6 +1033,12 @@ def wyciecia(r, z1, z2):
     """Trzy naciecia wkladki bagnetowej: przechodza obok zaczepow."""
     return [az(pudlo(r - ZACZ_L - 0.4, r + 2, -ZACZ_B / 2 - 1, ZACZ_B / 2 + 1, z1, z2), a)
             for a in (0, 120, 240)]
+
+
+def rowki(r, z1, z2):
+    """Trzy rowki od spodu wkladki: opada nimi na zaczepy i bez uniesienia nie da sie jej obrocic."""
+    return [az(pudlo(r - ZACZ_L - 0.4, r + 2, -ZACZ_B / 2 - 0.5, ZACZ_B / 2 + 0.5, z1, z2), a)
+            for a in (60, 180, 300)]
 
 
 def stozek_flegmy():

@@ -22,9 +22,24 @@ Para w kominie grzeje ciecz w wąskiej szczelinie dookoła niego. Pęcherzyki pc
 | Dno | grzane parą z kotła | osłona z blachy 1 mm i 7 mm powietrza |
 | Komin | długość 237 mm | długość 242 mm, 8 mm wystaje pod dno |
 | Pojemność do przelewu | 2,8 l | 2,7 l |
-| Płynowskaz bufora | brak | rurka 14 × 2, pokazuje, czy pompa pracuje |
+| Wizjer | brak | okrągłe szkło w śrubunku DN50, pochylone o 20° |
 
-Płaszcz, pokrywa, daszek, spust, kieszeń TB, sprężynki i wysokość bufora 304 mm są bez zmian. Cała kolumna ma nadal 2793 mm. Model 3D ma 172 części, 0 błędów i 0 kolizji (wersja z prostym OLM).
+Płaszcz, pokrywa, daszek, spust, kieszeń TB, sprężynki i wysokość bufora 304 mm są bez zmian. Cała kolumna ma nadal 2793 mm. Model 3D ma 174 części, 0 błędów i 0 kolizji (wersja z prostym OLM).
+
+## Wizjer: czy pompa zasysa
+
+![Widok przez wizjer](widok_przez_wizjer.png)
+
+Wizjer patrzy z góry pod kątem 20°, nad krawędzią komina i pod daszkiem.
+
+- **Widać:** wylot rurki po drugiej stronie, strumień spadający na sprężynki i ciecz przy tulei. Opadanie poziomu widać na pierwszych ok. 45 mm.
+- **Nie widać:** samego zasysania. Otwory są przy dnie, a szczelinę zasłania tuleja.
+- **Pompa pracuje,** gdy poziom jest już niżej niż rurki, a z rurek dalej leci, zwykle porcjami z pęcherzykami. Sam wypływ to za mało, bo pełny bufor też przelewa się przez rurki.
+- **Pompa stanęła,** gdy z rurek nic nie leci, a poziom wraca do góry.
+
+Według modelu poziom schodzi poniżej okna najczęściej po ok. pół godzinie. Potem widać już tylko, czy rurki leją.
+
+Na tulei od strony okna zarysuj trzy kreski: 216, 200 i 185 mm od spodu bufora. Świeć latarką LED z zewnątrz przez szkło. Szkła nie zasłaniaj ociepleniem. Otwór wizjera jest cały ponad pełnym poziomem, więc ciecz nie stoi na szkle, a skropliny spływają z powrotem.
 
 ## Dlaczego takie wymiary
 
@@ -79,16 +94,21 @@ Temperatury bufora w czasie serca zgadzają się dobrze, poziom z grubsza. Przy 
 | Osłona dna | blacha 1 mm, krążek Ø 196 z otworem Ø 76,2 | 1 |
 | Obrzeże osłony | pasek 1 × 7 mm, ok. 615 mm, zwinięty w obręcz Ø 196 | 1 |
 | Wsporniki daszka | blacha 3 mm, ok. 7 × 48 mm | 3 |
-| Płynowskaz | 2 króćce 10 × 1 i rurka 14 × 2 z FEP lub PFA, 200 mm | 1 |
+| Króciec wizjera | króciec gwintowany DIN 11851 DN50 (rura 53 × 1,5), przycięty pod kątem 20° do płaszcza, oś na wysokości 251 mm, po stronie jednej z rurek | 1 |
+| Wizjer | szkło borokrzemowe do DN50, 2 uszczelki (najlepiej PTFE), nakrętka rowkowa Ø 92 | 1 |
 
-**Kolejność spawania:** rurki do komina i zeszlifować na zewnątrz na równo, komin do dna, dystanse, tuleja szczelnie do dna, pierścień górny, wsporniki i daszek, płaszcz z króćcami, pokrywa, na końcu osłona pod dnem. Przed zamknięciem pokrywą zrobić próbę wodną, bo potem do tulei nie ma dostępu.
+**Kolejność spawania:** rurki do komina i zeszlifować na zewnątrz na równo, komin do dna, dystanse, tuleja szczelnie do dna, pierścień górny, wsporniki i daszek (wsporniki poza polem widzenia wizjera), płaszcz z króćcami, pokrywa, na końcu osłona pod dnem. Przed zamknięciem pokrywą zrobić próbę wodną, bo potem do tulei nie ma dostępu.
+
+## Dolne sitko
+
+Sprężynki wsypuje się od spodu, przy odwróconym buforze. Sitko trzyma się tak samo jak w R5.1: ma trzy rowki, które po obrocie o 60° siadają na zaczepach. Samo się nie obróci, trzeba je najpierw unieść o 1,5 mm. Opis jest w [zeszycie](../../R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) na stronie 13.
 
 ## Pierwsza próba
 
 1. **Zimna woda, przed przyspawaniem pokrywy.** Lać do bufora ok. 150 ml/min. Woda ma wychodzić równo z 4 rurek i kapać z ich końców, a nie wracać spodem na ściankę. Potem sprawdzić, czy 3 otwory puszczają wodę.
-2. **Bez odbioru, 2,2–2,3 kW.** Patrzeć na płynowskaz. Najpierw poziom dochodzi do przelewu. Pompa powinna ruszyć przy ok. 92–94°C w kotle i wtedy poziom zacznie spadać. Sama woda w kotle i buforze do tej próby się nie nadaje, bo nie ma różnicy temperatur.
+2. **Bez odbioru, 2,2–2,3 kW.** Patrzeć przez wizjer. Najpierw poziom dochodzi do rurek i ciecz się przez nie przelewa. Pompa powinna ruszyć przy ok. 92–94°C w kotle i wtedy poziom zacznie spadać, a rurki dalej będą lały. Sama woda w kotle i buforze do tej próby się nie nadaje, bo nie ma różnicy temperatur.
 3. **Jeśli poziom nie spada do ok. 94–95°C w kotle,** otworzyć na chwilę spust do kotła i upuścić ok. 250 ml. W próbie A to uruchomiło pompę.
-4. **W czasie serca** poziom powinien powoli opadać do ok. 45%. Jeśli nagle rośnie albo skacze TB, pompa stanęła i serce trzeba kończyć na sygnałach T10 i TB.
+4. **W czasie serca** poziom powinien powoli opadać do ok. 45%, czyli poniżej okna. Jeśli wróci w okno, rurki przestaną lać albo skoczy TB, pompa stanęła i serce trzeba kończyć na sygnałach T10 i TB.
 
 ## Patent
 
@@ -99,4 +119,5 @@ Zasada pochodzi z Bufora 2020 Igora Szulmana, RU 2729618 C1. To patent rosyjski,
 - `K63_R51P.FCStd`: cała kolumna z tym buforem, gotowy plik FreeCAD z kolorami. Ukryta grupa „Przekrój” pokazuje wnętrze: zaznacz ją i naciśnij spację.
 - `K63_R51P_kompletna.py`: makro FreeCAD, które buduje ten model.
 - `K63_R51P_bufor.step`: sam bufor do otwarcia w dowolnym programie 3D.
+- `widok_przez_wizjer.png`: co widać przez wizjer, obraz z modelu.
 - [Obliczenia](../../symulacja/5_bufor/WYNIKI.md).

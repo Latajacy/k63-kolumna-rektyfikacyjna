@@ -9,7 +9,7 @@ SL = dict(KOCIOL="Kocioł", BUFOR="Bufor", GLOWICA="Głowica", MOCOWANIE="Mocowa
           GORA="góra", DOL="dół", PLYNOWSKAZ="płynowskaz", GRZALKA="grzałka", GRZALKI="grzałki", NOZKA="nóżka", SPLYWU="spływu", OSLONA="osłona", PIERSCIEN="pierścień", WKLADKA="wkładka",
           SRODKOWY="środkowy", SRUBUNEK="śrubunek", SRUBA="śruba", ZAWOR="zawór", ZLACZKA="złączka", CHLODNICY="chłodnicy", WYKLADZINA="wykładzina", PRZOD="przód", TYL="tył", TYLNA="tylna", PRETEM="prętem", WAS="wąs",
           HENITOM="sprężynki", UMOWNY="(objętość)", REFLUKSU="refluksu", PRZEZROCZYSTA="przezroczysta", NAKRETKA="nakrętka", PRZECIWNAKRETKA="przeciwnakrętka", PODGRZEWACZ="palec parowy", USZCZELKA="uszczelka",
-          WLOT="wlot", WYLOT="wylot", WODA="woda", ZACZEP="zaczep", OTWARTE="(zawsze otwarte)", DEKIEL="dekiel", KULOWY="kulowy")
+          WLOT="wlot", WYLOT="wylot", WODA="woda", ZACZEP="zaczep", OTWARTE="(zawsze otwarte)", DEKIEL="dekiel", KULOWY="kulowy", WIZJER="wizjer", SZKLO="szkło", ZEWN="zewnętrzna")
 STALE = {"OLM", "Z1", "Z2", "Z4", "TB", "TG", "TV", "TOLM", "T0", "T10", "U1", "LM", "DN12", "CLAMP", "M16", "M12", "M10", "M8"}
 def nazwa(n):
     s = n.replace("G1_4", "G¼").replace("G5_4", "G5/4").replace("2500_2000W", "2,5+2 kW").split("_")
@@ -20,6 +20,8 @@ def wyglad(n, kol):
     """(kolor, przezroczystosc, polysk) wedlug materialu"""
     if "HENITOM" in n: return ZLOZE, 35, .1
     if "RURKA_PRZEZR" in n or "PLYNOWSKAZ_RURKA" in n: return SZKLO, 45, .9
+    if "WIZJER_SZKLO" in n: return SZKLO, 55, .9
+    if "WIZJER_USZCZELKA" in n: return (.78, .10, .10), 0, .3
     if "USZCZELKA" in n or "WYKLADZINA" in n: return (.93, .92, .87), 0, .1
     if "SITO" in n: return (.60, .62, .65), 0, .5
     if "SKRAPLACZ" in n: return (.80, .82, .85), 0, .9

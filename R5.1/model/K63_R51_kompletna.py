@@ -99,6 +99,7 @@ B_H, B_R, B_RO = 304.0, 75.0, 77.0           # plaszcz: rura 154x2
 B_DNO, B_POKR = 3.0, B_H - 21.0              # pokrywa 3 mm; dno 3 mm grzane para z szyjki D200
 B_ZL_H, B_ZL_Z = 200.0, B_DNO + 5.0          # zloze w kominie: wysokosc, poczatek
 B_KOM_RO, B_KOM_G = 76.1 / 2, 1.5
+B_ROWEK = 1.5               # glebokosc rowkow wkladki komina: blokuja obrot, sprezynki trzymaja ja na zaczepach
 B_V = 2.8186e6              # wymagana objetosc cieczy do krawedzi komina [mm3]
 # wasy przelewowe: przelew pobiera ciecz z dna, doplyw jest od gory
 S_AZ, S_RO, S_RI, S_R, S_GIECIE = (0, 180), 5.0, 4.0, 52.0, 10.0
@@ -791,13 +792,14 @@ def buduj_bufor():
           opis="Komin 76,1x1,5 z wypelnieniem; krawedz jest przelewem awaryjnym")
     # zloze w kominie: przelew spada na jego wierzch
     zg_ = B_ZL_Z + B_ZL_H
-    z_w = B_ZL_Z - 4                            # spod wkladki
+    z_w = B_ZL_Z - 5                            # spod wkladki, wysokosc 4 mm
+    z_z = z_w + B_ROWEK                         # gora zaczepow = dno rowkow wkladki
     dodaj(m, "WKLADKA_KOMINA",
-          pierscien_z_krzyzakiem(z_w, z_w + 3, R_KOM - 0.3, R_KOM - 1.7).cut(
-              wyciecia(R_KOM, z_w - 1, z_w + 4)), MIEDZ,
-          opis="Wkladka na bagnet: wchodzi od dolu miedzy zaczepami, obrot o 60 st. blokuje")
+          pierscien_z_krzyzakiem(z_w, z_w + 4, R_KOM - 0.3, R_KOM - 1.7).cut(
+              wyciecia(R_KOM, z_w - 1, z_w + 5) + rowki(R_KOM, z_w - 1, z_z)), MIEDZ,
+          opis="Wkladka na bagnet z blokada: po obrocie o 60 st. trzy rowki siadaja na zaczepach")
     for n, a in enumerate((60, 180, 300)):
-        dodaj(m, "ZACZEP_KOMINA_%d" % (n + 1), zaczep(R_KOM, 1.0, z_w, a), ZOLTY,
+        dodaj(m, "ZACZEP_KOMINA_%d" % (n + 1), zaczep(R_KOM, z_z - 3, z_z, a), ZOLTY,
               opis="Zaczep bagnetu przyspawany w kominie")
     dodaj(m, "PIERSCIEN_KOMINA_GORNY", rura(R_KOM, R_KOM - 1.5, zg_ + 1, zg_ + 4),
           opis="Pierscien wspawany na stale; pod nim siatka gorna")
@@ -969,6 +971,12 @@ def wyciecia(r, z1, z2):
     """Trzy naciecia wkladki bagnetowej: przechodza obok zaczepow."""
     return [az(pudlo(r - ZACZ_L - 0.4, r + 2, -ZACZ_B / 2 - 1, ZACZ_B / 2 + 1, z1, z2), a)
             for a in (0, 120, 240)]
+
+
+def rowki(r, z1, z2):
+    """Trzy rowki od spodu wkladki: opada nimi na zaczepy i bez uniesienia nie da sie jej obrocic."""
+    return [az(pudlo(r - ZACZ_L - 0.4, r + 2, -ZACZ_B / 2 - 0.5, ZACZ_B / 2 + 0.5, z1, z2), a)
+            for a in (60, 180, 300)]
 
 
 def stozek_flegmy():
