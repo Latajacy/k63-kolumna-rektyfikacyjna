@@ -10,10 +10,10 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | Wysokość z pełnym OLM | 2821 mm | 2681 mm |
 | Złoże pod OLM | 134 cm, dwa moduły po 690 mm | 120 cm, dwa moduły po 620 mm |
 | Sita między modułami | stożkowe 50°, kierują ciecz do środka | płaskie, a ciecz kierują trzy stożki z blachy |
-| Ryzyko za dużej ilości fuzli* | **8%** | 13% |
-| Serce* | 6,4 l | 6,7 l |
+| Ryzyko za dużej ilości fuzli* | **7%** | 12% |
+| Serce* | 6,2 l | 6,4 l |
 
-*Z obliczeń dla 2,5 kW i 20 ml/min, gdy kończysz serce na pierwszym z dwóch sygnałów: T10 wyżej o 1°C albo 84°C w buforze. R5.0 odbiera 0,5 l przedgonu, a R4.9 0,3 l.*
+*Z obliczeń dla 2,5 kW i 20 ml/min, gdy kończysz serce na pierwszym z dwóch sygnałów: T10 wyżej o 1°C albo 84°C w buforze. R5.0 odbiera 0,5 l przedgonu, a R4.9 0,3 l. Wcześniej było tu 6,4 i 6,7 l serca, ale model nie liczył ciepła, które palce parowe oddają cieczy w buforze.*
 
 **Jeśli masz miejsce, wybierz R5.0.** R4.9 zostaje dla niższych pomieszczeń. Wymiary obu wersji są w osobnych zeszytach, więc ich nie mieszaj. Reszta tej strony opisuje R5.0.
 
@@ -94,14 +94,14 @@ Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW, przedgon 0,5 l przez 100 minut, od
 
 | Koniec serca | Serce | Czas od zagotowania | Ryzyko ponad 5 mg fuzli na litr alkoholu |
 |---|---|---|---|
-| **pierwszy z dwóch sygnałów** | **6,4 l (5,6–7,2)** | **7,9 h (7,1–9,0)** | **8%** |
-| 84°C w buforze | 6,6 l (5,8–7,3) | 8,1 h (7,3–9,2) | 12% |
+| **pierwszy z dwóch sygnałów** | **6,2 l (5,4–6,9)** | **7,8 h (6,9–8,8)** | **7%** |
+| 84°C w buforze | 6,2 l (5,4–6,9) | 7,8 h (7,0–8,8) | 8% |
 
 W nawiasach jest zakres dla 9 na 10 wariantów. Średnia moc serca to 96,7% (96,3–97,0%).
 
-**Zalewanie:** na 2,5 kW kolumna zalewa się w 6–8% wariantów, już z sitami stożkowymi. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 86%. Gdy kolumna zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Ryzyko fuzli rośnie wtedy z 8% do 15%.
+**Zalewanie:** na 2,5 kW kolumna zalewa się w 6–8% wariantów, już z sitami stożkowymi. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 86%. Gdy kolumna zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Ryzyko fuzli rośnie wtedy z 7% do 16%.
 
-**Przedgony:** aldehyd octowy wychodzi zwykle 3,8 mg/l przy granicy 5 mg/l, a octan etylu 12,5 mg/l przy granicy 13 mg/l. Granice są przekroczone w 34% i 46% wariantów. Skład nastawu jest założony, więc to niepewne liczby.
+**Przedgony:** aldehyd octowy wychodzi zwykle 3,9 mg/l przy granicy 5 mg/l, a octan etylu 12,6 mg/l przy granicy 13 mg/l. Granice są przekroczone w 36% i 47% wariantów. Skład nastawu jest założony, więc to niepewne liczby.
 
 Szczegóły i porównanie z R4.9 są w [wynikach dla R5.0](symulacja/4_kolumna_2800/WYNIKI.md).
 
@@ -109,6 +109,7 @@ Czego nie wiadomo:
 
 - **Wysokość półki** dla tych sprężynek w rurze 63,5 mm. To najważniejsza niewiadoma dla tempa odbioru.
 - **Ilość fuzli i przedgonów.** Bardzo zależy od założeń, więc symulacja nie dowodzi czystości. Pokaże ją dopiero chromatograf.
+- **Ile ciepła palce parowe oddają cieczy w buforze.** Przyjęte 50 W na stopień. Przy 80 W serca jest 5,8 l zamiast 6,2 l.
 - **Spływ po ściance** i to, ile cieczy sito stożkowe naprawdę kieruje na środek. Z obliczeń ok. 70%. Sprawdzisz to próbą z wodą ze strony 12 zeszytu.
 - **Czy sprężynki zatkają sita.**
 - **Równość zraszania** w OLM i pod głowicą oraz pienienie w buforze.

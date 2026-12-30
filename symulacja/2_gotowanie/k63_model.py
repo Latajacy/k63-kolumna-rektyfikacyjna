@@ -87,19 +87,24 @@ def penta(a, b, c, d, e, f, n):
 @njit(cache=True)
 def licz(TY, DZ, CAP, KT, TT, x, M, C, par, prog, hist, prof, iprof, SC, ST):
     """x, M, C zmieniane w miejscu. par = parametry liczbowe, prog = program prowadzenia.
-    SC = (udzial cieczy na sciance w rownowadze, droga dochodzenia do niej [mm], udzial tuz pod wejsciem bez stozka);
+    SC = (udzial cieczy na sciance w rownowadze, droga dochodzenia do niej [mm], udzial tuz pod wejsciem bez stozka,
+          cieplo z palcow parowych do cieczy w buforze [W/K], ulamek spadku temperatury pary w palcach, kontakt pary z ciecza bufora);
     ST[i]: >0 = nad warstwa i stoi stozek lub pierscien, wartosc = jaka czesc cieczy sciaga ze scianki, 0 = poczatek zloza bez stozka, -1 = dalszy ciag zloza."""
-    N = len(TY); nc = C.shape[1]
+    N = len(TY); nc = C.shape[1]; nhb = 0
+    for i in range(N):
+        if TY[i] == 3 and DZ[i] == 0.: nhb += 1
+    nhb = max(nhb, 1)
     h, Pgrz, Pst, Qkot, Qzl, Qbuf, HTU, phi, Tspl, dalf, hmult, Pzal, cmo = par[:13]
     tst, tprz, Vprz, D0, xcel, TBk, tmax, koniec_odz, tryb, dTczuj, cel_ml, przerwa, Dsz, hstab, Ahead = prog[:15]
     iO = 0; iB = 0; iT = int(prog[15])
     for i in range(N):
         if TY[i] == 2: iO = i
-        if TY[i] == 3: iB = i
+        if TY[i] == 3 and (iB == 0 or TY[i - 1] == 3): iB = i
     V = np.zeros(N); L = np.zeros(N); T = np.zeros(N); ye = np.zeros(N); my = np.zeros(N); H = np.zeros(N)
     E = np.zeros(N); Mn = np.zeros(N); yo = np.zeros(N)
     A2 = np.zeros(2 * N); B2 = np.zeros(2 * N); C2 = np.zeros(2 * N); D2 = np.zeros(2 * N); E2 = np.zeros(2 * N); F2 = np.zeros(2 * N)
-    Weq, zw, w0 = SC; Fw = np.zeros(N); Win = np.zeros(N); Wout = np.zeros(N); Wz = np.zeros(N); XWN = np.zeros(N)
+    Weq, zw, w0, UAb, gT, e0b = SC; Qf = 0.
+    Fw = np.zeros(N); Win = np.zeros(N); Wout = np.zeros(N); Wz = np.zeros(N); XWN = np.zeros(N)
     CMOL = .0530                             # l/mol zimnego destylatu 96,5%
     ser = np.zeros(nc + 2); prz = np.zeros(nc + 2)
     for i in range(N): L[i] = 0.
@@ -126,12 +131,13 @@ def licz(TY, DZ, CAP, KT, TT, x, M, C, par, prog, hist, prof, iprof, SC, ST):
             for i in range(N): V[i] = cmo
         else:
             moc = Pgrz if t >= Pst else Pgrz
-            V[k] = max((moc - Qkot - L[k - 1] * (H[k] - H[k - 1]) - M[k] * dhk) / (hv(ye[k], T[k]) - H[k]), 0.)
+            Qf = UAb * max(T[k] - gT * (T[k] - tab(TT, ye[k])) - T[iB], 0.) if iB > 0 else 0.
+            V[k] = max((moc - Qf - Qkot - L[k - 1] * (H[k] - H[k - 1]) - M[k] * dhk) / (hv(ye[k], T[k]) - H[k]), 0.)
             for i in range(N - 2, 0, -1):
-                q = Qzl * DZ[i] if TY[i] == 1 else Qbuf if TY[i] == 3 else 0.
+                q = Qzl * DZ[i] if TY[i] == 1 else Qbuf - Qf * (1. if DZ[i] == 0. else 0.) / nhb if TY[i] == 3 else 0.
                 hin = hv(yo[i + 1], T[i + 1]); 
                 V[i] = max((V[i + 1] * (hin - H[i]) + L[i - 1] * (H[i - 1] - H[i]) - q) / (hv(yo[i], T[i]) - H[i]), 0.) if x[i] > 1e-6 else V[i + 1]
-                if V[i] > 1.3 * V[i + 1]: V[i] = 1.3 * V[i + 1]
+                if TY[i] != 3 and V[i] > 1.3 * V[i + 1]: V[i] = 1.3 * V[i + 1]
         # prowadzenie
         U = 0.; Dz = 0.
         if t >= tst and prz[0] * 46.07 / 789.24 < Vprz * xv965(): faza = 1; U = Vprz / tprz / CMOL
@@ -196,6 +202,8 @@ def licz(TY, DZ, CAP, KT, TT, x, M, C, par, prog, hist, prof, iprof, SC, ST):
                         g = lam - 1.
                         e = nt if abs(g) < 1e-6 else (math.exp(min(nt * g, 30.)) - 1.) / g
                         e = min(e, 1.)
+                    elif TY[i] == 3:
+                        e = 1. - (1. - e0b / nhb) * min(V[i + 1] / max(V[i], 1e-12), 1.); m = my[i] if j < 0 else tab(KT[j + 2], x[i])
                     else: e = 0.; m = 0.
                     if j < 0: st = ye[i] - my[i] * x[i]
                     else: st = 0.
@@ -261,18 +269,20 @@ def uklad(dz=25., bufor=2.58, nbuf=1, z4=300., z12=1200., zk=200., glow=.24, olm
     ty = [0] + [1] * n(z4) + [2] + [1] * n(z12); cap = [glow] + [A * dz / 100] * n(z4) + [olm] + [A * dz / 100] * n(z12)
     dzl = [0] + [dz] * n(z4) + [0] + [dz] * n(z12)
     if bufor > 0: ty += [3] * nbuf; cap += [bufor / nbuf] * nbuf; dzl += [0] * nbuf
+    if DWA > 0: ty += [1] * n(DWA) + [3]; cap += [Ak * dz / 100] * n(DWA) + [bufor]; dzl += [dz] * n(DWA) + [0]
     ty += [1] * n(zk) + [4]; cap += [Ak * dz / 100] * n(zk) + [0]; dzl += [dz] * n(zk) + [0]
     return np.array(ty), np.array(dzl, float), np.array(cap)
 
 
 TAB = None
+DWA = 0.
 DOM = dict(metanol=50., aldehyd=300., octan=150., propanol=500., izobutanol=1000., izoamylowy=3000.)   # mg/l a.a.
 
 
 def symuluj(P=2000., strata=1., HETP=55., phi=.15, zaw=1., bufor=2.58, nbuf=1, wsad=55., abv=.16, D0=20., tryb=1, czujnik="TOLM",
             cel=.965, TBk=84., koniec=.95, cel_ml=1e9, t_stab=60., t_prz=60., V_prz=.300, dT=.12, co_ile=600., Dsz=.75, kf=1., mieszK=0., dalf=0.,
             Tspl=70., Pzal=2750., dom=None, dt=5., dz=25., stara=False, V0=None, tmax=20., profile=(), z12=1200.,
-            scianka=0., droga=150., stozki="R49", poczatek=1., pierscienie=None, z4=300.):
+            scianka=0., droga=150., stozki="R49", poczatek=1., pierscienie=None, z4=300., UA=0., gT=.5, eb=0.):
     """Zwraca slownik z przebiegiem i wynikami. P [W] z gniazdka, strata = mnoznik strat ciepla."""
     s, K, T, KU = TAB
     KT = K.T.copy()
@@ -311,7 +321,7 @@ def symuluj(P=2000., strata=1., HETP=55., phi=.15, zaw=1., bufor=2.58, nbuf=1, w
     prof = np.zeros((len(ip), N, 9))
     n0 = np.r_[M @ x, M @ (1 - x), M @ C]
     nh, kod, ser, prz = licz(TY, DZ, CAP, KT, T, x, M, C, par, prog, hist, prof, ip,
-                             np.array([scianka, droga, float(poczatek)]), ST)
+                             np.array([scianka, droga, float(poczatek), UA, gT, eb]), ST)
     k = np.r_[M @ x, M @ (1 - x), M @ C] + ser + prz
     a = hist[:nh]; lit = 46.07 / RHO_AA
     vol = lambda e, w: (e * 46.07 + w * 18.015) / 805.2          # l zimnego destylatu ok. 96,5%

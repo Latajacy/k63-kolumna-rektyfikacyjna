@@ -14,7 +14,8 @@ Grudzień 2026. **To obliczenia, a nie pomiary.** Wsad 55 l 16%, 2500 W.
 | 150 cm | 5% | 4,8 / 4,9 / 5,2 h |
 | 180 cm | 2% | 4,7 / 4,8 / 5,0 h |
 
-- **Ryzyko** liczone dla stożków w głowicy, pod OLM i jednego w połowie złoża pod OLM, koniec serca przy TB 84°C, po 300 wariantów. Uwzględnia spływ po ściance. Dla projektu R5.0, który ma na złączu sito stożkowe zamiast stożka z blachy, ryzyko wynosi [12%](WYNIKI.md).
+- **Ryzyko** liczone dla stożków w głowicy, pod OLM i jednego w połowie złoża pod OLM, koniec serca przy TB 84°C, po 300 wariantów. Uwzględnia spływ po ściance. Dla projektu R5.0, który ma na złączu sito stożkowe zamiast stożka z blachy, ryzyko bez ciepła palców wynosiło 12%, a z tym ciepłem wynosi [8%](WYNIKI.md).
+- **Bez ciepła palców.** Liczby na tej stronie powstały, zanim model zaczął liczyć ciepło, które palce parowe oddają cieczy w buforze. Nie liczyłem ich ponownie. Dla R5.0 i R4.9 to ciepło obniża ryzyko i ilość serca, więc tutaj jedno i drugie jest raczej zawyżone.
 - **Czas** to najszybszy odbiór ok. 6,8 l, który przy danych nominalnych jeszcze mieści się w limicie fuzli. Nie ma w nim zapasu, więc służy do porównania wysokości, a nie do ustawiania odbioru. Policzony ze zbieraniem cieczy ze ścianki pierścieniami, a nie samymi stożkami.
 - Ilość serca prawie nie zależy od wysokości: 6,9 l przy 90 cm i 6,6 l przy 180 cm.
 

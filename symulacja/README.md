@@ -27,8 +27,11 @@ python moc.py 300                # wyniki dla R4.9 na 2 i 2,5 kW, kilka minut
 python tabela_szczeliny.py 300   # skuteczność pierścieni, ok. 3 minuty
 
 cd ../4_kolumna_2800
-python r50.py 300                # wyniki dla R5.0, ok. 5 minut
+python r50.py 300                # wyniki dla R5.0, ok. 6 minut
+python dogrzewacze.py 300        # ciepło palców w buforze, zakresy, ok. 4 minuty
 ```
+
+Liczby w folderach 1, 2 i 3 powstały bez ciepła, które palce parowe oddają cieczy w buforze, więc ilość serca jest tam zawyżona o ok. 0,2 l. Dla R5.0 to ciepło jest wliczone.
 
 Zeszyt R5.0 wymienia plik `k63n.py`. Tutaj to wspólny model `2_gotowanie/k63_model.py`, który daje te same wyniki.
 
