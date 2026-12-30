@@ -1,6 +1,6 @@
 # K63: dokładniejsza symulacja gotowania
 
-Grudzień 2026. Dotyczy kolumny K63 R4.9. **To obliczenia, a nie pomiary, nikt jeszcze tej kolumny nie zbudował.**
+Grudzień 2026. Dotyczy niższej kolumny K63 R4.9, 2653 mm. Wyniki dla wersji R5.0 są w [osobnym pliku](../4_kolumna_2800/WYNIKI.md). **To obliczenia, a nie pomiary, nikt jeszcze tej kolumny nie zbudował.**
 
 Na 2,5 kW i 20 ml/min z 55 l nastawu 16% wychodzi ok. **6,8 l serca o mocy 96,6% w 7,7 h** od zagotowania.
 
@@ -12,7 +12,7 @@ Na 2,5 kW i 20 ml/min z 55 l nastawu 16% wychodzi ok. **6,8 l serca o mocy 96,6%
 
 Litry i czas są dość pewne, ilość fuzli nie.
 
-## Aktualny projekt: praca na 2,5 kW
+## R4.9: praca na 2,5 kW
 
 Grzałka 2,5 + 2 kW, trzy stożki, bez pierścieni, spływ po ściance włączony. 300 wariantów założeń, koniec serca przy 84°C w buforze.
 
@@ -45,7 +45,7 @@ Gdy na 2,5 kW kolumna pluje, można pracować na sekcji 2 kW. Serca jest wtedy t
 Serce, czas i ryzyko fuzli liczy `python moc.py` z folderu [3_pierscienie](../3_pierscienie), a szansę zalania `python licz.py` z tego samego folderu, dla 2000 i 2700 W.
 
 > [!NOTE]
-> **Dalsza część raportu powstała wcześniej, dla pracy na 2 kW** i grzałki 1,5 + 2 kW. Porównania między układami i wnioski nadal obowiązują, ale same liczby dotyczą 2 kW. Dla obecnego projektu bierz liczby z tabel powyżej.
+> **Dalsza część raportu powstała wcześniej, dla pracy na 2 kW** i grzałki 1,5 + 2 kW. Porównania między układami i wnioski nadal obowiązują, ale same liczby dotyczą 2 kW. Dla pracy na 2,5 kW bierz liczby z tabel powyżej.
 
 ## Przebieg gotowania na 2 kW
 
@@ -58,7 +58,9 @@ Do złoża dociera ok. 1700 W pary, reszta to straty i podgrzewanie wsadu. To wy
 
 ![Trzy wykresy w czasie: zebrane serce, temperatury T0, TB, T10 i TOLM oraz fuzle płynące z OLM z buforem i bez, HETP 55 mm](rys1_przebieg.png)
 
-Z przyjętego składu nastawu do serca trafia 0,2 mg aldehydu octowego, 3 mg octanu etylu i 22 mg metanolu na litr alkoholu. Normy to 5, 13 i 300 mg. Stabilizacja 90 minut zamiast 60 zmniejsza aldehyd ok. trzy razy, ale przy takim nastawie nie jest potrzebna.
+Z przyjętego składu nastawu do serca trafia 0,2 mg aldehydu octowego, 3 mg octanu etylu i 22 mg metanolu na litr alkoholu. Normy to 5, 13 i 300 mg. Stabilizacja 90 minut zamiast 60 zmniejsza aldehyd ok. trzy razy.
+
+**Uwaga:** te liczby nie uwzględniają spływu po ściance. Ze spływem i przedgonem 0,3 l wychodzi zwykle 8 mg aldehydu i 27 mg octanu, czyli ponad normy. Dlatego lepiej odebrać [0,5 l przedgonu](../4_kolumna_2800/WYSOKOSC.md).
 
 ## Ile daje bufor
 

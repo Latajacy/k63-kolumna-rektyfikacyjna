@@ -10,7 +10,7 @@ def pokaz(opis, r):
           f"fuzle {r['fuz'][-1]:.2g} mg/l a.a., obciazenie {100 * r['obc'].max():.0f}% granicy zalania")
 
 
-pokaz("2,5 kW, stozki, splyw 30% (obecny projekt)", m.symuluj(P=2500, scianka=.3, droga=100., stozki="R49"))
+pokaz("2,5 kW, stozki, splyw 30% (R4.9)", m.symuluj(P=2500, scianka=.3, droga=100., stozki="R49"))
 pokaz("2 kW, 20 ml/min, do 84 C w buforze", m.symuluj())
 pokaz("to samo, HETP 40 mm", m.symuluj(HETP=40))
 pokaz("25 ml/min", m.symuluj(D0=25))

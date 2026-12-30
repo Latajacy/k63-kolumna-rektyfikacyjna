@@ -1,12 +1,13 @@
 # Symulacje K63
 
-**To obliczenia, a nie pomiary.** Aktualny projekt pracuje na 2,5 kW, bez pierścieni na ściance.
+**To obliczenia, a nie pomiary.** Aktualna wersja kolumny to R5.0, a R4.9 jest niższym wariantem.
 
-| Folder | Co zawiera | Czy aktualne |
+| Folder | Co zawiera | Której wersji dotyczy |
 |---|---|---|
-| [1_pierwsza](1_pierwsza) | prosty model półkowy, strony 26–29 zeszytu | tak. Liczy 2200 W pary, czyli trochę ponad 2,5 kW z gniazdka |
-| [2_gotowanie](2_gotowanie/RAPORT.md) | dokładniejszy model całego gotowania i raport | tak. Tabele dla 2,5 kW są na początku raportu, dalsza część liczy 2 kW i jest tak oznaczona |
-| [3_pierscienie](3_pierscienie/WYNIKI.md) | pierścienie na ściance: pasek, drut i obręcz z ząbkami | tak, ale to tylko opcja do sprawdzenia |
+| [1_pierwsza](1_pierwsza) | prosty model półkowy, strony 26–29 zeszytu R4.9 | R4.9, 2200 W pary, czyli trochę ponad 2,5 kW z gniazdka |
+| [2_gotowanie](2_gotowanie/RAPORT.md) | dokładniejszy model całego gotowania i raport | R4.9. Tabele dla 2,5 kW są na początku raportu, dalsza część liczy 2 kW i jest tak oznaczona |
+| [3_pierscienie](3_pierscienie/WYNIKI.md) | pierścienie na ściance, opcja do sprawdzenia | R4.9 |
+| [4_kolumna_2800](4_kolumna_2800/WYNIKI.md) | wyniki dla nowej kolumny, [wysokość złoża](4_kolumna_2800/WYSOKOSC.md) i [sito stożkowe](4_kolumna_2800/SITO_STOZKOWE.md) | **R5.0**, z porównaniem do R4.9 |
 
 ## Uruchomienie
 
@@ -22,8 +23,11 @@ python uruchom.py                # pojedyncze gotowania, kilkanaście sekund
 python tabele.py 300             # spływ po ściance na 2 kW, ok. 10 minut
 
 cd ../3_pierscienie
-python moc.py 300                # wyniki dla 2 i 2,5 kW, kilka minut
+python moc.py 300                # wyniki dla R4.9 na 2 i 2,5 kW, kilka minut
 python tabela_szczeliny.py 300   # skuteczność pierścieni, ok. 3 minuty
+
+cd ../4_kolumna_2800
+python r50.py 300                # wyniki dla R5.0, ok. 5 minut
 ```
 
 Czasy podano dla 4 rdzeni. Sprawdzono z numpy 2.5, scipy 1.18.1, thermo 0.6.1 i numba 0.68.1.

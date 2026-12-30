@@ -1,6 +1,6 @@
 # Pierścienie na ściance: opcja do sprawdzenia
 
-Grudzień 2026. Dotyczy kolumny K63 R4.9. **To obliczenia, a nie pomiary.** Podstawowy projekt nie ma pierścieni.
+Grudzień 2026. Liczby dotyczą niższej kolumny K63 R4.9, ze 120 cm złoża pod OLM. Dla R5.0 pierścieni nie policzono. **To obliczenia, a nie pomiary.** Podstawowy projekt nie ma pierścieni.
 
 Część cieczy spływa w kolumnie po ściance zamiast po sprężynkach i psuje rozdział. Pięć niespawanych pierścieni w złożu ma ją zawracać do środka. Policzono trzy wersje: pasek, drut i obręcz z ząbkami.
 
@@ -21,7 +21,7 @@ Część cieczy spływa w kolumnie po ściance zamiast po sprężynkach i psuje 
 | Zwinięty na zewnątrz | Ø 61,5 mm | Ø 61–61,5 mm | Ø 61,5 mm |
 | Zostaje dla pary | 90% | 87% | 90% |
 
-Miejsca: Z1 i Z2 na 210 i 410 mm od dołu modułu, Z4 na 150 mm. Wszystkie trzy wersje, szablon obręczy 1:1 i sposób sprawdzenia są na stronie 33 [zeszytu](../../dokumentacja/K63_R49_zeszyt_warsztatowy.pdf). W modelu 3D wybiera je ustawienie `PIER_TYP`: `"ZABKI"`, `"PASEK"` albo `"DRUT"`.
+Miejsca: Z1 i Z2 na 210 i 410 mm od dołu modułu, Z4 na 150 mm. Wszystkie trzy wersje, szablon obręczy 1:1 i sposób sprawdzenia są na stronie 33 [zeszytu R4.9](../../R4.9_nizsza/dokumentacja/K63_R49_zeszyt_warsztatowy.pdf). W modelu 3D wybiera je ustawienie `PIER_TYP`: `"ZABKI"`, `"PASEK"` albo `"DRUT"`.
 
 **Jak zrobić obręcz z ząbkami:**
 
@@ -101,7 +101,7 @@ Różnice rzędu 2 punktów to szum losowania.
 
 ## Czego nie wiadomo
 
-- **Ile cieczy naprawdę płynie po ściance.** Przyjęto 10–45%. Pokaże to próba z wodą ze strony 12 zeszytu, z pierścieniami i bez.
+- **Ile cieczy naprawdę płynie po ściance.** Przyjęto 10–45%. Pokaże to próba z wodą ze strony 12 zeszytu R4.9, z pierścieniami i bez.
 - **Jak ciecz schodzi z pierścienia na sprężynki.** Przyjęto styki co 3,8–7,6 mm i zasięg każdego 0,8–2,3 mm, z napięcia powierzchniowego etanolu. Dla ząbków przyjęto do 8% ucieczki przez dna wcięć i do 10% zawijania na czubkach.
 - **Granica zalania.** Przyjęto 2750 W z rozrzutem 13%, przeliczone z danych producenta sprężynek.
 

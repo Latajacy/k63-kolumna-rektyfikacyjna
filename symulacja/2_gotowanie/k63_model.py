@@ -272,12 +272,12 @@ DOM = dict(metanol=50., aldehyd=300., octan=150., propanol=500., izobutanol=1000
 def symuluj(P=2000., strata=1., HETP=55., phi=.15, zaw=1., bufor=2.58, nbuf=1, wsad=55., abv=.16, D0=20., tryb=1, czujnik="TOLM",
             cel=.965, TBk=84., koniec=.95, cel_ml=1e9, t_stab=60., t_prz=60., V_prz=.300, dT=.12, co_ile=600., Dsz=.75, kf=1., mieszK=0., dalf=0.,
             Tspl=70., Pzal=2750., dom=None, dt=5., dz=25., stara=False, V0=None, tmax=20., profile=(), z12=1200.,
-            scianka=0., droga=150., stozki="R49", poczatek=1., pierscienie=None):
+            scianka=0., droga=150., stozki="R49", poczatek=1., pierscienie=None, z4=300.):
     """Zwraca slownik z przebiegiem i wynikami. P [W] z gniazdka, strata = mnoznik strat ciepla."""
     s, K, T, KU = TAB
     KT = K.T.copy()
     for j in (5, 6, 7): KT[j] = np.exp((1 - mieszK) * np.log(KT[j]) + mieszK * np.log(KU[:, j])) * kf
-    TY, DZ, CAP = uklad(dz, bufor, nbuf, z12=z12); N = len(TY)
+    TY, DZ, CAP = uklad(dz, bufor, nbuf, z4=z4, z12=z12); N = len(TY)
     c0 = np.array(list({**DOM, **(dom or {})}.values()))         # mg/l a.a.
     AA = wsad * abv; e0 = AA * RHO_AA / 46.07; x0 = abv_x(abv); M0 = e0 / x0
     x = np.full(N, x0); M = np.full(N, 1e-4); M[-1] = M0
@@ -285,7 +285,7 @@ def symuluj(P=2000., strata=1., HETP=55., phi=.15, zaw=1., bufor=2.58, nbuf=1, w
     par = np.array([dt, P, 0, 140. * strata, 30. * strata / 1000, 30. * strata, HETP, phi, Tspl, dalf, .133 * zaw, Pzal, 0.])
     if stara: par[12] = V0 / 39000.                              # tryb zgodnosci z R4.9: staly strumien pary
     iO = int(np.where(TY == 2)[0][0])
-    sond = {"TOLM": iO, "T10": iO + int(1200 / dz) - int(round(290 / dz))}[czujnik]     # T10: 290 mm nad dolem Z1
+    sond = {"TOLM": iO, "T10": iO + int(z12 / dz) - int(round(290 / dz))}[czujnik]     # T10: 290 mm nad dolem Z1
     prog = np.array([t_stab * 60, t_prz * 60, V_prz, D0, abv_x(cel), TBk if bufor > 0 else 999., tmax * 3600, koniec, float(tryb), dT,
                      cel_ml, co_ile, Dsz, .10 * zaw if stara else 0., 0., sond])
     # stozki: "brak"; "gora" = pod glowica i pod OLM; "R49" = jeszcze miedzy Z2 a Z1; liczba = co ile mm. Komin zasilaja wasy, wiec zaczyna bez cieczy na sciance.
