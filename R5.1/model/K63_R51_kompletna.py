@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # =====================================================================
-# K63 / R5.0 - kolumna rektyfikacyjna do samodzielnej budowy, model 3D (FreeCAD)
+# K63 / R5.1 - kolumna rektyfikacyjna do samodzielnej budowy, model 3D (FreeCAD)
 # Jednostki: mm. Os kolumny: Z. Podloga: Z=0. Limit wysokosci: 2800 (z pelnym OLM 2830).
 #
 # Uruchomienie: Makro -> Wykonaj.
@@ -26,6 +26,12 @@
 #       Pod kazdym modulem sito stozkowe 50 st. czubkiem w dol na pierscieniu rozpreznym; w Z1 u gory
 #       takie samo sito rownolegle pod nim. Stozek z blachy na zlaczu Z1/Z2 usuniety.
 #       Czubek sita wystaje ok. 24 mm pod czolo modulu: modulu z sitem nie stawiac na stole.
+#
+# R5.1: po uwagach z forum: OLM na rurze 63,5 (komin 40x1, daszek D46, jeziorko 12 mm), zaworek serca
+#       za chlodnica; w glowicy puszka D88,9 dnem do gory w srodku zwojow; krociec manometru
+#       w kotle; plynowskaz ma wlasny dolny krociec w plaszczu, niezalezny od spustu.
+#       Pelny OLM zostaje na rurze 104, tez z jeziorkiem 12 mm: +34,5 mm wysokosci.
+#       Szeroki prosty OLM na rurze 104 zostal w R5.0.
 #
 # Moduly od dolu: KOCIOL, BUFOR, Z1, Z2, OLM, Z4, GLOWICA.
 # Tylko dwa rozmiary clampow: 2,5 cala (rura 63,5) i 8 cali (rura 204).
@@ -75,6 +81,8 @@ K_WLEW_R, K_WLEW_AZ, K_WLEW_H = 195.0, 210.0, 12.7   # wlew: krotki krociec clam
 G14_R, G14_RI = 13.16 / 2, 4.0
 K_SPL_X = 185.0                               # os krocca
 K_POZ_X = 300.0                               # os rurki poziomu cieczy
+K_POZ_Z = 20.0                                # dolny krociec: os nad krawedzia dna
+K_MAN_R, K_MAN_AZ = 200.0, 150.0              # krociec manometru w stozku
 _h = (KR - RI2) * K_ST_TG
 _v_gora = math.pi * _h / 3 * (KR ** 2 + KR * RI2 + RI2 ** 2)
 _v_dol = math.pi * KR ** 2 * K_SPAD / 3
@@ -136,24 +144,31 @@ BELKA = 1.5                 # szerokosc belki podpierajacej siatke
 CENTR_R1, CENTR_R2, CENTR_N = 17.0, 25.0, 6   # stozek: czubki i wciecia zabkow, liczba
 CENTR_TG = 3.5 / 10.25      # spadek stozka do srodka
 # OLM
-O_H, O_RO, O_G = 108.0, 52.0, 2.0
-O_POLKA, O_KOM_Z, O_PRZELEW = 49.0, 61.0, 54.5
-O_DASZEK_Z, O_DASZEK_R, O_DASZEK_W = 73.5, 37.0, 3.0
+O_H, O_RO, O_G = 114.5, 52.0, 2.0
+O_POLKA, O_KOM_Z, O_PRZELEW = 49.0, 67.0, 61.0   # jeziorko 12 mm
+O_DASZEK_Z, O_DASZEK_R, O_DASZEK_W = 80.0, 37.0, 3.0
 O_SPLYW_R = 41.0
 # odbior: gwint zewnetrzny G 1/4 (D13,16), otwor D6 zaczyna sie 0,5 mm ponizej polki
 O_ODB_R, O_ODB_RI, O_ODB_Z = 13.16 / 2, 3.0, O_POLKA + 2.5
-O_T_Z = 67.0                # sonda miedzy kominem a daszkiem
+O_T_Z = 73.0                # sonda miedzy kominem a daszkiem
 O_MISA_R, O_MISA_Z, O_MISA_H = 23.0, 29.0, 7.0
 PKT3_R, DYSZA_D = 17.5, 2.8     # 3 punkty zraszania pod OLM (dysze na prace 2,5 kW)
-# OLM uproszczony: dno modulu jest polka, przelew przez otwory w kominie
-OP_H, OP_DNO, OP_KOM_Z, OP_DASZEK_Z = 80.0, SZYJKA + 2, 34.0, 46.5
-OP_PRZELEW, OP_OTW_R = OP_DNO + 5.5, 3.0     # dolna krawedz i promien otworow
-OP_ODB_Z, OP_T_Z = OP_DNO + 2.5, 40.25
+# OLM prosty na rurze 63,5: cala ciecz z Z4 splywa z daszka i po scianie do jeziorka,
+# nadmiar wraca 3 otworami do srodka komina; para idzie kominem w gore i obok daszka.
+# Najwezsze miejsca dla pary: komin 11,3 cm2, obok daszka 12,1 cm2.
+OP_H, OP_DNO, OP_KOM_R, OP_KOM_G = 80.0, 16.0, 20.0, 1.0   # wierzch dna, komin 40x1
+OP_JEZ, OP_OTW_R = 12.0, 3.0                  # glebokosc jeziorka, promien otworow przelewu
+OP_KOM_Z0, OP_KOM_Z, OP_ZEB = 4.0, 36.0, 4.0  # dol i gora komina, glebokosc zabkow u dolu
+OP_DASZEK_Z, OP_DASZEK_R, OP_DASZEK_W = 48.0, 23.0, 3.0
+OP_ODB_Z, OP_T_Z = OP_DNO + 2.5, 42.0
+ODB_SPAD = 120.0                              # pionowy odcinek rurki serca do zaworka
 # glowica i skraplacz
 G_R, G_POKR = RI2, 217.0         # promien wewnetrzny, spod pokrywy
 G_H = G_POKR + KR8_H
 G_DNO, G_KOM_Z, G_PRZELEW = SZYJKA + 2, 38.0, 25.0
 G_DASZEK_Z, G_DASZEK_R, G_DASZEK_W = 53.0, 42.0, 4.0
+# puszka dnem do gory w srodku zwojow: para musi isc miedzy zwojami, a nie srodkiem do odpowietrzenia
+PU_RO, PU_G, PU_Z1, PU_Z2 = 88.9 / 2, 2.0, 66.0, 160.0
 # skraplacz: rura karbowana DN12 (304/316L) z jednego kawalka, D16/12
 W_RO, W_RI, W_SKOK, W_N, W_Z0 = 8.0, 6.0, 18.0, 5.25, 70.0
 W_G, W_KARB = 0.15, 4.0      # scianka i skok karbu; karb umowny, zmierzyc kupiona rure
@@ -229,6 +244,10 @@ def rura(ro, ri, z1, z2, x=0.0, y=0.0):
 
 def walec_x(r, x1, x2, z):
     return Part.makeCylinder(r, x2 - x1, V(x1, 0, z), V(1, 0, 0))
+
+
+def rura_x(ro, ri, x1, x2, z):
+    return bryla(walec_x(ro, x1, x2, z).cut(walec_x(ri, x1 - 1, x2 + 1, z)))
 
 
 def pudlo(x1, x2, y1, y2, z1, z2):
@@ -539,7 +558,7 @@ def rura_karbowana(os_rury, z_gladka, ro=W_RO, dno=W_RI + W_G, g=W_G, karb=W_KAR
 # ---------------------------------------------------------------------
 # 3. DOKUMENT, GRUPY, REJESTRACJA CZESCI
 # ---------------------------------------------------------------------
-doc = App.newDocument("K63_R50_OLM_" + OLM_TYP)
+doc = App.newDocument("K63_R51_OLM_" + OLM_TYP)
 CZESCI, BLEDY, GRUPY = [], [], {}
 STAL, WODA = (0.74, 0.77, 0.80), (0.20, 0.50, 0.85)
 MIEDZ, ZIEL = (0.85, 0.55, 0.25), (0.25, 0.65, 0.40)
@@ -548,7 +567,7 @@ GUMA = (0.95, 0.95, 0.92)
 FIOLET, ZLOZE = (0.55, 0.40, 0.70), (0.80, 0.72, 0.55)
 
 OSIE_RUR = {}                # os rury i promien, do kontroli kolizji karbow
-KORZEN = doc.addObject("App::DocumentObjectGroup", "K63_R50_KOLUMNA")
+KORZEN = doc.addObject("App::DocumentObjectGroup", "K63_R51_KOLUMNA")
 for _i, _m in enumerate(["KOCIOL", "BUFOR"] + KOLEJ + ["GLOWICA", "MOCOWANIE"]):
     GRUPY[_m] = doc.addObject("App::DocumentObjectGroup",
                               "MOD_%02d_%s" % (_i + 1, _m))
@@ -616,10 +635,9 @@ def buduj_kociol():
     z0 = zs(0) - K_DNO - 1.0        # luk zaczyna sie pod dnem
     sp, ps, ds = rurka_gieta((0.0, 0.0, z0), [(0.0, 0.0, -1.0), kd], 30.0,
                              x_k / kd[0], "SPUST", K_SP_RO, K_SP_RI)
-    zs_poz = ps[2] + (K_POZ_X - ps[0]) * ds[2] / ds[0]   # os spustu pod rurka poziomu
     sp = bryla(sp.fuse(rura(K_SP_RO, K_SP_RI, z0, zs(0) + 2)))
     nad = obrot([(0, zs(0)), (40, zs(40)), (40, zd + 20), (0, zd + 20)])
-    sp = bryla(sp.cut([nad, walec(4, zs_poz, zs_poz + 20, K_POZ_X, 0)]))
+    sp = bryla(sp.cut(nad))
     dodaj(m, "SPUST_SRODKOWY", sp, MIEDZ,
           opis="Spust ID22 ze srodka dna, spadek 2 stopnie, bez progu w dnie")
 
@@ -638,24 +656,25 @@ def buduj_kociol():
     otw = [przebicie(19.5, KR, kr, z_g, 90)]
     z_max = zd - K_SPAD / 3 + K_NAPELN * 1e6 / (math.pi * KR ** 2)   # lustro MAX
     z_poz = z_max + 23.0
-    otw.append(przebicie(4, KR, kr, z_poz, 0))
+    z_dol = zd + K_POZ_Z
+    otw += [przebicie(4, KR, kr, z, 0) for z in (z_poz, z_dol)]
     dodaj(m, "PLASZCZ", plaszcz.cut(otw), przezr=60,
           opis="Plaszcz ID540x1,5, prosty walec")
     dodaj(m, "MUFA_GRZALKI_G5_4", krociec(kr, 25.0, 19.5, z_g, kr + 30.0, 90), MIEDZ,
           opis="Mufa z gwintem wewnetrznym G 5/4 cala na grzalke 2,5 + 2 kW")
 
-    # poziom cieczy: naczynie polaczone ze spustem u dolu i z para u gory
-    os_sp = Part.makeCylinder(K_SP_RO, 80, V(K_POZ_X - 40, 0, zs_poz - 40 * ds[2] / ds[0]),
-                              V(*ds))
-    dol = rura(5, 4, zs_poz, zs_poz + 40, K_POZ_X, 0).cut(os_sp)
-    dodaj(m, "POZIOM_KROCIEC_DOL", dol, opis="Krociec D10x1 na spuscie, przed zaworem")
+    # poziom cieczy: wlasny krociec w plaszczu u dolu, niezalezny od spustu, i drugi w parze u gory
+    dol = rurka_gieta((K_POZ_X - 13.0, 0.0, z_dol), [(1.0, 0.0, 0.0), (0.0, 0.0, 1.0)],
+                      13.0, 12.0, "POZIOM_DOL", 5.0, 4.0)[0]
+    dol = bryla(dol.fuse(krociec(kr, 5, 4, z_dol, K_POZ_X - 13.0, 0)))
+    dodaj(m, "POZIOM_KROCIEC_DOL", dol, opis="Krociec D10x1 w plaszczu, 20 mm nad krawedzia dna")
     gor = rurka_gieta((K_POZ_X - 13.0, 0.0, z_poz), [(1.0, 0.0, 0.0), (0.0, 0.0, -1.0)],
                       13.0, 10.0, "POZIOM_GORA", 5.0, 4.0)[0]
     gor = bryla(gor.fuse(krociec(kr, 5, 4, z_poz, K_POZ_X - 13.0, 0)))
     dodaj(m, "POZIOM_KROCIEC_GORA", gor,
           opis="Krociec D10x1; dolny koniec = MAX %.0f l" % K_NAPELN)
     dodaj(m, "POZIOM_RURKA_PRZEZROCZYSTA",
-          rura(7, 5, zs_poz + 20, z_max + 8.0, K_POZ_X, 0), WODA, 60,
+          rura(7, 5, z_dol + 14, z_max + 8.0, K_POZ_X, 0), WODA, 60,
           "Rurka D14x2 odporna na 100 st. C i alkohol (np. FEP lub PFA), z opaskami")
 
     # uchwyty na stozku, tuz przy plaszczu: obciazenie idzie prosto w scianke
@@ -675,6 +694,12 @@ def buduj_kociol():
         [walec(K_T0_RI, z1 + 1.5, z2 + 1, xt, yt)]), CZERW,
         opis="Kieszen D10x1, L270, na sonde D6; wystaje ok. 10 mm nad stozek")
 
+    # krociec manometru wodnego: w parze, waz ma isc najpierw w gore, zeby skropliny wracaly do kotla
+    xm, ym = (K_MAN_R * math.cos(math.radians(K_MAN_AZ)),
+              K_MAN_R * math.sin(math.radians(K_MAN_AZ)))
+    dodaj(m, "KROCIEC_MANOMETRU", rura(5, 4, zg(K_MAN_R) - 6, zg(K_MAN_R) + 34, xm, ym), CZERW,
+          opis="Krociec D10x1, L40, na waz do manometru wodnego (U-rurka). Bez zaworu")
+
     # stozek gorny: jeden arkusz 1,5 mm zwiniety w stozek 20 st
     otw_wl = walec(RI, -40, 40)                 # otwor wlewu prostopadle do blachy
     otw_wl.rotate(OS_O, V(0, 1, 0), 20.0)
@@ -684,6 +709,7 @@ def buduj_kociol():
                 (RO2, zg(RO2))])
     dodaj(m, "STOZEK_GORNY", st.cut([walec(K_T0_RO, zp - 5, zp + 90, xt, yt),
                                      walec(5, zp - 5, zp + 90, K_SPL_X, 0),
+                                     walec(5, zp - 5, zp + 90, xm, ym),
                                      otw_wl]), przezr=30,
           opis="Stozek 1,5 mm wspawany w plaszcz, bez zeber")
     dodaj(m, "SZYJKA_CLAMP_8",
@@ -1050,8 +1076,22 @@ def buduj_zloze(m):
               "Umowna objetosc czynna Henitom 3,8 mm, H=%g" % (L - 2 * STREFA))
 
 
+def odbior_serca(m, x, z):
+    """Zlaczka, rurka 8x1 stale w dol i zaworek na jej koncu, za chlodnica."""
+    dodaj(m, "ZLACZKA_ODBIORU", az(rura_x(9, 4, x, x + 12, z).fuse(
+        rura_x(9, O_ODB_R, x - 12, x, z)), 180), ZOLTY, opis="Zlaczka G 1/4 na rurke 8 mm")
+    rk = rurka_gieta((x + 12, 0.0, z), [(1.0, 0.0, 0.0), (0.0, 0.0, -1.0)], 20.0, ODB_SPAD,
+                     "ODBIOR_SERCA", 4.0, 3.0)[0]
+    dodaj(m, "RURKA_DO_CHLODNICY", az(rk, 180), ZIEL,
+          opis="Rurka 8x1, caly czas w dol; chlodnicy (1 m rurki w zimnej wodzie) nie narysowano")
+    zw = zawor_igl().copy()
+    zw.rotate(OS_O, V(0, 1, 0), 90.0)
+    dodaj(m, "ZAWOR_ODBIORU", az(przesun(zw, x + 32, 0, z - 20 - ODB_SPAD), 180), CZERW,
+          opis="Zaworek precyzyjny (iglowy) G 1/4 ZA chlodnica, na zimnej cieczy")
+
+
 # ---------------------------------------------------------------------
-# 7. OLM (H108, OD104): polka z kominem, odbior boczny tuz nad polka
+# 7. OLM PELNY (H114,5, OD104): polka z kominem, odbior boczny tuz nad polka
 # ---------------------------------------------------------------------
 def buduj_olm():
     m = "OLM"
@@ -1102,46 +1142,42 @@ def buduj_olm():
     port_termometru(m, "TOLM", O_RO, O_T_Z, 90, 50.0, "para na wysokosci OLM")
     dodaj(m, "ODBIOR_G1_4", krociec(O_RO, O_ODB_R, O_ODB_RI, O_ODB_Z, 85, 180), ZIEL,
           opis="Odbior serca, gwint zewnetrzny G 1/4; oproznia jeziorko do polki")
-    dodaj(m, "ZAWOR_ODBIORU", az(przesun(zawor_igl(), 73, 0, O_ODB_Z), 180), CZERW,
-          opis="Zaworek precyzyjny (iglowy) G 1/4 na odbiorze serca")
+    odbior_serca(m, 85.0, O_ODB_Z)
 
 
 # ---------------------------------------------------------------------
-# 7a. OLM UPROSZCZONY (H80): polka = dno, komin z otworami, daszek, stozek
+# 7a. OLM PROSTY (H80) na rurze 63,5: dno z kominem 40x1, 3 otwory przelewu, daszek
 # ---------------------------------------------------------------------
 def buduj_olm_prosty():
-    m = "OLM"
-    ri, h, sz = O_RO - O_G, OP_H, SZYJKA
+    m, h, ko, ki = "OLM", OP_H, OP_KOM_R, OP_KOM_R - OP_KOM_G
     zlacze(m, RO, RI, RF, "2,5 cala")
-    k = obrot([(RI, 0)] + kolnierz(RO, RF, 0, 1)
-              + [(RO, sz + 2 - BL), (O_RO, sz + 2 - BL), (O_RO, h - sz - 2), (ri, h - sz - 2),
-                 (ri, OP_DNO), (RI, OP_DNO)])
-    dodaj(m, "KORPUS", k.cut([przebicie(O_ODB_RI, ri, O_RO, OP_ODB_Z, 180),
-                              przebicie(T_RI, ri, O_RO, OP_T_Z, 90)]), przezr=60,
-          opis="Rura 104x2 z dnem; dno jest polka zbiorcza")
-    dodaj(m, "POKRYWA_Z_OKAPNIKIEM",
-          obrot([(RI, h - sz - 4), (RO, h - sz - 4), (RO, h - sz - 2),
-                 (O_RO, h - sz - 2), (O_RO, h - sz - 2 + BL), (RO, h - sz - 2 + BL)]
-                + kolnierz(RO, RF, h, -1)[::-1] + [(RI, h)]), przezr=30,
-          opis="Okapnik kieruje ciecz ze sciany na daszek")
-    dodaj(m, "KOMIN_PARY", rura(RO, RI, OP_DNO, OP_KOM_Z).cut(
-        [az(walec_x(OP_OTW_R, 20, 40, OP_PRZELEW + OP_OTW_R), a) for a in (30, 150, 270)]),
-        MIEDZ, opis="Komin pary; 3 otwory D6 sa przelewem na stozek")
-    dodaj(m, "STOZEK_FLEGMY", stozek_flegmy(), MIEDZ,
-          opis="Taki sam stozek z zabkami jak w glowicy i na zlaczu Z1/Z2")
-    a, b, r = OP_DASZEK_Z, OP_DASZEK_Z + O_DASZEK_W, O_DASZEK_R
+    k = obrot([(RI, 0)] + kolnierz(RO, RF, 0, 1) + kolnierz(RO, RF, h, -1)[::-1] + [(RI, h)])
+    dodaj(m, "RURA", k.cut([przebicie(O_ODB_RI, RI, RO, OP_ODB_Z, 180), przebicie(T_RI, RI, RO, OP_T_Z, 90)]),
+          przezr=60, opis="Rura 63,5x1,5 z krocami clamp 2,5 cala, L=%g" % h)
+    dodaj(m, "DNO", rura(RI, ko, OP_DNO - BL, OP_DNO), MIEDZ,
+          opis="Krazek D60,5/40 x 1,5; wierzch na Z=%g jest dnem jeziorka" % OP_DNO)
+    zp = OP_DNO + OP_JEZ                          # dolna krawedz otworow = poziom przelewu
+    zeby = []
+    for i in range(6):                          # zabki u dolu komina: ciecz kapie z 6 czubkow
+        w = Part.Face(Part.makePolygon([V(ko - 4, -9.8, OP_KOM_Z0 - 0.1), V(ko - 4, 9.8, OP_KOM_Z0 - 0.1),
+                                        V(ko - 4, 0, OP_KOM_Z0 + OP_ZEB), V(ko - 4, -9.8, OP_KOM_Z0 - 0.1)]))
+        zeby.append(az(w.extrude(V(6, 0, 0)), 60 * i))
+    kom = rura(ko, ki, OP_KOM_Z0, OP_KOM_Z).cut(
+        [az(walec_x(OP_OTW_R, ki - 6, ko + 6, zp + OP_OTW_R), a) for a in (30, 150, 270)] + zeby)
+    dodaj(m, "KOMIN_PARY", kom, MIEDZ,
+          opis="Rura 40x1, L=%g; 3 otwory D6 na przelew, dolna krawedz Z=%g; u dolu 6 zabkow"
+          % (OP_KOM_Z - OP_KOM_Z0, zp))
+    a, b, r = OP_DASZEK_Z, OP_DASZEK_Z + OP_DASZEK_W, OP_DASZEK_R
     dodaj(m, "DASZEK", obrot([(0, b), (r, a), (r, a + 1.5), (0, b + 1.5)]), MIEDZ,
-          opis="Daszek: ciecz trafia na polke, nie do komina")
+          opis="Daszek D46: ciecz trafia do jeziorka, nie do komina")
     nad = obrot([(0, b), (r, a), (r, a + 12), (0, a + 12)])
-    w = bryla(pudlo(30, 36, -1, 1, OP_DNO + 9, a + 6).cut([walec(RO, 10, a + 10), nad]))
+    w = bryla(pudlo(ko - 3, r - 0.5, -1, 1, OP_KOM_Z - 6, a + 6).cut([walec(ko, OP_DNO, a + 10), nad]))
     for i, kat in enumerate((0, 120, 240)):
-        dodaj(m, "WSPORNIK_DASZKA_%d" % (i + 1), az(w, kat), MIEDZ,
-              opis="Wspornik daszka")
-    port_termometru(m, "TOLM", O_RO, OP_T_Z, 90, 50.0, "para na wysokosci OLM")
-    dodaj(m, "ODBIOR_G1_4", krociec(O_RO, O_ODB_R, O_ODB_RI, OP_ODB_Z, 85, 180), ZIEL,
-          opis="Odbior serca, gwint zewnetrzny G 1/4; oproznia jeziorko do dna")
-    dodaj(m, "ZAWOR_ODBIORU", az(przesun(zawor_igl(), 73, 0, OP_ODB_Z), 180), CZERW,
-          opis="Zaworek precyzyjny (iglowy) G 1/4 na odbiorze serca")
+        dodaj(m, "WSPORNIK_DASZKA_%d" % (i + 1), az(w, kat), MIEDZ, opis="Wspornik daszka 3x2")
+    port_termometru(m, "TOLM", RO, OP_T_Z, 90, 50.0, "para na wysokosci OLM")
+    dodaj(m, "ODBIOR_G1_4", krociec(RO, O_ODB_R, O_ODB_RI, OP_ODB_Z, 60, 180), ZIEL,
+          opis="Odbior serca, gwint zewnetrzny G 1/4; otwor D6 jest caly pod lustrem")
+    odbior_serca(m, 60.0, OP_ODB_Z)
 
 
 # ---------------------------------------------------------------------
@@ -1198,7 +1234,7 @@ def buduj_glowice():
         [az(walec_x(4, 20, 40, G_PRZELEW + 4), a) for a in (30, 150, 270)]), MIEDZ,
         opis="Komin pary; 3 otwory D8, kazdy miedzy dwoma zabkami stozka")
     dodaj(m, "STOZEK_REFLUKSU", stozek_flegmy(), MIEDZ,
-          opis="Ten sam stozek z zabkami co pod prostym OLM: centruje flegme nad Z4")
+          opis="Stozek z zabkami: centruje flegme nad Z4")
     a, b, r = G_DASZEK_Z, G_DASZEK_Z + G_DASZEK_W, G_DASZEK_R
     dodaj(m, "DASZEK", obrot([(0, b), (r, a), (r, a + 1.5), (0, b + 1.5)]), MIEDZ,
           opis="Skropliny spadaja do jeziorka, nie do komina")
@@ -1207,6 +1243,19 @@ def buduj_glowice():
     for i, kat in enumerate((90, 210, 330)):
         dodaj(m, "WSPORNIK_DASZKA_%d" % (i + 1), az(w, kat), MIEDZ,
               opis="Wspornik daszka na kominie")
+
+    # puszka dnem do gory na 3 nozkach stojacych na daszku
+    pu = rura(PU_RO, PU_RO - PU_G, PU_Z1, PU_Z2 + BL).cut(walec(PU_RO - PU_G, PU_Z1 - 1, PU_Z2))
+    pu = bryla(pu.fuse(walec(PU_RO, PU_Z2, PU_Z2 + BL))).cut(walec(1.5, PU_Z2 - 1, PU_Z2 + BL + 1, 30, 0))
+    dodaj(m, "PUSZKA", pu, STAL, 50,
+          "Rura 88,9x2, L=%g, gora zamknieta krazkiem 1,5 z otworem D3; zamyka srodek zwojow" % (PU_Z2 - PU_Z1))
+    dach = obrot([(0, 0), (60, 0), (60, a - 18 * G_DASZEK_W / r + 1.5), (0, b + 1.5)])
+    nz = bryla(pudlo(36, PU_RO - PU_G + 0.6, -5, 5, a, PU_Z1 + 14).cut(
+        [dach, rura(PU_RO + 5, PU_RO - PU_G, PU_Z1 - 30, PU_Z2)]))
+    nz = bryla(nz.cut(pudlo(30, 40.4, -6, 6, PU_Z1 - 1, PU_Z1 + 20)))
+    for i, kat in enumerate((30, 150, 270)):
+        dodaj(m, "NOZKA_PUSZKI_%d" % (i + 1), az(nz, kat), MIEDZ,
+              opis="Nozka puszki z blachy 2 mm, przyspawana do daszka i puszki")
 
     dodaj(m, "ODBIOR_LM_G1_4", rura(G14_R, G14_RI, SZYJKA - 22, SZYJKA, 0, y_lm), ZIEL,
           opis="Odbior przedgonu z dna w dol, gwint zewnetrzny G 1/4 pod zawor")
@@ -1341,7 +1390,8 @@ _przes = 100.0 * SITO_A / (math.pi * RI ** 2)
 # rury korpusow miedzy dnem i pokrywa o srednicy zewnetrznej rury (spoina czolowa)
 _l_olm = WYS["OLM"] - 2 * (SZYJKA + O_G)
 for _n, _w in (("Modul_OLM", OLM_TYP),
-               ("Ciecie_rura_104x2", "%.0f mm miedzy dnem a pokrywa D104" % _l_olm),
+               ("Ciecie_rura_104x2", "nie ma" if OLM_PROSTY
+                else "%.1f mm miedzy dnem a pokrywa D104" % _l_olm),
                ("Ciecie_rura_204x2", "%.1f mm minus wysokosc krocca clamp 8 cali"
                 % (G_POKR - GU - G_DNO)),
                ("Wsad", "%.0f-%.0f l; w kotle zawsze min. %.0f l"

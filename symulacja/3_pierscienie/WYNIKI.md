@@ -1,6 +1,6 @@
 # Pierścienie na ściance: opcja do sprawdzenia
 
-Grudzień 2026. Liczby dotyczą niższej kolumny K63 R4.9, ze 120 cm złoża pod OLM. Dla R5.0 pierścieni nie policzono. **To obliczenia, a nie pomiary.** Podstawowy projekt nie ma pierścieni.
+Grudzień 2026. Liczby dotyczą niższej kolumny K63 R4.9, ze 120 cm złoża pod OLM. Dla R5.1 pierścieni nie policzono. **To obliczenia, a nie pomiary.** Podstawowy projekt nie ma pierścieni.
 
 Część cieczy spływa w kolumnie po ściance zamiast po sprężynkach i psuje rozdział. Pięć niespawanych pierścieni w złożu ma ją zawracać do środka. Policzono trzy wersje: pasek, drut i obręcz z ząbkami.
 

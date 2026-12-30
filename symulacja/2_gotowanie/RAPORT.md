@@ -1,6 +1,6 @@
 # K63: dokładniejsza symulacja gotowania
 
-Grudzień 2026. Dotyczy niższej kolumny K63 R4.9, 2653 mm. Wyniki dla wersji R5.0 są w [osobnym pliku](../4_kolumna_2800/WYNIKI.md). **To obliczenia, a nie pomiary, nikt jeszcze tej kolumny nie zbudował.**
+Grudzień 2026. Dotyczy niższej kolumny K63 R4.9, 2653 mm. Wyniki dla wersji R5.1 są w [osobnym pliku](../4_kolumna_2800/WYNIKI.md). **To obliczenia, a nie pomiary, nikt jeszcze tej kolumny nie zbudował.**
 
 Na 2,5 kW i 20 ml/min z 55 l nastawu 16% wychodzi ok. **6,8 l serca o mocy 96,6% w 7,7 h** od zagotowania.
 

@@ -1,4 +1,4 @@
-"""K63 R5.0: dwa moduly 690 mm pod OLM, sito stozkowe na zlaczu. python r50.py [liczba wariantow]"""
+"""K63 R5.0 i R5.1: dwa moduly 690 mm pod OLM, sito stozkowe na zlaczu. python r50.py [liczba wariantow]"""
 import os, sys
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')          # bez tego procesy przeszkadzaja sobie nawzajem
 _T = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_T] + [os.path.join(_T, '..', d) for d in ('2_gotowanie', '3_pierscienie')]

@@ -4,18 +4,18 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 
 **Są dwie wersje:**
 
-| | [R5.0](R5.0), aktualna | [R4.9](R4.9_nizsza), niższy wariant |
+| | [R5.1](R5.1), aktualna | [R4.9](R4.9_nizsza), niższy wariant |
 |---|---|---|
 | Wysokość z prostym OLM | **2793 mm** | 2653 mm |
-| Wysokość z pełnym OLM | 2821 mm | 2681 mm |
+| Wysokość z pełnym OLM | 2827 mm | 2681 mm |
 | Złoże pod OLM | 134 cm, dwa moduły po 690 mm | 120 cm, dwa moduły po 620 mm |
 | Sita między modułami | stożkowe 50°, kierują ciecz do środka | płaskie, a ciecz kierują trzy stożki z blachy |
 | Ryzyko za dużej ilości fuzli* | **7%** | 12% |
 | Serce* | 6,2 l | 6,4 l |
 
-*Z obliczeń dla 2,5 kW i 20 ml/min, gdy kończysz serce na pierwszym z dwóch sygnałów: T10 wyżej o 1°C albo 84°C w buforze. R5.0 odbiera 0,5 l przedgonu, a R4.9 0,3 l. Wcześniej było tu 6,4 i 6,7 l serca, ale model nie liczył ciepła, które palce parowe oddają cieczy w buforze.*
+*Z obliczeń dla 2,5 kW i 20 ml/min, gdy kończysz serce na pierwszym z dwóch sygnałów: T10 wyżej o 1°C albo 84°C w buforze. R5.1 odbiera 0,5 l przedgonu, a R4.9 0,3 l.*
 
-**Jeśli masz miejsce, wybierz R5.0.** R4.9 zostaje dla niższych pomieszczeń. Wymiary obu wersji są w osobnych zeszytach, więc ich nie mieszaj. Reszta tej strony opisuje R5.0.
+**Jeśli masz miejsce, wybierz R5.1.** R4.9 zostaje dla niższych pomieszczeń. Wymiary obu wersji są w osobnych zeszytach, więc ich nie mieszaj. Reszta tej strony opisuje R5.1.
 
 > [!WARNING]
 > **To są obliczenia, a nie pomiary.** Nikt jeszcze tej kolumny nie zbudował. Wydajność, czas i czystość podane niżej pochodzą z symulacji, a wymiary sprawdzono tylko w modelu 3D.
@@ -23,16 +23,16 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 > [!CAUTION]
 > **Nie uruchamiaj kolumny bez automatycznego odcięcia grzania przy braku wody.** Z obliczeń wynika, że po zaniku wody para zaczyna uciekać już po ok. 15 sekundach, a pary alkoholu są łatwopalne. Człowiek nie zdąży zareagować. Odcięcie trzeba dobrać, podłączyć i sprawdzić próbą na wodzie, zanim do kotła trafi alkohol.
 
-![Kolumna R5.0, widok z przodu](R5.0/dokumentacja/rzuty/K63-00_kolumna_widok_z_przodu.png)
+![Kolumna R5.1, widok z przodu](R5.1/dokumentacja/rzuty/K63-00_kolumna_widok_z_przodu.png)
 
-## Dane R5.0 w skrócie
+## Dane R5.1 w skrócie
 
 | | |
 |---|---|
 | Kocioł | 70 l, wsad 35–55 l, w kotle zawsze co najmniej 25 l |
 | Grzałka | dwie sekcje na osobnych obwodach, 2,5 + 2 kW: obie do rozgrzewania, praca tylko na 2,5 kW |
 | Rura kolumny | 63,5 × 1,5 mm, złącza clamp 2,5 cala |
-| Wysokość | 2793 mm z prostym OLM, 2821 mm z pełnym |
+| Wysokość | 2793 mm z prostym OLM, 2827 mm z pełnym |
 | Moduły | Z1 i Z2 po 690 mm, Z4 320 mm |
 | Bufor | ok. 2,6 l, na kotle, z wypełnieniem w kominie |
 | Wypełnienie | sprężynki pryzmatyczne, ok. 5,9 l |
@@ -40,27 +40,41 @@ Projekt kolumny do wykonania w warsztacie z TIG-iem: rysunki, model 3D do FreeCA
 | Skraplacz | rura karbowana DN12, jeden kawałek 6 m |
 | Materiał | stal nierdzewna 304 lub 316L |
 
-OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta (80 mm) i pełna (108 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
+OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wypełnienia. Są dwie wersje: prosta na rurze 63,5 (80 mm wysokości) i pełna na rurze 104 (114,5 mm). Do pierwszej kolumny polecana jest prosta, bo w symulacji pełna nie daje mierzalnego zysku.
 
 **Sita stożkowe** leżą na dole każdego modułu, czubkiem w dół. Ciecz, która spływa po ściance, schodzi po nich na środek. Mają więcej otworów niż płaskie, więc trudniej je zatkać. Pierścień sita musi dolegać do rury, szczelina do 0,10 mm.
 
 **Opcja do sprawdzenia: pierścienie na ściance.** Podstawowa kolumna ich nie ma i pierwszy przebieg zrób bez nich. Pięć niespawanych pierścieni w sprężynkach ma zawracać do środka ciecz, która spływa po ściance, ale z nimi łatwiej zalać kolumnę. Są trzy wersje: obręcz z ząbkami (zawraca najwięcej cieczy), pasek i drut. Wymiary, szablon obręczy i sposób sprawdzenia są na stronie 33 zeszytu, a obliczenia, zrobione dla R4.9, w [osobnym opisie](symulacja/3_pierscienie/WYNIKI.md).
 
+## Co się zmieniło w R5.1
+
+R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
+
+- **Prosty OLM na rurze 63,5** zamiast 104, z kominem 40 × 1. Z obliczeń [nie powinien się zalać](symulacja/4_kolumna_2800/OLM_63.md) przy pracy na 2,5 kW.
+- **Jeziorko w OLM głębokie na 12 mm** w obu wersjach. Wcześniej w prostym OLM nad otworem odbioru stało tylko ok. 2 mm cieczy.
+- **Zaworek serca za chłodnicą**, na zimnej cieczy.
+- **Puszka w środku zwojów skraplacza**, żeby para szła między zwojami, a nie prosto do odpowietrzenia.
+- **Króciec na manometr wodny w kotle.** Skok ciśnienia ostrzega, że kolumna się zalewa.
+- **Płynowskaz na własnym króćcu**, niezależny od spustu.
+- **Mniej serca w obliczeniach**, 6,2 l zamiast 6,4 l. Wcześniej model nie liczył ciepła, które palce parowe oddają cieczy w buforze.
+
+Części z R5.0 nie mieszaj z rysunkami R5.1. Poprzednia wersja jest w historii repozytorium.
+
 ## Co jest w repozytorium
 
-**Zacznij od [zeszytu warsztatowego R5.0](R5.0/dokumentacja/K63_R50_zeszyt_warsztatowy.pdf).** Ma wszystko, co potrzebne do budowy.
+**Zacznij od [zeszytu warsztatowego R5.1](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf).** Ma wszystko, co potrzebne do budowy.
 
 | Folder lub plik | Zawartość |
 |---|---|
-| **[R5.0](R5.0)** | **aktualna wersja** |
-| [Zeszyt warsztatowy](R5.0/dokumentacja/K63_R50_zeszyt_warsztatowy.pdf) | 34 strony A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami. Strona 34: szablon sita stożkowego |
-| [Rysunki techniczne](R5.0/dokumentacja/K63_R50_rysunki_techniczne.pdf) | 6 arkuszy A3 |
-| [Rzuty i przekroje](R5.0/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
-| [Model 3D](R5.0/model/K63_R50_kompletna.py) | makro FreeCAD, które buduje całą kolumnę |
+| **[R5.1](R5.1)** | **aktualna wersja** |
+| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 34 strony A4. Strony 2–25: wymiary, lista cięcia, zakupy, montaż i próby. Strony 26–32: założenia, wyniki obliczeń, źródła. Strona 33: opcja z pierścieniami. Strona 34: szablon sita stożkowego |
+| [Rysunki techniczne](R5.1/dokumentacja/K63_R51_rysunki_techniczne.pdf) | 6 arkuszy A3 |
+| [Rzuty i przekroje](R5.1/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
+| [Model 3D](R5.1/model/K63_R51_kompletna.py) | makro FreeCAD, które buduje całą kolumnę |
 | **[R4.9_nizsza](R4.9_nizsza)** | **niższy wariant** |
 | [Zeszyt warsztatowy R4.9](R4.9_nizsza/dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. Obok są [rysunki techniczne](R4.9_nizsza/dokumentacja/K63_R49_rysunki_techniczne.pdf), [rzuty](R4.9_nizsza/dokumentacja/rzuty) i [model 3D](R4.9_nizsza/model/K63_R49_kompletna.py) |
 | **[symulacja](symulacja/README.md)** | **obliczenia dla obu wersji, spis i uruchomienie** |
-| [4_kolumna_2800](symulacja/4_kolumna_2800/WYNIKI.md) | wyniki dla R5.0, wysokość złoża i sito stożkowe |
+| [4_kolumna_2800](symulacja/4_kolumna_2800/WYNIKI.md) | wyniki dla R5.1, wysokość złoża, sito stożkowe i OLM |
 | [2_gotowanie](symulacja/2_gotowanie/RAPORT.md) | raport i kod modelu gotowania, liczby dla R4.9 |
 | [3_pierscienie](symulacja/3_pierscienie/WYNIKI.md) | pierścienie na ściance, liczby dla R4.9 |
 | [1_pierwsza](symulacja/1_pierwsza) | prosty model, liczby dla R4.9 |
@@ -69,7 +83,7 @@ Szablony z zeszytu drukuj w skali 100% i sprawdź linijkę kontrolną.
 
 ## Bezpieczeństwo
 
-Zasady dotyczą obu wersji, a numery stron zeszytu R5.0.
+Zasady dotyczą obu wersji, a numery stron zeszytu R5.1.
 
 1. **Brak wody oznacza brak grzania.** Czujnik przepływu (próg ok. 0,7 l/min) i termostat w pokrywie głowicy (60°C) mają rozłączać styczniki obu sekcji grzałki. Po powrocie wody grzanie nie może włączyć się samo. Schemat jest na stronie 23 zeszytu, próby odcięcia na stronie 24. Progi pochodzą z obliczeń, więc potwierdź je próbą.
 2. **Odpowietrzenie głowicy jest zawsze otwarte.** Bez zaworu, korka i zagięć, z wężem wyprowadzonym na zewnątrz budynku.
@@ -86,7 +100,7 @@ Pełna lista zasad jest na stronie 2 zeszytu. Części do odcięcia grzania są 
 
 W Polsce wyrób alkoholu etylowego wymaga wpisu do rejestru prowadzonego przez KOWR. Destylacja na własny użytek też nie jest z tego zwolniona ([informacja ministerstwa](https://www.gov.pl/web/rolnictwo/rejestr-przedsiebiorcow2)). Przed użyciem sprawdź aktualne przepisy, a poza Polską prawo swojego kraju.
 
-## Wyniki z symulacji dla R5.0
+## Wyniki z symulacji dla R5.1
 
 Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW, przedgon 0,5 l przez 100 minut, odbiór serca 20 ml/min, bez pierścieni. Policzono 300 wariantów założeń, ze spływem po ściance. **To obliczenia, a nie pomiary.**
 
@@ -99,11 +113,11 @@ Wsad 55 l o mocy 16%, praca na sekcji 2,5 kW, przedgon 0,5 l przez 100 minut, od
 
 W nawiasach jest zakres dla 9 na 10 wariantów. Średnia moc serca to 96,7% (96,3–97,0%).
 
-**Zalewanie:** na 2,5 kW kolumna zalewa się w 6–8% wariantów, już z sitami stożkowymi. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 86%. Gdy kolumna zacznie pluć, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Ryzyko fuzli rośnie wtedy z 7% do 16%.
+**Zalewanie:** na 2,5 kW kolumna zalewa się w 6–8% wariantów, już z sitami stożkowymi. Płaskie sita u góry Z2 i Z4 muszą mieć pod sobą 4 mm wolnego. Gdyby sprężynki je zatkały, zalanie mogłoby w najgorszym razie dojść do 86%. Gdy kolumna zacznie pluć albo ciśnienie na manometrze szybko rośnie, wyłącz grzanie, zamień przewody sekcji i pracuj na 2 kW. Ryzyko fuzli rośnie wtedy z 7% do 16%.
 
 **Przedgony:** aldehyd octowy wychodzi zwykle 3,9 mg/l przy granicy 5 mg/l, a octan etylu 12,6 mg/l przy granicy 13 mg/l. Granice są przekroczone w 36% i 47% wariantów. Skład nastawu jest założony, więc to niepewne liczby.
 
-Szczegóły i porównanie z R4.9 są w [wynikach dla R5.0](symulacja/4_kolumna_2800/WYNIKI.md).
+Szczegóły i porównanie z R4.9 są w [wynikach dla R5.1](symulacja/4_kolumna_2800/WYNIKI.md).
 
 Czego nie wiadomo:
 
@@ -118,7 +132,7 @@ Pełna lista jest na stronie 31 zeszytu.
 
 ## Jak uruchomić
 
-**Model 3D.** Otwórz `R5.0/model/K63_R50_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Model nie ma pierścieni. Żeby je dodać, zmień w pliku `PIER_TYP = "BRAK"` na `"ZABKI"` (obręcz z ząbkami), `"PASEK"` albo `"DRUT"`.
+**Model 3D.** Otwórz `R5.1/model/K63_R51_kompletna.py` w FreeCAD i wybierz Makro → Wykonaj. Domyślnie powstaje wersja z prostym OLM. Żeby zbudować pełny, wpisz wcześniej w konsoli Pythona w FreeCAD `OLM = "PELNY"`. Model nie ma pierścieni. Żeby je dodać, zmień w pliku `PIER_TYP = "BRAK"` na `"ZABKI"` (obręcz z ząbkami), `"PASEK"` albo `"DRUT"`.
 
 **Symulacje.** Są w Pythonie. Pakiety instaluje się raz, z folderu `symulacja`, a polecenia do każdego programu są w [spisie symulacji](symulacja/README.md).
 
@@ -131,6 +145,6 @@ python uruchom.py
 
 ## Uwagi i wyniki
 
-Uwagi do projektu zgłaszaj w zakładce Issues, najlepiej zanim ktoś zacznie ciąć blachę. Jeśli zbudujesz kolumnę, przydadzą się: moc z licznika, przepływ i temperatury wody, temperatury T10, OLM i bufora co 15 minut, tempo odbioru, ilość serca przy 83 i 84°C oraz wynik z chromatografu.
+Uwagi do projektu zgłaszaj w zakładce Issues, najlepiej zanim ktoś zacznie ciąć blachę. Jeśli zbudujesz kolumnę, przydadzą się: moc z licznika, przepływ i temperatury wody, temperatury T10, OLM i bufora co 15 minut, ciśnienie z manometru, tempo odbioru, ilość serca przy 83 i 84°C oraz wynik z chromatografu.
 
 Bufor nad kotłem nie jest nowym pomysłem, na forach opisywano go co najmniej od 2014 r. Podziękowania dla osób, które podzieliły się tam pomiarami.

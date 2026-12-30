@@ -1,8 +1,10 @@
-# K63 R5.0: cały układ przy 2500 W
+# K63 R5.1: cały układ przy 2500 W
 
 Grudzień 2026. **To obliczenia, a nie pomiary, nikt jeszcze tej kolumny nie zbudował.** Wsad 55 l 16%, odbiór 20 ml/min, przedgon 0,5 l przez 100 min, 300 wariantów z losowanymi założeniami. Spływ po ściance włączony.
 
-**Układ.** Dwa moduły po 690 mm pod OLM (złoże 670 mm w każdym, razem 1340 mm), Z4 ze złożem 300 mm, wysokość 2793 mm. Na złączu Z1/Z2 samo sito stożkowe 50° ze szczeliną przy rurze do 0,10 mm. Stożki z blachy zostają pod głowicą i pod OLM.
+**Układ.** Dwa moduły po 690 mm pod OLM (złoże 670 mm w każdym, razem 1340 mm), Z4 ze złożem 300 mm, wysokość 2793 mm. Na złączu Z1/Z2 samo sito stożkowe 50° ze szczeliną przy rurze do 0,10 mm. Stożek z blachy zostaje pod głowicą, a pod OLM ciecz kieruje na sprężynki dół komina z sześcioma ząbkami.
+
+**Dotyczy też R5.0.** Złoże, bufor i moc są takie same. Większe jeziorko w OLM zmienia ilość serca o ok. 0,02 l. Czy nowy, węższy OLM się nie zaleje, jest w [osobnym opisie](OLM_63.md).
 
 **Wniosek.** Serca jest ok. 6,2 l w 7,8 h, jeśli kończysz na pierwszym z dwóch sygnałów. Ryzyko fuzli wynosi 7%, a w R4.9 12%. Szansa zalania wynosi 6% przy 2500 W i 16% przy 2700 W, a sita stożkowe jej nie podnoszą.
 
@@ -33,14 +35,14 @@ Palce parowe grzeją ciecz w buforze, więc bufor szybciej dochodzi do 84°C i s
 
 | Ciepło z palców | Serce, pierwszy sygnał | Czas | Ryzyko |
 | --- | --- | --- | --- |
-| R5.0, 0 W/K, jak wcześniej | 6,4 l (5,6–7,2) | 7,9 h | 8% |
-| R5.0, 15 W/K | 6,3 l (5,6–7,1) | 7,9 h | 8% |
-| **R5.0, 50 W/K** | **6,2 l (5,4–6,9)** | **7,8 h** | **7%** |
-| R5.0, 80 W/K | 5,8 l (5,0–6,6) | 7,5 h | 7% |
+| R5.1, 0 W/K, jak wcześniej | 6,4 l (5,6–7,2) | 7,9 h | 8% |
+| R5.1, 15 W/K | 6,3 l (5,6–7,1) | 7,9 h | 8% |
+| **R5.1, 50 W/K** | **6,2 l (5,4–6,9)** | **7,8 h** | **7%** |
+| R5.1, 80 W/K | 5,8 l (5,0–6,6) | 7,5 h | 7% |
 | R4.9, 0 W/K, jak wcześniej | 6,7 l (5,9–7,5) | 7,5 h | 13% |
 | R4.9, 50 W/K | 6,4 l (5,7–7,2) | 7,3 h | 12% |
 
-Na 200 wariantach R5.0 daje 6,1 l przy 50 W/K. Różnica to szum losowania.
+Na 200 wariantach R5.1 daje 6,1 l przy 50 W/K. Różnica to szum losowania.
 
 ## Moc
 
@@ -60,7 +62,7 @@ Na 200 wariantach R5.0 daje 6,1 l przy 50 W/K. Różnica to szum losowania.
 | --- | --- | --- | --- | --- |
 | R4.9, 120 cm złoża, trzy stożki, przedgon 0,3 l | 13% | 12% | 6,4 l | 7,4 h |
 | 2 × 690, przedgon 0,3 l | 8% | 7% | 6,4 l | 7,3 h |
-| **R5.0: 2 × 690, przedgon 0,5 l** | **8%** | **7%** | **6,2 l** | **7,8 h** |
+| **R5.1: 2 × 690, przedgon 0,5 l** | **8%** | **7%** | **6,2 l** | **7,8 h** |
 | 3 × 460, przedgon 0,5 l | 6% | 6% | 6,2 l | 7,8 h |
 | 2 × 690, szczelina sita 0,30 mm | 10% | 10% | 6,2 l | 7,8 h |
 | 2 × 690, sito i stożek z blachy na złączu | 7% | 7% | 6,2 l | 7,8 h |
@@ -81,10 +83,10 @@ Z czubka sita ciecz spada w jedno miejsce, a nie na sześć punktów. Złoże tr
 - Prawdziwe przenikanie ciepła przez palce i komin bufora. Jest założone.
 - Zmiany mocy grzałki w czasie, np. od wahań napięcia. Moc jest stała w każdym wariancie.
 - Fermentacja: skład przedgonów i fuzli w nastawie jest założony.
-- Pierścienie w złożu nie były liczone dla R5.0. Wcześniejsze liczby dotyczą 120 cm złoża.
+- Pierścienie w złożu nie były liczone dla R5.1. Wcześniejsze liczby dotyczą 120 cm złoża.
 
 ## Jak powtórzyć
 
-`python r50.py` liczy tabele mocy i porównanie, `python dogrzewacze.py` zakresy i wpływ ciepła palców, `python r50.py 300 wysokosc` wpływ wysokości złoża, `python sito.py` otwory i spadek drutów sita. Programy korzystają z modelu gotowania z folderów [2_gotowanie](../2_gotowanie) i [3_pierscienie](../3_pierscienie), więc pobierz cały folder `symulacja`.
+`python r50.py` liczy tabele mocy i porównanie, `python dogrzewacze.py` zakresy i wpływ ciepła palców, `python r50.py 300 wysokosc` wpływ wysokości złoża, `python sito.py` otwory i spadek drutów sita, `python olm63.py` przepływ pary w OLM. Programy korzystają z modelu gotowania z folderów [2_gotowanie](../2_gotowanie) i [3_pierscienie](../3_pierscienie), więc pobierz cały folder `symulacja`.
 
-Skąd wzięły się wymiary: [wysokość złoża](WYSOKOSC.md) i [sito stożkowe](SITO_STOZKOWE.md).
+Skąd wzięły się wymiary: [wysokość złoża](WYSOKOSC.md), [sito stożkowe](SITO_STOZKOWE.md) i [OLM](OLM_63.md).

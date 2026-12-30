@@ -1,6 +1,6 @@
 # K63: sito podpierające, które kieruje ciecz do środka
 
-Grudzień 2026. **To obliczenia, a nie pomiary.** Liczby dotyczą 120 cm złoża pod OLM, czyli R4.9. Wyniki dla R5.0 są w [osobnym pliku](WYNIKI.md). Wsad 55 l 16%, 2500 W, odbiór 20 ml/min. Ciepło, które palce parowe oddają cieczy w buforze, nie jest tu wliczone.
+Grudzień 2026. **To obliczenia, a nie pomiary.** Liczby dotyczą 120 cm złoża pod OLM, czyli R4.9. Wyniki dla R5.1 są w [osobnym pliku](WYNIKI.md). Wsad 55 l 16%, 2500 W, odbiór 20 ml/min. Ciepło, które palce parowe oddają cieczy w buforze, nie jest tu wliczone.
 
 **Wniosek.** Sito wygięte w stożek czubkiem w dół może zastąpić środkowy stożek. Ryzyko fuzli wychodzi 18% zamiast 16%. Większy zysk jest gdzie indziej: stożek z siatki ma więcej otworów niż płaskie sito, a płaskie sito może być najciaśniejszym miejscem kolumny R4.9. Potrzebny kąt to 45–50°, płytkie wygięcie nie wystarczy.
 
