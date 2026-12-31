@@ -52,6 +52,8 @@ OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wyp
 
 **Opcja do rozważenia: [bufor z pompą gazową](opcje/bufor_z_pompa).** Para sama podnosi ciecz z dna bufora na środek sprężynek, więc w buforze zostaje mniej alkoholu. W obliczeniach daje 6,7 l serca zamiast 6,3 l, przy tej samej czystości. Jest policzona i narysowana, ale niezbudowana. Prawie tyle samo, 6,6 l, daje zwykły bufor 1,5 l z osłoną dna. Pierwszą kolumnę zrób ze zwykłym buforem.
 
+**Pomysł do sprawdzenia: [wkład z knotem zamiast sprężynek](opcje/wklad_z_knotem).** To krążki zwijane z gładkiego i karbowanego paska drobnej siatki. Ciecz spływa wewnątrz siatki, a para idzie prostymi kanałami. W obliczeniach półka ma 19–28 mm, a dla sprężynek ok. 4 mm 34–41 mm. Nikt go jeszcze nie zbudował, a wszystko zależy od tego, czy krążki dobrze przylegają do rury i do siebie. Pierwszą kolumnę zrób na sprężynkach.
+
 ## Co się zmieniło w R5.1
 
 R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
@@ -78,6 +80,7 @@ R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
 | [Rzuty i przekroje](R5.1/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | [Model 3D](R5.1/model/K63_R51.FCStd) | gotowy plik FreeCAD z kolorami i przekrojem. Obok jest [makro](R5.1/model/K63_R51_kompletna.py), które buduje całą kolumnę |
 | **[opcje/bufor_z_pompa](opcje/bufor_z_pompa)** | **opcja do rozważenia:** opis, rysunek i model 3D bufora z pompą gazową |
+| **[opcje/wklad_z_knotem](opcje/wklad_z_knotem)** | **pomysł do sprawdzenia:** opis, rysunki, model 3D i obliczenia wkładu zwijanego z siatki |
 | **[R4.9_nizsza](R4.9_nizsza)** | **niższy wariant** |
 | [Zeszyt warsztatowy R4.9](R4.9_nizsza/dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. Obok są [rysunki techniczne](R4.9_nizsza/dokumentacja/K63_R49_rysunki_techniczne.pdf), [rzuty](R4.9_nizsza/dokumentacja/rzuty) i [model 3D](R4.9_nizsza/model/K63_R49_kompletna.py) |
 | **[symulacja](symulacja/README.md)** | **obliczenia dla obu wersji, spis i uruchomienie** |
@@ -154,6 +157,12 @@ pip install -r requirements.txt
 cd 5_bufor
 python bufor.py 300 0
 ```
+
+## Licencja
+
+Całe repozytorium, czyli opisy, zeszyty, rysunki, modele i programy, jest na licencji [Creative Commons Uznanie autorstwa 4.0 (CC BY 4.0)](LICENSE). Możesz je kopiować, zmieniać i wykorzystywać, także zarobkowo. Podaj autora (Latajacy), link do tego repozytorium i licencji oraz zaznacz, co zmieniono.
+
+Licencja nie obejmuje cudzych prac, patentów, kart producentów i pakietów, do których są tu tylko odnośniki. Zasada bufora z pompą pochodzi z [cudzego patentu](opcje/bufor_z_pompa/README.md#patent).
 
 ## Uwagi i wyniki
 
