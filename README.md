@@ -52,7 +52,7 @@ OLM to moduł, z którego odbiera się ciecz z półki pod górnym odcinkiem wyp
 
 **Opcja do rozważenia: [bufor z pompą gazową](opcje/bufor_z_pompa).** Para sama podnosi ciecz z dna bufora na środek sprężynek, więc w buforze zostaje mniej alkoholu. W obliczeniach daje 6,7 l serca zamiast 6,3 l, przy tej samej czystości. Jest policzona i narysowana, ale niezbudowana. Prawie tyle samo, 6,6 l, daje zwykły bufor 1,5 l z osłoną dna. Pierwszą kolumnę zrób ze zwykłym buforem.
 
-**Pomysł do sprawdzenia: [wkład z knotem zamiast sprężynek](opcje/wklad_z_knotem).** To krążki zwijane z gładkiego i karbowanego paska drobnej siatki. Ciecz spływa wewnątrz siatki, a para idzie prostymi kanałami. W obliczeniach półka ma 19–28 mm, a dla sprężynek ok. 4 mm 34–41 mm. Nikt go jeszcze nie zbudował, a wszystko zależy od tego, czy krążki dobrze przylegają do rury i do siebie. Pierwszą kolumnę zrób na sprężynkach.
+**Pomysł do sprawdzenia: [wkład z knotem zamiast sprężynek](opcje/wklad_z_knotem).** To krążki zwijane z gładkiego i karbowanego paska drobnej siatki. Ciecz spływa w siatce i w narożnikach kanałów, a para idzie ich środkiem. W obliczeniach półka ma 20–24 mm, przy słabym mieszaniu cieczy ok. 33 mm, a dla sprężynek ok. 4 mm 34–41 mm. Próg zalania wychodzi 2,5–3,6 kW, więc pewnego zapasu przy 2,5 kW nie ma. Nikt go jeszcze nie zbudował, a wszystko zależy od tego, czy krążki dobrze przylegają do rury i do siebie. Pierwszą kolumnę zrób na sprężynkach.
 
 ## Co się zmieniło w R5.1
 
@@ -75,7 +75,7 @@ R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
 | Folder lub plik | Zawartość |
 |---|---|
 | **[R5.1](R5.1)** | **aktualna wersja** |
-| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 37 stron A4. Strony 2–27: wymiary, lista cięcia, zakupy, montaż, próby, szablon sita i ocieplenie. Strony 28–34: założenia i wyniki obliczeń. Strona 35: opcja z pierścieniami. Strona 36: opcja z pompą gazową. Strona 37: źródła |
+| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 38 stron A4. Strony 2–27: wymiary, lista cięcia, zakupy, montaż, próby, szablon sita i ocieplenie. Strony 28–34: założenia i wyniki obliczeń. Strona 35: opcja z pierścieniami. Strona 36: opcja z pompą gazową. Strona 37: opcja z wkładem z siatki. Strona 38: źródła |
 | [Rysunki techniczne](R5.1/dokumentacja/K63_R51_rysunki_techniczne.pdf) | 6 arkuszy A3 |
 | [Rzuty i przekroje](R5.1/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | [Model 3D](R5.1/model/K63_R51.FCStd) | gotowy plik FreeCAD z kolorami i przekrojem. Obok jest [makro](R5.1/model/K63_R51_kompletna.py), które buduje całą kolumnę |

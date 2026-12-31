@@ -30,14 +30,15 @@ def pakiet(t,HF,LAM,kat=70):      # proste paski na przemian: gładki, z falą, 
         y0=(i+.5)*(HF+t); q=LineString([(-R,y0),(R,y0)]); w=LineString(np.c_[X,y0+(HF+t)/2+(HF-t)/2*np.clip(a*2/np.pi*np.arcsin(np.sin(2*np.pi*(X/LAM+r.random()))),-1,1)])
         P+=[q,w]; g+=q.intersection(kolo).length; f+=w.intersection(kolo).length
     return P,dict(gladki=g/1e3,fala=f/1e3,paski=sum(p.intersection(kolo).length>4 for p in P))
-def ksztalt(rodzaj,t,**k):
-    """wielokąty wolnych kanałów (mm) i opis"""
+def ksztalt(rodzaj,t,r_nar=0.,**k):
+    """wielokąty wolnych kanałów (mm) i opis; r_nar: promień łuku cieczy w narożnikach kanałów"""
     kr=Point(0,0).buffer(RZ,128)
     if rodzaj in('plaster','pakiet'):
         P,o=plaster(t,k['d']) if rodzaj=='plaster' else pakiet(t,k['HF'],k['LAM']); s=unary_union([p.buffer(t/2+.004,join_style=1,cap_style=2) for p in P]).union(kr.difference(Point(0,0).buffer(RZ-t,128)))
     else:
         P,o=rulon(t,k['HF'],k['LAM'],rodzaj=='rulon_trapez'); s=unary_union([LineString(p).buffer(t/2+.012,cap_style=2) for p in P])
     w=kr.difference(s); w=[g for g in getattr(w,'geoms',[w]) if g.area>.15 and 4*g.area/g.length>.6]      # węższe szpary wypełnia ciecz, para tamtędy nie idzie
+    if r_nar>0: w=[g.buffer(-r_nar).buffer(r_nar) for g in w]; w=[max(getattr(g,'geoms',[g]),key=lambda q:q.area) for g in w if g.area>.1]
     return w,o
 def kanal(g,N=44):
     """laminarna para w kanale o dowolnym kształcie: fRe (jak 16 dla koła) i Sh; siatka kwadratowa z poprawką odległości do ścianki"""
@@ -58,7 +59,7 @@ def przygotuj(rodzaj,t,px=.1,**k):
     lab=np.array(im); ij=distance_transform_edt(lab==0,return_distances=False,return_indices=True); nb=lab[ij[0],ij[1]]
     kr=np.pi*30**2; wm=1-A.sum()/(np.pi*RZ**2)
     return dict(A=A,P=P,fRe=fs[:,0],Sh=fs[:,1],lab=nb-1,siatka=lab==0,px=px,opis=o,udz=wm,l=(np.pi*RZ**2-A.sum())/P.sum(),dh=4*A/P,a=P.sum()/kr*1e3)
-def knot(D,dw=.15,eps=.65,mn=1.,s=S0):
+def knot(D,dw=.15,eps=.634,mn=1.,s=S0):
     q=s['us']*s['rv']/s['rL']; w=D['udz']; ul=q/w/eps; Pe=ul*dw*1e-3/s['Dl']; DT=s['Dl']*(.5+.025*Pe**1.1*mn); K=eps**3*(dw*1e-3)**2/(122*(1-eps)**2)
     z=K*w*s['rL']*G9/s['muL']/q; return dict(kL=3*DT/(D['l']*1e-3),zapas=z,Pmax=140+2360*z)
 def stos(D,kLs,H=1.34,l=.05,s=S0,sig=.03,sig_c=.02,sig_L=.1,szcz=0.,rura='brak',dziury=0.,pts=30000,seed=0,slepe_obw=False):

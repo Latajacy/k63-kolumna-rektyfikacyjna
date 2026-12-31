@@ -1,0 +1,191 @@
+{
+ "rulon 2 x 4, siatka 0,20/0,15": {
+  "prog_ostrozny_W": 2485,
+  "prog_ciecz_w_siatce_i_naroznikach_W": 3575,
+  "sama_pelna_siatka_W": 4678,
+  "podcisnienie_2500W_Pa": 95,
+  "luk_w_naroznikach_mm": 0.184,
+  "udzial_cieczy_w_siatce": 0.34,
+  "srednica_hydrauliczna_mm": 1.42,
+  "wolny_przekroj": 0.63,
+  "najmniejszy_styk": 0.085,
+  "moc_przy_podcisnieniu": {
+   "30": 33181,
+   "40": 19568,
+   "50": 12369,
+   "60": 7715,
+   "75": 4353,
+   "85": 3195,
+   "100": 2142,
+   "115": 1596,
+   "130": 1240
+  },
+  "HETP_mm": {
+   "staranny": 19.6,
+   "średni": 23.9,
+   "słabe mieszanie w siatce": 33.1
+  }
+ },
+ "rulon 2 x 4, siatka 0,25/0,16": {
+  "prog_ostrozny_W": 2408,
+  "prog_ciecz_w_siatce_i_naroznikach_W": 3463,
+  "sama_pelna_siatka_W": 7121,
+  "podcisnienie_2500W_Pa": 98,
+  "luk_w_naroznikach_mm": 0.179,
+  "udzial_cieczy_w_siatce": 0.41,
+  "srednica_hydrauliczna_mm": 1.41,
+  "wolny_przekroj": 0.62,
+  "najmniejszy_styk": 0.065,
+  "moc_przy_podcisnieniu": {
+   "30": 32039,
+   "40": 19366,
+   "50": 12668,
+   "60": 7965,
+   "75": 4548,
+   "85": 3376,
+   "100": 2326,
+   "115": 1747,
+   "130": 1325
+  },
+  "HETP_mm": {
+   "staranny": 19.1,
+   "średni": 23.8,
+   "słabe mieszanie w siatce": 33.9
+  }
+ },
+ "rulon 2 x 4, siatka 0,25/0,20": {
+  "prog_ostrozny_W": 2120,
+  "prog_ciecz_w_siatce_i_naroznikach_W": 3041,
+  "sama_pelna_siatka_W": 9051,
+  "podcisnienie_2500W_Pa": 101,
+  "luk_w_naroznikach_mm": 0.173,
+  "udzial_cieczy_w_siatce": 0.46,
+  "srednica_hydrauliczna_mm": 1.34,
+  "wolny_przekroj": 0.55,
+  "najmniejszy_styk": 0.066,
+  "moc_przy_podcisnieniu": {
+   "30": 29201,
+   "40": 19164,
+   "50": 12955,
+   "60": 8332,
+   "75": 4816,
+   "85": 3597,
+   "100": 2543,
+   "115": 1868,
+   "130": 1446
+  },
+  "HETP_mm": {
+   "staranny": 20.2,
+   "średni": 25.7,
+   "słabe mieszanie w siatce": 38.0
+  }
+ },
+ "rulon 2 x 4, siatka 0,20/0,125": {
+  "prog_ostrozny_W": 2692,
+  "prog_ciecz_w_siatce_i_naroznikach_W": 3879,
+  "sama_pelna_siatka_W": 3950,
+  "podcisnienie_2500W_Pa": 94,
+  "luk_w_naroznikach_mm": 0.185,
+  "udzial_cieczy_w_siatce": 0.32,
+  "srednica_hydrauliczna_mm": 1.46,
+  "wolny_przekroj": 0.68,
+  "najmniejszy_styk": 0.08,
+  "moc_przy_podcisnieniu": {
+   "30": 35564,
+   "40": 20141,
+   "50": 12484,
+   "60": 7578,
+   "75": 4291,
+   "85": 3127,
+   "100": 2128,
+   "115": 1539,
+   "130": 1190
+  },
+  "HETP_mm": {
+   "staranny": 18.9,
+   "średni": 23.9,
+   "słabe mieszanie w siatce": 30.7
+  }
+ },
+ "rulon 2,3 x 4,6, siatka 0,20/0,15": {
+  "prog_ostrozny_W": 2832,
+  "prog_ciecz_w_siatce_i_naroznikach_W": 4085,
+  "sama_pelna_siatka_W": 4195,
+  "podcisnienie_2500W_Pa": 90,
+  "luk_w_naroznikach_mm": 0.195,
+  "udzial_cieczy_w_siatce": 0.33,
+  "srednica_hydrauliczna_mm": 1.67,
+  "wolny_przekroj": 0.67,
+  "najmniejszy_styk": 0.097,
+  "moc_przy_podcisnieniu": {
+   "30": 35268,
+   "40": 17894,
+   "50": 11159,
+   "60": 6797,
+   "75": 3824,
+   "85": 2790,
+   "100": 1899,
+   "115": 1409,
+   "130": 1110
+  },
+  "HETP_mm": {
+   "staranny": 23.2,
+   "średni": 27.3,
+   "słabe mieszanie w siatce": 36.8
+  }
+ },
+ "pakiet pasków 2,3 x 4,6, siatka 0,20/0,15": {
+  "prog_ostrozny_W": 3039,
+  "prog_ciecz_w_siatce_i_naroznikach_W": 4388,
+  "sama_pelna_siatka_W": 4224,
+  "podcisnienie_2500W_Pa": 60,
+  "luk_w_naroznikach_mm": 0.294,
+  "udzial_cieczy_w_siatce": 0.5,
+  "srednica_hydrauliczna_mm": 1.89,
+  "wolny_przekroj": 0.68,
+  "najmniejszy_styk": 0.15,
+  "moc_przy_podcisnieniu": {
+   "30": 13356,
+   "40": 6668,
+   "50": 3619,
+   "60": 2448,
+   "75": 1623,
+   "85": 1305,
+   "100": 998,
+   "115": 842,
+   "130": 729
+  },
+  "HETP_mm": {
+   "staranny": 20.7,
+   "średni": 25.2,
+   "słabe mieszanie w siatce": 34.1
+  }
+ },
+ "plaster miodu 2 mm, siatka 0,20/0,15": {
+  "prog_ostrozny_W": 3055,
+  "prog_ciecz_w_siatce_i_naroznikach_W": 4411,
+  "sama_pelna_siatka_W": 4246,
+  "podcisnienie_2500W_Pa": 35,
+  "luk_w_naroznikach_mm": 0.498,
+  "udzial_cieczy_w_siatce": 0.79,
+  "srednica_hydrauliczna_mm": 1.92,
+  "wolny_przekroj": 0.68,
+  "najmniejszy_styk": 0.364,
+  "moc_przy_podcisnieniu": {
+   "30": 3083,
+   "40": 1941,
+   "50": 2859,
+   "60": 1472,
+   "75": 1193,
+   "85": 1032,
+   "100": 836,
+   "115": 739,
+   "130": 659
+  },
+  "HETP_mm": {
+   "staranny": 18.0,
+   "średni": 22.9,
+   "słabe mieszanie w siatce": 31.5
+  }
+ }
+}

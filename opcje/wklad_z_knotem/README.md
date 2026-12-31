@@ -3,9 +3,9 @@
 > [!WARNING]
 > **To są tylko obliczenia.** Nikt jeszcze tego wkładu nie zbudował ani nie zmierzył. Kolumnę [R5.1](../../R5.1) zrób na sprężynkach.
 
-Wkład zastępuje sprężynki. To krążki zwinięte z dwóch pasków drobnej siatki, gładkiego i karbowanego, ustawione w rurze jeden na drugim. Para idzie w górę prostymi kanałami. Ciecz spływa **wewnątrz siatki**, jak w knocie, a nie po jej wierzchu, więc para jej nie porywa i kanały mogą być węższe.
+Wkład zastępuje sprężynki. To krążki zwinięte z dwóch pasków drobnej siatki, gładkiego i karbowanego, ustawione w rurze jeden na drugim. Para idzie w górę prostymi kanałami. Ciecz spływa **wewnątrz siatki**, jak w knocie, **i w narożnikach kanałów**, gdzie trzymają ją siły kapilarne. Środek kanału zostaje wolny dla pary, więc kanały mogą być węższe.
 
-W obliczeniach dla rury 60 mm i 2,5 kW jedna półka teoretyczna ma **19–28 mm**. Sprężynki ok. 4 mm mają 34–41 mm.
+W obliczeniach dla rury 60 mm i 2,5 kW jedna półka teoretyczna ma **20–24 mm**, a gdy ciecz słabo miesza się w siatce, ok. 33 mm. Sprężynki ok. 4 mm mają 34–41 mm. Zapas do zalania jest niepewny: [próg wychodzi 2,5–3,6 kW](#zalewanie). Skrót jest też na stronie 37 [zeszytu warsztatowego](../../R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf).
 
 Opis jest publiczny po to, żeby każdy mógł z pomysłu skorzystać. Autor: Latajacy, 31 grudnia 2026. Licencja: [CC BY 4.0](../../LICENSE).
 
@@ -47,14 +47,16 @@ Na 134 cm złoża idzie 27 krążków, czyli ok. 39 m paska gładkiego i 43 m pa
 ## Jak go ułożyć w rurze
 
 - **Co drugi krążek odwróć do góry dnem.** Jego zwoje biegną wtedy w drugą stronę, więc krawędzie siatek dwóch sąsiednich krążków krzyżują się i stykają. Tymi stykami ciecz przechodzi w dół, a para przy okazji dzieli się na nowe kanały.
-- **Krążki muszą się naprawdę stykać.** W modelu opiera się na sobie ok. 38% siatki. Obliczone przejście wymaga słupa cieczy ok. 1 mm, czyli mało, ale tylko przy dobrym styku.
+- **Krążki muszą się naprawdę stykać.** W modelu opiera się na sobie ok. 38% siatki. Ze zgrubnego wzoru wynika, że przy 2,5 kW wystarczy, by naprawdę działała ok. jedna czwarta tych styków. Nikt tego nie zmierzył.
 - **Krążek ma wchodzić w rurę z lekkim wciskiem.** To najważniejszy wymiar całego wkładu, co widać w tabeli niżej.
 - **Ciecz na pierwszy krążek podaj równo na cały przekrój.**
 
+**W kolumnie K63 trzeba jeszcze zaprojektować dwie rzeczy:** płaskie podparcie krążków zamiast sit stożkowych i miejsce na sondę T10, która w module Z1 (300 mm od dołu) wchodzi w krążek. W kominie bufora (Ø 73) zostają sprężynki.
+
 ## Dlaczego to ma działać
 
-- **Ciecz w siatce.** Siatka z drutu 0,15 mm trzyma ciecz siłami kapilarnymi i przepuszcza ją w dół. Ze wzoru na przepływ przez warstwę drutu taki rulon przeniósłby ciecz przy mocy do ok. 5 kW, a przy 2,5 kW zostaje ok. dwukrotny zapas. Ten zapas sprawia też, że siatka wciąga ciecz z drobnych szpar.
-- **Wąskie kanały.** Im węższy kanał, tym bliżej para ma do cieczy. Z obliczeń wynika, że w zwykłym krążku, z cieczą na ściankach, kanały 2 mm już by się przy tej mocy zalewały.
+- **Ciecz w siatce.** Siatka z drutu 0,15 mm trzyma ciecz siłami kapilarnymi i przepuszcza ją w dół. Przy 2,5 kW płynie nią w obliczeniach ok. jedna trzecia cieczy. Reszta spływa wąskimi strużkami w narożnikach, tam gdzie fala dotyka gładkiego paska. Strużki mają łuk o promieniu ok. 0,2 mm, a para ma dla siebie ponad 90% kanału.
+- **Wąskie kanały.** Im węższy kanał, tym bliżej para ma do cieczy. Jest za to bliżej zalania, co widać w [tabeli zalewania](#zalewanie).
 - **Mieszanie co 50 mm.** Kanały nigdy nie są równe. Na każdym złączu strugi pary i cieczy dzielą się od nowa, więc różnice się wyrównują.
 - **Nie ubija się.** Sprężynki układają się za każdym razem inaczej i z czasem osiadają, a wtedy kolumna zalewa się przy mniejszej mocy. W jednym amatorskim teście te same sprężynki zalewały się przy 2850 W zasypane luzem i przy 2550 W po opukaniu rury, czyli przy mocy niższej o ok. 10%. Krążki mają stały kształt, więc wkład powinien pracować tak samo za każdym razem, także po wyjęciu, umyciu i ponownym włożeniu. To przewidywanie, a nie pomiar. Przy wkładaniu trzeba uważać, żeby nie pognieść krawędzi.
 
@@ -72,9 +74,9 @@ Rura 60 mm, stos krążków 1,35 m, moc 2,5 kW, cała ciecz zawracana, szczyt ko
 
 | Wykonanie | Staranny | Średni | Słabe mieszanie | 10% kanałów zatkanych | Szczelina 0,05 mm | Szczelina 0,07 mm | Szczelina 0,1 mm |
 |---|---|---|---|---|---|---|---|
-| Rulon, fala 2 × 4 mm | 19 | 24 | 28 | 24 | 21 | 28 | 56 |
-| Pakiet pasków, trapez 2,3 × 4,6 mm | 21 | 25 | 30 | 25 | 23 | 30 | 63 |
-| Plaster miodu, kanał 2 mm | 20 | 24 | 30 | 25 | 23 | 31 | 65 |
+| Rulon, fala 2 × 4 mm | 20 | 24 | 33 | 24 | 22 | 28 | 59 |
+| Pakiet pasków, trapez 2,3 × 4,6 mm | 20 | 25 | 34 | 26 | 24 | 31 | 63 |
+| Plaster miodu, kanał 2 mm | 18 | 23 | 32 | 23 | 21 | 28 | 62 |
 
 - **Staranny:** kanały różnią się o ok. 3%, ciecz dzieli się prawie równo.
 - **Średni:** kanały różnią się o ok. 10%, ciecz o ok. 30%.
@@ -87,24 +89,44 @@ Inne wymiary, które też policzono:
 
 | Kształt | Średnica hydrauliczna kanału | Półka, staranny | Półka, słabe mieszanie |
 |---|---|---|---|
-| Pakiet pasków, trapez 2 × 4 mm | 1,61 mm | 18 mm | 28 mm |
-| Rulon, fala 2,3 × 4,6 mm | 1,67 mm | 23 mm | 32 mm |
-| Rulon, fala 2,6 × 5,2 mm | 1,92 mm | 28 mm | 37 mm |
-| Rulon, fala 3 × 5 mm | 2,11 mm | 32 mm | 42 mm |
-| Rulon, trapez 2,3 × 4,6 mm | 1,94 mm | 26 mm | 39 mm |
-| Rulon, trapez 2,6 × 5,2 mm | 2,23 mm | 33 mm | 47 mm |
-| Rulon, trapez 2,4 × 4,8 mm, drut 0,2 mm | 1,98 mm | 29 mm | 48 mm |
+| Pakiet pasków, trapez 2 × 4 mm | 1,61 mm | 18 mm | 32 mm |
+| Rulon, fala 2,3 × 4,6 mm | 1,67 mm | 23 mm | 37 mm |
+| Rulon, fala 2,6 × 5,2 mm | 1,92 mm | 28 mm | 42 mm |
+| Rulon, fala 3 × 5 mm | 2,11 mm | 32 mm | 45 mm |
+| Rulon, trapez 2,3 × 4,6 mm | 1,94 mm | 26 mm | 44 mm |
+| Rulon, trapez 2,6 × 5,2 mm | 2,23 mm | 31 mm | 49 mm |
+| Rulon, trapez 2,4 × 4,8 mm, drut 0,2 mm | 1,98 mm | 28 mm | 54 mm |
 
 Wymiary fali to wysokość × długość. Drut ma 0,15 mm, chyba że podano inaczej.
 
-Podniesienie fali pogarsza wynik, bo kanały robią się większe. Fali niższej niż 2 mm nie liczono. Pewnie dałaby lepszy wynik, ale trudniej ją zrobić i łatwiej zatkać.
+Podniesienie fali pogarsza wynik, bo kanały robią się większe, ale odsuwa zalanie. Fali niższej niż 2 mm nie liczono. Pewnie dałaby lepszy wynik, ale trudniej ją zrobić i łatwiej zatkać.
+
+## Zalewanie
+
+**Z obliczeń rulon zaczyna się zalewać gdzieś między 2,5 a 3,6 kW, więc przy 2,5 kW pewnego zapasu nie ma.** Zacznij próby od ok. 2 kW i powoli zwiększaj moc.
+
+| Wykonanie i siatka (oczko / drut) | Próg ostrożny | Próg, gdy ciecz trzyma się siatki i narożników | Półka: staranny, średni | Półka: słabe mieszanie |
+|---|---|---|---|---|
+| Rulon, siatka z projektu 0,20 / 0,15 | 2,5 kW | 3,6 kW | 20–24 mm | 33 mm |
+| Rulon, siatka 0,25 / 0,16 | 2,4 kW | 3,5 kW | 19–24 mm | 34 mm |
+| Rulon, siatka 0,25 / 0,20 | 2,1 kW | 3,0 kW | 20–26 mm | 38 mm |
+| Rulon, siatka 0,20 / 0,125 | 2,7 kW | 3,9 kW | 19–24 mm | 31 mm |
+| Rulon, fala 2,3 × 4,6 mm, siatka 0,20 / 0,15 | 2,8 kW | 4,1 kW | 23–27 mm | 37 mm |
+| Pakiet pasków 2,3 × 4,6 mm, siatka 0,20 / 0,15 | 3,0 kW | 4,4 kW | 20–25 mm | 34 mm |
+| Plaster miodu 2 mm, siatka 0,20 / 0,15 | 3,1 kW | 4,4 kW | 18–23 mm | 32 mm |
+
+- **Próg ostrożny** zakłada, że cała ciecz płynie po ściankach kanałów, **drugi próg**, że cała trzyma się siatki i narożników. Oba pochodzą ze wzoru Wallisa ze stałą 0,725. Wzór zrobiono dla szerszych rur, więc to przybliżenie.
+- **Najpierw zalewają się końce krążków i złącza, a nie siatka.** Tam ciecz może zawisnąć i zamknąć kanał. W pomiarach prostych kanałów 2,9 i 4,1 mm ([streszczenie](https://data.zhenzhi.com/details/1/895455672)) próg obniżały słaby odpływ na dole i mniejsze kanały, a sekcje przesunięte względem siebie obniżały go o ok. 15%. Tych 15% nie ma w tabeli.
+- **Siatka** dobrana spośród tych czterech zmienia wynik mniej, niż wynosi niepewność obliczeń. Wyjątkiem jest grubszy drut 0,20 mm, który zwęża kanały.
+- **Pakiet pasków i plaster miodu** mają szersze kanały niż rulon, więc zalewają się później przy podobnej półce. Są za to trudniejsze do zrobienia.
+- **Przepływ w siatce** policzono między drutami w 3D. Dla siatki 100 oczek na cal wyszło 8–10 · 10⁻¹⁵ m³, a w [opublikowanym pomiarze](https://doi.org/10.1002/admi.202300326) ok. 8 · 10⁻¹⁵ m³.
 
 ## Czego nie wiadomo
 
 - **Czy krążki będą się stykać tak dobrze jak w modelu.** Na złej krawędzi ciecz może zawisnąć i zatkać kanały. Model sprawdza 10% zatkanych kanałów, ale nie liczy, ile ich będzie.
-- **Czy siatka po zwinięciu przepuści tyle cieczy, ile daje wzór.** Pomiaru dla takiej siatki nie znaleziono.
+- **Czy siatka po zwinięciu przepuści tyle cieczy, ile daje model.** Sprawdzono go na pomiarze innej siatki, płaskiej i drobniejszej.
 - **Jaka będzie prawdziwa sprawność.** W najbliższych znanych pomiarach, opisanych niżej, wynik był co najmniej dziesięć razy gorszy od symulacji. Ten model jest ostrożniejszy, bo liczy nierówne kanały i ciecz w siatce, ale też może być za dobry.
-- **Zalewanie.** Nie zostało zmierzone. Policzono tylko, ile cieczy przeniesie siatka.
+- **Zalewanie.** Policzone, ale niezmierzone. Rozstrzygnie dopiero próba.
 - **Porównanie ze sprężynkami.** Ich 34–41 mm przeliczono z pomiarów z literatury i danych sprzedawcy na warunki K63. W wysokim złożu sprężynki mogą wypaść gorzej, bo ciecz ucieka na ściankę.
 
 **Pierwsza próba** nie wymaga kolumny. Ustaw dwa albo trzy krążki w szklanej rurze, podawaj od góry ciecz i patrz, czy przechodzi przez złącza, czy wisi w kanałach i ile spływa po szkle. Woda słabo zwilża stal, więc wynik na wodzie będzie gorszy niż na alkoholu. Alkohol jest łatwopalny: rób to na zimno, z dala od ognia i iskier.
@@ -137,11 +159,12 @@ Sama zasada nie jest nowa. Nowością ma być raczej to konkretne wykonanie, ale
 - `K63_wklad_z_knotem.step`: sam krążek do otwarcia w dowolnym programie 3D.
 - `programy/geometria.py`: kształt rulonu, tu zmienia się wymiary.
 - `programy/wklad_freecad.py`: buduje model 3D.
-- `programy/wklady.py` i `programy/licz.py`: obliczenia. `python licz.py` powtarza obie tabele w 1–3 minuty. Potrzebne są numpy, scipy, shapely i pillow.
-- `programy/wyniki.json`: wyniki w postaci liczb.
+- `programy/wklady.py` i `programy/licz.py`: obliczenia. `python licz.py` powtarza obie tabele wysokości półki w 1–3 minuty. Potrzebne są numpy, scipy, shapely i pillow.
+- `programy/siatka.py` i `programy/zalewanie.py`: przepływ w siatce i tabela zalewania. `python zalewanie.py` liczy ok. 3 minuty.
+- `programy/wyniki.json` i `programy/zalewanie.json`: wyniki w postaci liczb.
 
 Żeby model był lżejszy, siatka jest w nim zwykłą ścianką o grubości 0,28 mm, a paski są podzielone na krótkie odcinki.
 
 ## Summary in English
 
-Theoretical design, not built or tested. A distillation or gas-liquid contacting packing made of discs, each wound from one flat and one corrugated strip of fine woven wire mesh (0.15 mm wire, about 0.2 mm opening, about 0.3 mm thick, wave 2 mm high and 4 mm long, disc 50 mm high for a 60 mm tube). Vapour rises through the straight vertical channels, while the liquid flows down by gravity and capillarity inside the mesh walls. The wave height tapers to zero over the first and last turn so that the disc is round and touches the tube. Every second disc is turned upside down, so that the mesh edges of adjacent discs cross, touch and pass the liquid on, and the vapour streams are redistributed. Unlike random packing, the discs should not settle or compact over time (expected, not measured). Variants: a pack of straight flat and corrugated strips held by a mesh band, and a honeycomb of spot-welded trapezoidal strips. Calculated HETP at 2.5 kW (ethanol-water, total reflux): 19–28 mm. Author: Latajacy, 31 December 2026, CC BY 4.0.
+Theoretical design, not built or tested. A distillation or gas-liquid contacting packing made of discs, each wound from one flat and one corrugated strip of fine woven wire mesh (0.15 mm wire, about 0.2 mm opening, about 0.3 mm thick, wave 2 mm high and 4 mm long, disc 50 mm high for a 60 mm tube). Vapour rises through the straight vertical channels, while the liquid flows down by gravity, held by capillarity inside the mesh walls and in the corners of the channels. The wave height tapers to zero over the first and last turn so that the disc is round and touches the tube. Every second disc is turned upside down, so that the mesh edges of adjacent discs cross, touch and pass the liquid on, and the vapour streams are redistributed. Unlike random packing, the discs should not settle or compact over time (expected, not measured). Variants: a pack of straight flat and corrugated strips held by a mesh band, and a honeycomb of spot-welded trapezoidal strips. Calculated HETP at 2.5 kW (ethanol-water, total reflux): 20–24 mm, about 33 mm with poor liquid mixing. Estimated flooding: 2.5–3.6 kW, so there is no assured margin at 2.5 kW. Author: Latajacy, 31 December 2026, CC BY 4.0.
