@@ -75,11 +75,11 @@ R5.1 zastępuje R5.0. To poprawki po uwagach z forum:
 | Folder lub plik | Zawartość |
 |---|---|
 | **[R5.1](R5.1)** | **aktualna wersja** |
-| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 38 stron A4. Strony 2–27: wymiary, lista cięcia, zakupy, montaż, próby, szablon sita i ocieplenie. Strony 28–34: założenia i wyniki obliczeń. Strona 35: opcja z pierścieniami. Strona 36: opcja z pompą gazową. Strona 37: opcja z wkładem z siatki. Strona 38: źródła |
+| [Zeszyt warsztatowy](R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf) | 41 stron A4. Strony 2–27: wymiary, lista cięcia, zakupy, montaż, próby, szablon sita i ocieplenie. Strony 28–34: założenia i wyniki obliczeń. Strona 35: opcja z pierścieniami. Strony 36–39: bufor z pompą gazową, jak działa, rysunki i budowa. Strona 40: opcja z wkładem z siatki. Strona 41: źródła |
 | [Rysunki techniczne](R5.1/dokumentacja/K63_R51_rysunki_techniczne.pdf) | 6 arkuszy A3 |
 | [Rzuty i przekroje](R5.1/dokumentacja/rzuty) | te same rysunki jako osobne obrazki PNG |
 | [Model 3D](R5.1/model/K63_R51.FCStd) | gotowy plik FreeCAD z kolorami i przekrojem. Obok jest [makro](R5.1/model/K63_R51_kompletna.py), które buduje całą kolumnę |
-| **[opcje/bufor_z_pompa](opcje/bufor_z_pompa)** | **opcja do rozważenia:** opis, rysunek i model 3D bufora z pompą gazową |
+| **[opcje/bufor_z_pompa](opcje/bufor_z_pompa)** | **opcja do rozważenia:** opis, rysunki, budowa krok po kroku i model 3D bufora z pompą gazową |
 | **[opcje/wklad_z_knotem](opcje/wklad_z_knotem)** | **pomysł do sprawdzenia:** opis, rysunki, model 3D i obliczenia wkładu zwijanego z siatki |
 | **[R4.9_nizsza](R4.9_nizsza)** | **niższy wariant** |
 | [Zeszyt warsztatowy R4.9](R4.9_nizsza/dokumentacja/K63_R49_zeszyt_warsztatowy.pdf) | 33 strony A4. Obok są [rysunki techniczne](R4.9_nizsza/dokumentacja/K63_R49_rysunki_techniczne.pdf), [rzuty](R4.9_nizsza/dokumentacja/rzuty) i [model 3D](R4.9_nizsza/model/K63_R49_kompletna.py) |

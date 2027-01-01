@@ -5,7 +5,7 @@
 
 Wkład zastępuje sprężynki. To krążki zwinięte z dwóch pasków drobnej siatki, gładkiego i karbowanego, ustawione w rurze jeden na drugim. Para idzie w górę prostymi kanałami. Ciecz spływa **wewnątrz siatki**, jak w knocie, **i w narożnikach kanałów**, gdzie trzymają ją siły kapilarne. Środek kanału zostaje wolny dla pary, więc kanały mogą być węższe.
 
-W obliczeniach dla rury 60 mm i 2,5 kW jedna półka teoretyczna ma **20–24 mm**, a gdy ciecz słabo miesza się w siatce, ok. 33 mm. Sprężynki ok. 4 mm mają 34–41 mm. Zapas do zalania jest niepewny: [próg wychodzi 2,5–3,6 kW](#zalewanie). Skrót jest też na stronie 37 [zeszytu warsztatowego](../../R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf).
+W obliczeniach dla rury 60 mm i 2,5 kW jedna półka teoretyczna ma **20–24 mm**, a gdy ciecz słabo miesza się w siatce, ok. 33 mm. Sprężynki ok. 4 mm mają 34–41 mm. Zapas do zalania jest niepewny: [próg wychodzi 2,5–3,6 kW](#zalewanie). Skrót jest też na stronie 40 [zeszytu warsztatowego](../../R5.1/dokumentacja/K63_R51_zeszyt_warsztatowy.pdf).
 
 Opis jest publiczny po to, żeby każdy mógł z pomysłu skorzystać. Autor: Latajacy, 31 grudnia 2026. Licencja: [CC BY 4.0](../../LICENSE).
 

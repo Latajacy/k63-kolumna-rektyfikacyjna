@@ -114,7 +114,9 @@ P_AZ = []
 # pompa gazowa: tuleja wokol komina, u gory zamknieta pierscieniem, u dolu spawana szczelnie do dna
 T_TRO, T_TG = 42.5, 2.0                      # rura 85x2: szczelina 40,5 - 38,05 = 2,45 mm
 T_GORA = 230.0                               # gora tulei z pierscieniem
-T_OTW_N, T_OTW_R, T_OTW_Z = 3, 1.0, B_DNO + 1.5   # wlot: 3 otwory D2 tuz nad dnem, tlumia skoki pompy
+T_OTW_N, T_OTW_R, T_OTW_Z = 3, 1.0, B_DNO + 5.0   # wlot: 3 otwory D2, 5 mm nad dnem, zeby spoina ich nie zalala
+# klocki centrujace tuleje: dolny rzad miedzy otworami wlotu, gorny z dala od rurek (wysokosc spodu, azymuty)
+DY = ((13.0, (90, 210, 330)), (197.0, (45, 165, 285)))
 RU_AZ, RU_RO, RU_RI, RU_R1 = (0, 90, 180, 270), 5.0, 4.0, 16.0   # rurki na srodek zloza, koniec 16 mm od osi
 OS_Z1, OS_G, OS_R, OS_AZ = -8.0, 1.0, 98.0, 45.0  # oslona dna: poduszka powietrza 7 mm, otworek D2
 # wasy przelewowe: przelew pobiera ciecz z dna, doplyw jest od gory
@@ -846,14 +848,14 @@ def buduj_bufor():
         [az(walec_x(T_OTW_R, T_TRO - T_TG - 3, T_TRO + 3, T_OTW_Z), 30 + i * 360.0 / T_OTW_N)
          for i in range(T_OTW_N)])
     dodaj(m, "TULEJA_POMPY", bryla(tul), CZERW, 35,
-          "Rura 85x2, L=%.0f; dol spawany szczelnie do dna, 3 otwory D2 tuz nad dnem" % (T_GORA - B_DNO))
+          "Rura 85x2, L=%.0f; dol spawany szczelnie do dna, 3 otwory D2, 5 mm nad dnem" % (T_GORA - B_DNO))
     dodaj(m, "PIERSCIEN_TULEI", rura(T_TRO - T_TG, B_KOM_RO, T_GORA - 2, T_GORA), CZERW,
           opis="Zamyka szczeline u gory: ciecz i para ida tylko rurkami")
-    dyst = bryla(pudlo(B_KOM_RO - 1, T_TRO - T_TG + 1, -2, 2, 60, 66).cut(
-        [walec(B_KOM_RO, 50, 80)]).common(walec(T_TRO - T_TG, 50, 80)))
-    for i, a in enumerate((90, 210, 330)):
+    for i, (zd, a) in enumerate([(z, a) for z, kat in DY for a in kat]):
+        dyst = bryla(pudlo(B_KOM_RO - 1, T_TRO - T_TG + 1, -2, 2, zd, zd + 6).cut(
+            [walec(B_KOM_RO, zd - 9, zd + 15)]).common(walec(T_TRO - T_TG, zd - 9, zd + 15)))
         dodaj(m, "DYSTANS_%d" % (i + 1), az(dyst, a), ZOLTY,
-              opis="Klocek 4x6, trzyma szczeline 2,45 mm")
+              opis="Klocek 4x6 na kominie: centruje tuleje, trzyma szczeline 2,45 mm")
     rur = bryla(walec_x(RU_RO, RU_R1, 45, zo).cut(walec_x(RU_RI, RU_R1 - 1, 46, zo))
                 .common(walec(B_KOM_RO, zo - 10, zo + 10)))
     for i, a in enumerate(RU_AZ):
